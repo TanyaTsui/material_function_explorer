@@ -1,0 +1,2 @@
+name,reference product,location,unit_in_lci,unit_in_database,lci_units_per_database_unit,note
+"market for sawnwood, softwood, raw","sawnwood, softwood, raw",GLO,kilogram,cubic meter,434.643,"kg of wood incl. 12 % moisture per m3 = ecoinvent dry mass 388.074 kg/m3 x 1.12 (RAW timber is softwood timber incl. 12 % moisture). Read from the dataset's properties on 26 Nov 2026. For comparison: wet mass of the dataset (70 % moisture) is 659.7 kg/m3."

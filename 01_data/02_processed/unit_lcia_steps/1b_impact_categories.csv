@@ -1,0 +1,26 @@
+impact_category,unit
+acidification,mol H+-Eq
+climate change,kg CO2-Eq
+climate change: biogenic,kg CO2-Eq
+climate change: fossil,kg CO2-Eq
+climate change: land use and land use change,kg CO2-Eq
+ecotoxicity: freshwater,CTUe
+"ecotoxicity: freshwater, inorganics",CTUe
+"ecotoxicity: freshwater, organics",CTUe
+energy resources: non-renewable,"MJ, net calorific value"
+eutrophication: freshwater,kg P-Eq
+eutrophication: marine,kg N-Eq
+eutrophication: terrestrial,mol N-Eq
+human toxicity: carcinogenic,CTUh
+"human toxicity: carcinogenic, inorganics",CTUh
+"human toxicity: carcinogenic, organics",CTUh
+human toxicity: non-carcinogenic,CTUh
+"human toxicity: non-carcinogenic, inorganics",CTUh
+"human toxicity: non-carcinogenic, organics",CTUh
+ionising radiation: human health,kBq U235-Eq
+land use,dimensionless
+material resources: metals/minerals,kg Sb-Eq
+ozone depletion,kg CFC-11-Eq
+particulate matter formation,disease incidence
+photochemical oxidant formation: human health,kg NMVOC-Eq
+water use,m3 world Eq deprived

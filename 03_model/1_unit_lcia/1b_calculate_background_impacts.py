@@ -69,6 +69,28 @@ datasets = pd.concat([from_lcis, from_cff]).drop_duplicates().reset_index(drop=T
 print(len(datasets), "different datasets")
 
 
+# %% Unit conversions: some LCI sheets give an amount in a different unit than the ecoinvent dataset
+# Spelling differences (kg / kilogram, m3 / cubic meter) are harmless. A real difference (kilogram vs cubic meter)
+# needs a row in unit_conversions.csv; the impact stored below is then per unit of the LCI (e.g. per kg of wood).
+SPELLING = {"kg": "kilogram", "m3": "cubic meter"}
+conversions = pd.read_csv(s.METHOD_CONSTANTS_FOLDER / "unit_conversions.csv")
+
+
+def unit_factor(d, database_unit):
+    """How many LCI units there are in one unit of the dataset (1 if the units are the same)."""
+    lci_unit = SPELLING.get(d["unit"], d["unit"])
+    if lci_unit == database_unit:
+        return 1.0
+    match = conversions[(conversions.name == d["name"]) & (conversions.location == d["location"]) &
+                        (conversions.unit_in_lci == lci_unit) & (conversions.unit_in_database == database_unit)]
+    if len(match) != 1:
+        raise ValueError(f"'{d['name']}' ({d['location']}): the LCI says {d['unit']}, the database says "
+                         f"{database_unit}. Add a row to unit_conversions.csv or fix the LCI sheet.")
+    print(f"  CONVERTED '{d['name']}' ({d['location']}): per {database_unit} -> per {lci_unit} "
+          f"(divided by {match.iloc[0].lci_units_per_database_unit})")
+    return float(match.iloc[0].lci_units_per_database_unit)
+
+
 # %% Function: the impact of one unit of each dataset in one database
 def impacts_per_unit(database_name, datasets):
     """One row per dataset, one column per impact category. Datasets not found get empty values."""
@@ -80,9 +102,7 @@ def impacts_per_unit(database_name, datasets):
                "unit": d["unit"], "found": False}
         activity = index.get((d["name"], d["reference product"], d["location"]))
         if activity is not None:
-            if activity["unit"] != d["unit"]:
-                print(f"  WARNING unit differs for '{d['name']}' ({d['location']}): LCI says {d['unit']}, "
-                      f"database says {activity['unit']}")
+            factor = unit_factor(d, activity["unit"])
             if lca is None:                       # build the LCA once, then only change the demand
                 lca = bc.LCA({activity.id: 1}, methods[0])
                 lca.lci()
@@ -91,7 +111,7 @@ def impacts_per_unit(database_name, datasets):
             for m in methods:
                 lca.switch_method(m)
                 lca.lcia()
-                row[m[2]] = lca.score
+                row[m[2]] = lca.score / factor
             row["found"] = True
         rows.append(row)
     return pd.DataFrame(rows)

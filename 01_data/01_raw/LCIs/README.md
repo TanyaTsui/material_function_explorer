@@ -27,4 +27,24 @@ C3–C4, per kg of product. The file name is the case id used everywhere in the 
 **Rule for all LCI sheets:** they hold physical flows only. How the benefit of recycling is shared between the user and
 the supplier of recycled material is applied by the model (`03_model/1_unit_lcia/1d_calculate_cff.py`).
 
-The model only reads the `amount` column (the typical value); formulas and ranges stay in the sheets for later use.
+## Changes on 26 Nov 2026 (clean-up for import with bw2io)
+
+Every file now imports with `bw2io.ExcelImporter` and `write_database(activate_parameters=True)`. Checked on 26 Nov 2026
+in a test Brightway project: all 35 files import, all exchanges link, and the 805 technosphere amounts recalculated from
+the parameters equal the amounts of the 24 Nov version (except the sawnwood, below).
+
+- One database per file, named after the file (the baselines all used `raw_baselines`, and two of them have an
+  activity of the same name).
+- Unit spellings as in ecoinvent: `kg` → `kilogram`, `m3` → `cubic meter` (7 exchanges, 4 baselines).
+- RAW files: the per-activity `Parameters` blocks are merged into one `Database parameters` block at the top of the
+  first LCI sheet. Before, each file used one group name for all its activities, equal to the database name, which
+  Brightway does not allow, and some formulas used parameters of another activity (e.g. `eol_pct_*` in C2). The
+  second sheet of biopol lost its own `Database` row (bw2io allows one per file).
+- RAW timber: the virgin sawnwood is in cubic meter, as in ecoinvent (was kilogram, which made it ~430 times too
+  large). New parameter `sawnwood_kg_per_m3` = 434.643 (ecoinvent dry mass 388.074 kg/m3 × 1.12 for 12 % moisture).
+- Baselines: README sheets start with `skip` (else bw2io reads them as data); a README sheet was added where missing.
+  The note rows in the exchange tables (`(no row) ...`, cut-off routes without a dataset, and `DQR note`) were moved to
+  the README sheet.
+
+Parameters (RAW files only; the baselines have fixed amounts) carry their ranges in the stats_arrays columns, for
+sensitivity and uncertainty analysis in Brightway.
