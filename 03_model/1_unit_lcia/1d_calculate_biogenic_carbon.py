@@ -1,5 +1,5 @@
 """
-Step 1e: calculate the biogenic CO2 stored in 1 kg of each case.
+Step 1d: calculate the biogenic CO2 stored in 1 kg of each case.
 
 Per constituent of the product (losses excluded: only what ends up in the product):
 
@@ -16,8 +16,8 @@ is applied in component 2.
 
 Input:  01_data/01_raw/cff_and_carbon_inputs/bioc_inputs.csv
         01_data/01_raw/method_constants/carbon_archetypes.csv
-Output: 01_data/02_processed/unit_lcia_steps/1e_biogenic_carbon.csv              (one row per case)
-        01_data/02_processed/unit_lcia_steps/1e_biogenic_carbon_by_constituent.csv  (the same, per constituent, to check)
+Output: 01_data/02_processed/unit_lcia_steps/1d_biogenic_carbon.csv              (one row per case)
+        01_data/02_processed/unit_lcia_steps/1d_biogenic_carbon_by_constituent.csv  (the same, per constituent, to check)
 """
 # %% Setup
 import sys
@@ -59,6 +59,6 @@ per_case.round(3)
 
 
 # %% Save
-table.to_csv(s.STEPS_FOLDER / "1e_biogenic_carbon_by_constituent.csv", index=False)
-per_case.to_csv(s.STEPS_FOLDER / "1e_biogenic_carbon.csv", index=False)
-print("Saved", s.STEPS_FOLDER / "1e_biogenic_carbon.csv")
+table.to_csv(s.STEPS_FOLDER / "1d_biogenic_carbon_by_constituent.csv", index=False)
+per_case.to_csv(s.STEPS_FOLDER / "1d_biogenic_carbon.csv", index=False)
+print("Saved", s.STEPS_FOLDER / "1d_biogenic_carbon.csv")

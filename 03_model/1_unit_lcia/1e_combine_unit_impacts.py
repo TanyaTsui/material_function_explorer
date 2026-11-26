@@ -1,5 +1,5 @@
 """
-Step 1f: combine the results of steps 1c, 1d and 1e into the four unit impact tables of component 1.
+Step 1e: combine the results of steps 1c (impacts per module) and 1d (biogenic CO2 stored) into the four unit impact tables of component 1.
 
 Per scenario (today, 2050):
 
@@ -12,7 +12,7 @@ Per scenario (today, 2050):
                                           biogenic CO2 stored in the product
 
 All values are per kg of product. Module B is not included: it depends on the function (component 2).
-The stored biogenic CO2 is not inside 'climate change' (see step 1e).
+The stored biogenic CO2 is not inside 'climate change' (see step 1c).
 
 Output: 01_data/02_processed/unit_impacts_by_module_<scenario>.csv
         01_data/02_processed/unit_impacts_total_<scenario>.csv
@@ -30,9 +30,9 @@ except NameError:
 sys.path.append(str(HERE.parent))
 import settings as s
 
-categories = pd.read_csv(s.STEPS_FOLDER / "1b_impact_categories.csv")
+categories = pd.read_csv(s.STEPS_FOLDER / "1c_impact_categories.csv")
 unit_of = dict(zip(categories.impact_category, categories.unit))
-biogenic = pd.read_csv(s.STEPS_FOLDER / "1e_biogenic_carbon.csv")
+biogenic = pd.read_csv(s.STEPS_FOLDER / "1d_biogenic_carbon.csv")
 
 
 def case_type(case_id):
@@ -43,9 +43,7 @@ def case_type(case_id):
 
 # %% Combine, scenario by scenario
 for scenario in s.SCENARIOS:
-    modules_a_to_c = pd.read_csv(s.STEPS_FOLDER / f"1c_lcia_modules_{scenario}.csv")
-    cff = pd.read_csv(s.STEPS_FOLDER / f"1d_cff_{scenario}.csv")       # recycled content (CFF) and module D
-    wide = pd.concat([modules_a_to_c, cff])
+    wide = pd.read_csv(s.STEPS_FOLDER / f"1c_lcia_modules_{scenario}.csv")   # all modules, CFF and D included
 
     # long table: one row per case x module x impact category
     long = wide.melt(id_vars=["case_id", "module"], var_name="impact_category", value_name="value")

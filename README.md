@@ -40,7 +40,7 @@ intermediate result is a CSV you can open in Excel. It runs once to produce the 
   lci_protocol/                how the 27 baseline LCIs were made with AI agents: protocol, pilot tests, official run
 03_model/
   settings.py                  paths, Brightway project, scenarios, impact method
-  1_unit_lcia/                 component 1, scripts 1a to 1g
+  1_unit_lcia/                 component 1, scripts 1a to 1f
   2_function_material_map/     [component 2]
   3_function_explorer/         [component 3]
 04_results/
@@ -51,30 +51,29 @@ intermediate result is a CSV you can open in Excel. It runs once to produce the 
 
 ```bash
 conda env create -f environment.yml      # once
-conda activate brightway_env
+conda activate mfe_env
 cd 03_model/1_unit_lcia
-python 1a_import_lcis.py                  # LCI sheets -> one table of exchanges
-python 1b_calculate_background_impacts.py # Brightway: impact of 1 unit of each ecoinvent dataset (today, 2050)
-python 1c_calculate_lcia_modules.py       # modules A1–A3 ... C3–C4
-python 1d_calculate_cff.py                # circular footprint formula: recycled input (A1–A3) and module D
-python 1e_calculate_biogenic_carbon.py    # CO2 stored in the product
-python 1f_combine_unit_impacts.py         # -> 01_data/02_processed/unit_impacts_*.csv
-python 1g_check_unit_impacts.py           # checks and one figure
+python 1a_import_lcis.py                  # LCI sheets -> Brightway databases, with their parameters (today, 2050)
+python 1b_add_cff.py                      # circular footprint formula: recycled content and module D, as parameters
+python 1c_calculate_lcia.py               # Brightway LCA: impact per module, all cases (today, 2050)
+python 1d_calculate_biogenic_carbon.py    # CO2 stored in the product
+python 1e_combine_unit_impacts.py         # -> 01_data/02_processed/unit_impacts_*.csv
+python 1f_check_unit_impacts.py           # checks and one figure
 ```
 
 Each script is split into cells (`# %%`): in VS Code, click "Run Cell" to run one cell at a time and see its table
-under it, or run the whole file as above. Only step 1b needs Brightway with ecoinvent 3.12 cut-off and the premise
-database (an ecoinvent licence); all other steps only need pandas. To change a path, the Brightway project or a
-database name, edit `03_model/settings.py`.
+under it, or run the whole file as above. Steps 1a to 1c need Brightway with ecoinvent 3.12 cut-off and the premise
+2050 database (an ecoinvent licence), in the Brightway project named in `03_model/settings.py`; 1b must follow 1a.
+To change a path, the Brightway project or a database name, edit `03_model/settings.py`.
 
 ## Changing an input
 
 | To change | Edit | Then run |
 |---|---|---|
-| an LCI (physical flows only; recycling allocation is applied by the model) | the sheet in `01_data/01_raw/LCIs/` | 1a to 1g |
-| end-of-life shares or CFF archetype of a case | `cff_and_carbon_inputs/cff_inputs.csv` | 1d, 1f, 1g |
-| the constituents of a case | `cff_and_carbon_inputs/bioc_inputs.csv` | 1e, 1f, 1g |
-| a CFF or carbon parameter | `method_constants/*.csv` | 1d or 1e, then 1f, 1g |
+| an LCI (physical flows only; recycling allocation is applied by the model) | the sheet in `01_data/01_raw/LCIs/` | 1a to 1f |
+| end-of-life shares or CFF archetype of a case | `cff_and_carbon_inputs/cff_inputs.csv` | 1a to 1f |
+| a CFF parameter or dataset | `method_constants/cff_archetypes.csv`, `cff_datasets.csv` | 1a to 1f |
+| the constituents of a case, or a carbon parameter | `cff_and_carbon_inputs/bioc_inputs.csv`, `method_constants/carbon_archetypes.csv` | 1d to 1f |
 
 ## Origin
 

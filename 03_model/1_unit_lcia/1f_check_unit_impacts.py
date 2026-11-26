@@ -1,17 +1,18 @@
 """
-Step 1g: check the unit impact tables, and draw one figure to look at them.
+Step 1f: check the unit impact tables, and draw one figure to look at them.
 
-Checks (the script stops with an error if one of the first three fails):
-  1. Both scenarios have all cases, all modules and no empty values.
-  2. The total table is the sum of the modules in the by-module table.
-  3. The sum of modules A1–A3 to C3–C4 (step 1c, without the CFF rows of step 1d) equals an independent calculation:
-     the whole foreground of each LCI solved as a system of linear equations (the usual matrix method of LCA) instead
-     of block by block as in step 1c.
-  4. For information: GWP-fossil of A1–A3 today compared with the value the protocol agents calculated for the same
-     material during the official run (epd_check.csv). The two should be close; a large gap points to an LCI that
-     was changed after the run, or to a different characterisation.
+Check 1  all cases, all modules, all impact categories, no empty values
+Check 2  the total table is the sum of the modules
+Check 3  the same results as the old pipeline (01_data/02_processed/reference_old_pipeline/), apart from the expected
+         differences listed in its README; a difference counts if it is more than 1e-4 x the largest module of that
+         case and impact category (Brightway stores amounts as float32, which gives differences of ~1e-6)
+Check 4  (information) GWP-fossil A1–A3 vs the values of the baseline LCI protocol run and EPDs
 
-Output: 04_results/tables/check_gwp_fossil_a1a3_vs_protocol_run.csv
+Input:  01_data/02_processed/unit_impacts_by_module_<scenario>.csv, unit_impacts_total_<scenario>.csv
+        01_data/02_processed/reference_old_pipeline/unit_impacts_by_module_<scenario>.csv
+        02_docs/lci_protocol/official_run/results/epd_check.csv
+Output: 04_results/tables/check_vs_old_pipeline.csv
+        04_results/tables/check_gwp_fossil_a1a3_vs_protocol_run.csv
         04_results/figures/unit_climate_change_by_module_today.png
 """
 # %% Setup
@@ -29,9 +30,8 @@ except NameError:
 sys.path.append(str(HERE.parent))
 import settings as s
 
-categories = list(pd.read_csv(s.STEPS_FOLDER / "1b_impact_categories.csv").impact_category)
-exchanges = pd.read_csv(s.STEPS_FOLDER / "1a_lci_exchanges.csv")
-cases = sorted(exchanges.case_id.unique())
+categories = list(pd.read_csv(s.STEPS_FOLDER / "1c_impact_categories.csv").impact_category)
+cases = sorted(p.stem for p in s.LCI_FOLDER.glob("*.xlsx"))
 (s.RESULTS_FOLDER / "tables").mkdir(parents=True, exist_ok=True)
 (s.RESULTS_FOLDER / "figures").mkdir(parents=True, exist_ok=True)
 
@@ -61,46 +61,34 @@ for scenario in s.SCENARIOS:
 print("Check 2 passed: the total table is the sum of the modules.")
 
 
-# %% Check 3: modules A1–A3 to C3–C4 = the foreground solved as one system of equations
-def solve_foreground(case_exchanges, background):
-    """Cradle-to-grave impact of 1 kg, with the matrix method: technosphere matrix A of the foreground activities,
-    demand f = 1 unit of the last activity, scaling vector x = A^-1 f, impact = background inputs x impacts."""
-    activities = list(case_exchanges[case_exchanges.exchange_type == "production"].activity)
-    position = {a: i for i, a in enumerate(activities)}
-    A = np.zeros((len(activities), len(activities)))
-    for row in case_exchanges.itertuples():
-        if row.exchange_type == "production":
-            A[position[row.activity], position[row.activity]] += row.amount
-        elif row.input_is == "foreground":
-            A[position[row.input_name], position[row.activity]] -= row.amount
-    used = set(case_exchanges[case_exchanges.input_is == "foreground"].input_name)
-    last = [a for a in activities if a not in used and
-            case_exchanges[case_exchanges.activity == a].activity_module.iloc[0] == s.MODULES[-1]][0]
-    f = np.zeros(len(activities))
-    f[position[last]] = 1
-    x = np.linalg.solve(A, f)
-    impact = pd.Series(0.0, index=categories)
-    for row in case_exchanges[case_exchanges.input_is == "background"].itertuples():
-        key = (row.input_name, row.input_reference_product, row.input_location)
-        impact += x[position[row.activity]] * row.amount * background.loc[key, categories].astype(float)
-    return impact
-
-
+# %% Check 3: the same results as the old pipeline, apart from the expected differences
+EXPECTED = {("baseline_structural_steel", "A5")}          # see reference_old_pipeline/README.md
+differences = []
 for scenario in s.SCENARIOS:
-    background = pd.read_csv(s.STEPS_FOLDER / f"1b_background_impacts_{scenario}.csv")
-    background = background.set_index(["name", "reference product", "location"])
-    modules = pd.read_csv(s.STEPS_FOLDER / f"1c_lcia_modules_{scenario}.csv")
-    block_by_block = modules.groupby("case_id")[categories].sum()
-    for case_id, case_exchanges in exchanges.groupby("case_id"):
-        matrix = solve_foreground(case_exchanges, background)
-        assert np.allclose(block_by_block.loc[case_id], matrix, rtol=1e-6, atol=1e-12), f"{scenario}: {case_id}"
-print("Check 3 passed: block by block (step 1c) and the matrix method give the same cradle-to-grave impact.")
+    new = pd.read_csv(s.PROCESSED_DATA / f"unit_impacts_by_module_{scenario}.csv")
+    old = pd.read_csv(s.PROCESSED_DATA / "reference_old_pipeline" / f"unit_impacts_by_module_{scenario}.csv")
+    both = new.merge(old, on=["case_id", "module", "impact_category"], suffixes=("", "_old"))
+    assert len(both) == len(new) == len(old), f"{scenario}: the tables do not have the same rows"
+    scale = both.groupby(["case_id", "impact_category"]).value_old.transform(lambda v: v.abs().max())
+    both["difference"] = both.value - both.value_old
+    both["relative to the case"] = both.difference.abs() / scale.where(scale > 0, 1)
+    found = both[both["relative to the case"] > 1e-4].assign(scenario=scenario)
+    found["expected"] = [(c, m) in EXPECTED for c, m in zip(found.case_id, found.module)]
+    differences.append(found)
+differences = pd.concat(differences)
+differences.to_csv(s.RESULTS_FOLDER / "tables" / "check_vs_old_pipeline.csv", index=False)
+unexpected = differences[~differences.expected]
+if len(unexpected):
+    print(unexpected[["scenario", "case_id", "module", "impact_category", "value", "value_old"]].to_string(index=False))
+    raise AssertionError(f"Check 3 failed: {len(unexpected)} unexpected differences with the old pipeline (above)")
+print(f"Check 3 passed: the same as the old pipeline, apart from {len(differences)} expected differences "
+      f"({sorted(set(zip(differences.case_id, differences.module)))}).")
 
 
 # %% Check 4 (information): GWP-fossil A1–A3 today vs the value of the protocol run
 fossil = [c for c in categories if c.startswith("climate change") and "fossil" in c][0]
 modules_today = pd.read_csv(s.STEPS_FOLDER / "1c_lcia_modules_today.csv")
-ours = modules_today[modules_today.module == "A1–A3"].set_index("case_id")[fossil]
+ours = modules_today[modules_today.module == "A1–A3"].set_index("case_id")[fossil]     # without the CFF row
 
 protocol = pd.read_csv(s.REPO / "02_docs/lci_protocol/official_run/results/epd_check.csv")
 for column in ["our_gwp_fossil_a1a3", "epd_median"]:                    # a few cells hold text, e.g. "n/a"

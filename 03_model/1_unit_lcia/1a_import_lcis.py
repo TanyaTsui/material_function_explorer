@@ -1,140 +1,139 @@
 """
-Step 1a: import the LCI sheets into one table.
+Step 1a: import the LCI sheets into Brightway, once per scenario.
 
-Reads every Excel file in 01_data/01_raw/LCIs/ (one file per case: 27 baselines and 8 RAW cases) and writes all their
-exchanges to one table, one row per exchange. Nothing is calculated here.
+Each LCI sheet (01_data/01_raw/LCIs/<case id>.xlsx) becomes one Brightway database, linked to the background database
+of the scenario:
 
-Input:  01_data/01_raw/LCIs/*.xlsx (Brightway Excel format, one block per activity)
-Output: 01_data/02_processed/unit_lcia_steps/1a_lci_exchanges.csv
+    today   database '<case id>'        linked to ecoinvent 3.12 cut-off
+    2050    database '<case id>__2050'  linked to premise IMAGE SSP2-L 2050
 
-How an LCI sheet is read: a row starting with 'Activity' opens a new activity; the rows under it give its reference
-product, unit, location and module; the row after 'Exchanges' holds the column names of the exchange rows that follow.
-Only the 'amount' column is used (the value at the typical parameter values); formulas and ranges are ignored, because
-the model is deterministic.
+The sheets are read with Brightway's own Excel importer (bw2io.ExcelImporter), with their parameters. The parameters
+are 'database parameters' (one block at the top of a sheet), and the exchanges with a formula are recalculated from
+them by Brightway. That is what makes sensitivity and uncertainty analysis on the parameters possible later.
+
+Re-running this script replaces the foreground databases (the background databases are only read).
+
+Input:  01_data/01_raw/LCIs/*.xlsx
+Output: the foreground databases in the Brightway project (settings.BRIGHTWAY_PROJECT)
+        01_data/02_processed/unit_lcia_steps/1a_lci_exchanges.csv   (all exchanges as imported, today, for reading)
 """
 # %% Setup
+import contextlib
+import io
 import sys
+import warnings
 from pathlib import Path
 
-import openpyxl
+import bw2data as bd
+import bw2io as bi
 import pandas as pd
+from bw2data.parameters import (ActivityParameter, DatabaseParameter, Group, ParameterizedExchange,
+                                parameters)
 
 try:
-    HERE = Path(__file__).resolve().parent      # run as a script
+    HERE = Path(__file__).resolve().parent
 except NameError:
-    HERE = Path.cwd()                           # run cell by cell in VS Code (the working folder is this file's folder)
+    HERE = Path.cwd()
 sys.path.append(str(HERE.parent))
 import settings as s
 
-s.STEPS_FOLDER.mkdir(parents=True, exist_ok=True)
+warnings.filterwarnings("ignore")
+bd.projects.set_current(s.BRIGHTWAY_PROJECT)
+print("Brightway project:", s.BRIGHTWAY_PROJECT, "| background databases:", list(s.SCENARIOS.values()))
+
+FIELDS = ("name", "reference product", "location", "unit")          # how an exchange is matched to a dataset
+files = sorted(s.LCI_FOLDER.glob("*.xlsx"))
+print(len(files), "LCI sheets")
 
 
-# %% Function: read one LCI file
-def read_lci_file(path):
-    """Return a list of exchanges (one dict per exchange) of every activity in the file."""
-    case_id = path.stem                          # e.g. baseline_cork, raw_timber_scaled_up
-    workbook = openpyxl.load_workbook(path, read_only=True, data_only=True)
-    exchanges = []
-
-    for sheet in workbook.worksheets:
-        if sheet.title == "README":
-            continue
-        activity = {}                            # the activity being read
-        columns = None                           # column names of the exchange rows, once we are in an 'Exchanges' part
-
-        for row in sheet.iter_rows(values_only=True):
-            row = list(row)
-            first = row[0] if row else None
-            if first is None:                    # an empty row ends an exchange table
-                columns = None
-                continue
-            if first == "Activity":
-                activity = {"activity": row[1]}
-                columns = None
-            elif first in ("reference product", "unit", "location", "module") and columns is None:
-                activity[first] = row[1]
-            elif first == "Exchanges":
-                columns = "next row"             # the next row holds the column names
-            elif columns == "next row":
-                columns = [c for c in row if c is not None]
-            elif isinstance(columns, list):      # an exchange row
-                values = dict(zip(columns, row))
-                if values.get("type") == "note":     # a row kept only as a remark (e.g. "(no row) ... × reuse")
-                    continue
-                exchanges.append({
-                    "case_id": case_id,
-                    "activity": activity["activity"],
-                    "activity_reference_product": activity.get("reference product"),
-                    "activity_module": activity.get("module"),
-                    "exchange_type": values.get("type"),
-                    "input_name": values.get("name"),
-                    "input_reference_product": values.get("reference product"),
-                    "input_location": values.get("location"),
-                    "input_unit": values.get("unit"),
-                    "input_database": values.get("database"),
-                    "amount": float(values.get("amount")),
-                })
-    return exchanges
+def quietly():
+    """Hide bw2io's long progress messages (errors are still shown)."""
+    return contextlib.redirect_stdout(io.StringIO())
 
 
-# %% Read all LCI files
-lci_files = sorted(s.LCI_FOLDER.glob("*.xlsx"))      # the archive/ subfolder is not included
-all_exchanges = []
-for path in lci_files:
-    all_exchanges += read_lci_file(path)
-exchanges = pd.DataFrame(all_exchanges)
-
-print(f"{len(lci_files)} LCI files, {len(exchanges)} exchanges")
-exchanges.groupby("case_id").size()
-
-
-# %% Label each input as foreground (an activity of the same LCI file) or background (an ecoinvent dataset)
-exchanges["input_is"] = "background"
-exchanges.loc[exchanges.exchange_type == "production", "input_is"] = "production"
-foreground_activities = set(zip(exchanges.case_id, exchanges.activity, exchanges.activity_reference_product))
-is_foreground = pd.Series([(c, n, r) in foreground_activities for c, n, r in
-                           zip(exchanges.case_id, exchanges.input_name, exchanges.input_reference_product)],
-                          index=exchanges.index)
-exchanges.loc[is_foreground & (exchanges.exchange_type == "technosphere"), "input_is"] = "foreground"
-exchanges.input_is.value_counts()
+# %% Function: remove a foreground database and its parameters (so that the script can be run again)
+def remove_database(db_name):
+    groups = [g.name for g in Group.select() if g.name.startswith(db_name + "::")]
+    ParameterizedExchange.delete().where(ParameterizedExchange.group << groups).execute()
+    ActivityParameter.delete().where(ActivityParameter.database == db_name).execute()
+    DatabaseParameter.delete().where(DatabaseParameter.database == db_name).execute()
+    Group.delete().where(Group.name << groups + [db_name]).execute()
+    if db_name in bd.databases:
+        del bd.databases[db_name]
 
 
-# %% Checks: stop here if an LCI file does not have the expected shape
-problems = []
+# %% Function: import one LCI sheet into one database, linked to one background database
+def import_lci(path, db_name, background_name, background_datasets):
+    with quietly():
+        imp = bi.ExcelImporter(path)
+    sheet_db = imp.db_name
 
-# every case has the six modules A1–A3 ... C3–C4, and nothing else (module B is added in component 2)
-for case_id, group in exchanges.groupby("case_id"):
-    modules = set(group.activity_module)
-    if modules != set(s.MODULES):
-        problems.append(f"{case_id}: modules are {sorted(modules)}, expected {s.MODULES}")
+    # give the database its name for this scenario, and point the background exchanges to the scenario's database
+    imp.db_name = db_name
+    for ds in imp.data:
+        ds["database"] = db_name
+        for exc in ds.get("exchanges", []):
+            if exc.get("database") == sheet_db:
+                exc["database"] = db_name
+            elif exc.get("database") == s.LCI_BACKGROUND_DATABASE:
+                exc["database"] = background_name
 
-# only production and technosphere exchanges (the LCIs have no direct emissions; the model would ignore them)
-for exchange_type in set(exchanges.exchange_type) - {"production", "technosphere"}:
-    problems.append(f"exchanges of type '{exchange_type}' are not handled by the model")
+    with quietly():
+        imp.apply_strategies()
+        imp.match_database(fields=FIELDS)                                    # exchanges within the sheet
+        bi.strategies.link_iterable_by_fields(imp.data, other=background_datasets, fields=FIELDS,
+                                              edge_kinds=["technosphere"])  # exchanges to the background
 
-# every background input points to the ecoinvent database named in settings
-background = exchanges[exchanges.input_is == "background"]
-wrong_database = background[background.input_database != s.LCI_BACKGROUND_DATABASE]
-for _, row in wrong_database.iterrows():
-    problems.append(f"{row.case_id}: '{row.input_name}' is not found in the file and is not from "
-                    f"{s.LCI_BACKGROUND_DATABASE} (database '{row.input_database}')")
+    unlinked = {(e["name"], e.get("reference product"), e.get("location"), e.get("unit")) for e in imp.unlinked}
+    if unlinked:
+        raise ValueError(f"{path.name} ({db_name}): not found in {background_name}:\n" +
+                         "\n".join(" | ".join(map(str, u)) for u in sorted(unlinked)))
 
-# every activity has exactly one production exchange
-production = exchanges[exchanges.exchange_type == "production"].groupby(["case_id", "activity"]).size()
-for (case_id, activity), n in production[production != 1].items():
-    problems.append(f"{case_id}: activity '{activity}' has {n} production exchanges")
+    remove_database(db_name)
+    with quietly():
+        imp.write_database(activate_parameters=True)
 
-# activity names are unique within a case (step 1c finds an input by its name)
-names = exchanges[exchanges.exchange_type == "production"][["case_id", "activity", "activity_reference_product"]]
-for (case_id, activity), n in names.drop_duplicates().groupby(["case_id", "activity"]).size().items():
-    if n > 1:
-        problems.append(f"{case_id}: two activities are called '{activity}'")
-
-if problems:
-    raise ValueError("Problems in the LCI files:\n  " + "\n  ".join(problems))
-print("Checks passed: every case has the six modules, every background input is an ecoinvent dataset.")
+    # exchanges with a formula: attach them to a parameter group, so Brightway recalculates them from the parameters
+    for act in bd.Database(db_name):
+        if any("formula" in e for e in act.exchanges()):
+            parameters.add_exchanges_to_group(f"{db_name}::{act['code']}", act)
 
 
-# %% Save
-exchanges.to_csv(s.STEPS_FOLDER / "1a_lci_exchanges.csv", index=False)
-print("Saved", s.STEPS_FOLDER / "1a_lci_exchanges.csv")
+# %% Import, scenario by scenario
+for scenario, background_name in s.SCENARIOS.items():
+    # the datasets of the background database, read once (matching against them is then fast)
+    background_datasets = [{**{f: a.get(f) for f in FIELDS}, "database": background_name, "code": a["code"]}
+                           for a in bd.Database(background_name)]
+    for path in files:
+        import_lci(path, s.foreground_database(path.stem, scenario), background_name, background_datasets)
+    print(f"{scenario}: {len(files)} databases imported, linked to {background_name}")
+
+with quietly():
+    parameters.recalculate()                                             # all formulas, all databases
+
+
+# %% Check: every case has an activity in each of the six modules
+for path in files:
+    for scenario in s.SCENARIOS:
+        modules = {a.get("module") for a in bd.Database(s.foreground_database(path.stem, scenario))}
+        missing = set(s.MODULES) - modules
+        if missing:
+            raise ValueError(f"{path.stem} ({scenario}): no activity for module(s) {sorted(missing)}")
+print("Check passed: every case has the six modules in both scenarios.")
+
+
+# %% Save all exchanges (today) as one table, to read the LCIs without opening Brightway
+rows = []
+for path in files:
+    for act in bd.Database(s.foreground_database(path.stem, "today")):
+        for e in act.exchanges():
+            rows.append({"case_id": path.stem, "activity": act["name"], "activity_module": act.get("module"),
+                         "exchange_type": e["type"], "input_name": e.input["name"],
+                         "input_reference_product": e.input.get("reference product"),
+                         "input_location": e.input.get("location"), "input_unit": e.input.get("unit"),
+                         "input_database": e.input["database"], "amount": e["amount"],
+                         "formula": e.get("formula", "")})
+exchanges = pd.DataFrame(rows)
+out = s.STEPS_FOLDER / "1a_lci_exchanges.csv"
+exchanges.to_csv(out, index=False)
+print(f"{len(exchanges)} exchanges ({(exchanges.formula != '').sum()} with a formula). Saved {out}")

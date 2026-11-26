@@ -18,8 +18,10 @@ STEPS_FOLDER = PROCESSED_DATA / "unit_lcia_steps"    # intermediate tables of co
 RESULTS_FOLDER = REPO / "04_results"
 
 # ── Brightway ───────────────────────────────────────────────────────────────────────────────────────────────────────
-# Only script 1b uses Brightway. The project holds ecoinvent 3.12 cut-off and the premise 2050 database.
-BRIGHTWAY_PROJECT = "biobased_construction_impact_calculator"
+# Brightway does all LCI and LCIA calculations (steps 1a to 1c). The project holds ecoinvent 3.12 cut-off and the
+# premise 2050 database (a copy of the project of the bcic repo, made on 26 Nov 2026), and, after step 1a, one
+# foreground database per case and scenario.
+BRIGHTWAY_PROJECT = "material_function_explorer"
 
 # The database the LCI sheets point to for every background input.
 LCI_BACKGROUND_DATABASE = "ecoinvent-3.12-cutoff"
@@ -31,13 +33,20 @@ SCENARIOS = {
     "2050": "premise-image-ssp2-l-2050",
 }
 
+
+
+def foreground_database(case_id, scenario):
+    """Name of the Brightway database of one case in one scenario: the case id today, '<case id>__<scenario>' else."""
+    return case_id if scenario == "today" else f"{case_id}__{scenario}"
+
+
 # Impact method: every Brightway method whose name starts with these two parts (25 EF 3.1 categories).
 METHOD_FAMILY = ("ecoinvent-3.12", "EF v3.1")
 
 # ── Life cycle modules (EN 15804), in the order of the chain in the LCI sheets ─────────────────────────────────────
 MODULES = ["A1–A3", "A4", "A5", "C1", "C2", "C3–C4"]
 
-# The two parts of the circular footprint formula (step 1d), reported as their own rows next to the modules:
+# The two parts of the circular footprint formula (added in step 1b), reported as their own rows next to the modules:
 # the correction of A1–A3 for recycled input, and module D.
 CFF_RECYCLED_CONTENT = "A1–A3 recycled content (CFF)"
 MODULE_D = "D"

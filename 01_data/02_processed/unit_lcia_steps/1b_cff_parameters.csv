@@ -1,0 +1,397 @@
+case_id,name,amount,formula,comment
+baseline_aac,cff_mineral_crushed_to_aggregate_A,0.5,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_aac,cff_mineral_crushed_to_aggregate_B,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_aac,cff_mineral_crushed_to_aggregate_LHV,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_aac,cff_mineral_crushed_to_aggregate_Qsin_Qp,1.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_aac,cff_mineral_crushed_to_aggregate_Qsout_Qp,1.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_aac,cff_mineral_crushed_to_aggregate_X_el,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_aac,cff_mineral_crushed_to_aggregate_X_heat,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_aac,cff_mineral_crushed_to_aggregate_incineration,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_aac,cff_mineral_crushed_to_aggregate_mass_share,1.0,,cff_inputs.csv
+baseline_aac,cff_mineral_crushed_to_aggregate_recycling,0.99,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_aac,cff_mineral_crushed_to_aggregate_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_aluminium_extrusion,cff_aluminium_A,0.2,,archetype 'Aluminium' (sourced): A: metals 0.2; R1 70–80 % scrap (Alu-met billet EPD)
+baseline_aluminium_extrusion,cff_aluminium_B,0.0,,archetype 'Aluminium' (sourced): A: metals 0.2; R1 70–80 % scrap (Alu-met billet EPD)
+baseline_aluminium_extrusion,cff_aluminium_LHV,0.0,,archetype 'Aluminium' (sourced): A: metals 0.2; R1 70–80 % scrap (Alu-met billet EPD)
+baseline_aluminium_extrusion,cff_aluminium_Qsin_Qp,1.0,,archetype 'Aluminium' (sourced): A: metals 0.2; R1 70–80 % scrap (Alu-met billet EPD)
+baseline_aluminium_extrusion,cff_aluminium_Qsout_Qp,1.0,,archetype 'Aluminium' (sourced): A: metals 0.2; R1 70–80 % scrap (Alu-met billet EPD)
+baseline_aluminium_extrusion,cff_aluminium_X_el,0.0,,archetype 'Aluminium' (sourced): A: metals 0.2; R1 70–80 % scrap (Alu-met billet EPD)
+baseline_aluminium_extrusion,cff_aluminium_X_heat,0.0,,archetype 'Aluminium' (sourced): A: metals 0.2; R1 70–80 % scrap (Alu-met billet EPD)
+baseline_aluminium_extrusion,cff_aluminium_incineration,0.03,,"cff_inputs.csv (baseline LCI protocol, official run (batch_7))"
+baseline_aluminium_extrusion,cff_aluminium_mass_share,1.0,,cff_inputs.csv
+baseline_aluminium_extrusion,cff_aluminium_recycling,0.94,,"cff_inputs.csv (baseline LCI protocol, official run (batch_7))"
+baseline_aluminium_extrusion,cff_aluminium_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_7))"
+baseline_ceramic_tile,cff_mineral_crushed_to_aggregate_A,0.5,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_ceramic_tile,cff_mineral_crushed_to_aggregate_B,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_ceramic_tile,cff_mineral_crushed_to_aggregate_LHV,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_ceramic_tile,cff_mineral_crushed_to_aggregate_Qsin_Qp,1.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_ceramic_tile,cff_mineral_crushed_to_aggregate_Qsout_Qp,1.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_ceramic_tile,cff_mineral_crushed_to_aggregate_X_el,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_ceramic_tile,cff_mineral_crushed_to_aggregate_X_heat,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_ceramic_tile,cff_mineral_crushed_to_aggregate_incineration,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_2))"
+baseline_ceramic_tile,cff_mineral_crushed_to_aggregate_mass_share,1.0,,cff_inputs.csv
+baseline_ceramic_tile,cff_mineral_crushed_to_aggregate_recycling,0.8,,"cff_inputs.csv (baseline LCI protocol, official run (batch_2))"
+baseline_ceramic_tile,cff_mineral_crushed_to_aggregate_reuse,0.05,,"cff_inputs.csv (baseline LCI protocol, official run (batch_2))"
+baseline_clay_brick_masonry,cff_mineral_crushed_to_aggregate_A,0.5,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_clay_brick_masonry,cff_mineral_crushed_to_aggregate_B,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_clay_brick_masonry,cff_mineral_crushed_to_aggregate_LHV,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_clay_brick_masonry,cff_mineral_crushed_to_aggregate_Qsin_Qp,1.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_clay_brick_masonry,cff_mineral_crushed_to_aggregate_Qsout_Qp,1.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_clay_brick_masonry,cff_mineral_crushed_to_aggregate_X_el,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_clay_brick_masonry,cff_mineral_crushed_to_aggregate_X_heat,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_clay_brick_masonry,cff_mineral_crushed_to_aggregate_incineration,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_6))"
+baseline_clay_brick_masonry,cff_mineral_crushed_to_aggregate_mass_share,1.0,,cff_inputs.csv
+baseline_clay_brick_masonry,cff_mineral_crushed_to_aggregate_recycling,0.99,,"cff_inputs.csv (baseline LCI protocol, official run (batch_6))"
+baseline_clay_brick_masonry,cff_mineral_crushed_to_aggregate_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_6))"
+baseline_clt,cff_solid_wood_A,0.8,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_clt,cff_solid_wood_B,0.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_clt,cff_solid_wood_LHV,18.5,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_clt,cff_solid_wood_Qsin_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_clt,cff_solid_wood_Qsout_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_clt,cff_solid_wood_X_el,0.15,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_clt,cff_solid_wood_X_heat,0.26,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_clt,cff_solid_wood_incineration,0.8,,"cff_inputs.csv (baseline LCI protocol, official run (batch_7))"
+baseline_clt,cff_solid_wood_mass_share,1.0,,cff_inputs.csv
+baseline_clt,cff_solid_wood_recycling,0.1,,"cff_inputs.csv (baseline LCI protocol, official run (batch_7))"
+baseline_clt,cff_solid_wood_reuse,0.05,,"cff_inputs.csv (baseline LCI protocol, official run (batch_7))"
+baseline_concrete_non_structural,cff_mineral_crushed_to_aggregate_A,0.5,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_concrete_non_structural,cff_mineral_crushed_to_aggregate_B,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_concrete_non_structural,cff_mineral_crushed_to_aggregate_LHV,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_concrete_non_structural,cff_mineral_crushed_to_aggregate_Qsin_Qp,1.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_concrete_non_structural,cff_mineral_crushed_to_aggregate_Qsout_Qp,1.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_concrete_non_structural,cff_mineral_crushed_to_aggregate_X_el,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_concrete_non_structural,cff_mineral_crushed_to_aggregate_X_heat,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_concrete_non_structural,cff_mineral_crushed_to_aggregate_incineration,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_concrete_non_structural,cff_mineral_crushed_to_aggregate_mass_share,1.0,,cff_inputs.csv
+baseline_concrete_non_structural,cff_mineral_crushed_to_aggregate_recycling,0.99,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_concrete_non_structural,cff_mineral_crushed_to_aggregate_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_concrete_reinforced_structural,cff_mineral_crushed_to_aggregate_A,0.5,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_concrete_reinforced_structural,cff_mineral_crushed_to_aggregate_B,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_concrete_reinforced_structural,cff_mineral_crushed_to_aggregate_LHV,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_concrete_reinforced_structural,cff_mineral_crushed_to_aggregate_Qsin_Qp,1.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_concrete_reinforced_structural,cff_mineral_crushed_to_aggregate_Qsout_Qp,1.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_concrete_reinforced_structural,cff_mineral_crushed_to_aggregate_X_el,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_concrete_reinforced_structural,cff_mineral_crushed_to_aggregate_X_heat,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_concrete_reinforced_structural,cff_mineral_crushed_to_aggregate_incineration,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_concrete_reinforced_structural,cff_mineral_crushed_to_aggregate_mass_share,0.955,,cff_inputs.csv
+baseline_concrete_reinforced_structural,cff_mineral_crushed_to_aggregate_recycling,0.99,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_concrete_reinforced_structural,cff_mineral_crushed_to_aggregate_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_concrete_reinforced_structural,cff_steel_A,0.2,,"archetype 'Steel' (sourced): A: metals 0.2; R1 = 1 (sections 100 % scrap, bauforumstahl EPD)"
+baseline_concrete_reinforced_structural,cff_steel_B,0.0,,"archetype 'Steel' (sourced): A: metals 0.2; R1 = 1 (sections 100 % scrap, bauforumstahl EPD)"
+baseline_concrete_reinforced_structural,cff_steel_LHV,0.0,,"archetype 'Steel' (sourced): A: metals 0.2; R1 = 1 (sections 100 % scrap, bauforumstahl EPD)"
+baseline_concrete_reinforced_structural,cff_steel_Qsin_Qp,1.0,,"archetype 'Steel' (sourced): A: metals 0.2; R1 = 1 (sections 100 % scrap, bauforumstahl EPD)"
+baseline_concrete_reinforced_structural,cff_steel_Qsout_Qp,1.0,,"archetype 'Steel' (sourced): A: metals 0.2; R1 = 1 (sections 100 % scrap, bauforumstahl EPD)"
+baseline_concrete_reinforced_structural,cff_steel_X_el,0.0,,"archetype 'Steel' (sourced): A: metals 0.2; R1 = 1 (sections 100 % scrap, bauforumstahl EPD)"
+baseline_concrete_reinforced_structural,cff_steel_X_heat,0.0,,"archetype 'Steel' (sourced): A: metals 0.2; R1 = 1 (sections 100 % scrap, bauforumstahl EPD)"
+baseline_concrete_reinforced_structural,cff_steel_incineration,0.0,,"cff_inputs.csv (written by hand from the LCI (Claude, 24 Nov 2026); to check)"
+baseline_concrete_reinforced_structural,cff_steel_mass_share,0.045,,cff_inputs.csv
+baseline_concrete_reinforced_structural,cff_steel_recycling,0.99,,"cff_inputs.csv (written by hand from the LCI (Claude, 24 Nov 2026); to check)"
+baseline_concrete_reinforced_structural,cff_steel_reuse,0.0,,"cff_inputs.csv (written by hand from the LCI (Claude, 24 Nov 2026); to check)"
+baseline_cork,cff_other_plant_based_A,0.8,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_cork,cff_other_plant_based_B,0.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_cork,cff_other_plant_based_LHV,16.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_cork,cff_other_plant_based_Qsin_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_cork,cff_other_plant_based_Qsout_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_cork,cff_other_plant_based_X_el,0.15,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_cork,cff_other_plant_based_X_heat,0.26,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_cork,cff_other_plant_based_incineration,0.95,,"cff_inputs.csv (baseline LCI protocol, official run (batch_1))"
+baseline_cork,cff_other_plant_based_mass_share,1.0,,cff_inputs.csv
+baseline_cork,cff_other_plant_based_recycling,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_1))"
+baseline_cork,cff_other_plant_based_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_1))"
+baseline_cotton_canvas,cff_other_plant_based_A,0.8,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_cotton_canvas,cff_other_plant_based_B,0.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_cotton_canvas,cff_other_plant_based_LHV,16.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_cotton_canvas,cff_other_plant_based_Qsin_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_cotton_canvas,cff_other_plant_based_Qsout_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_cotton_canvas,cff_other_plant_based_X_el,0.15,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_cotton_canvas,cff_other_plant_based_X_heat,0.26,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_cotton_canvas,cff_other_plant_based_incineration,0.95,,"cff_inputs.csv (baseline LCI protocol, official run (batch_2))"
+baseline_cotton_canvas,cff_other_plant_based_mass_share,1.0,,cff_inputs.csv
+baseline_cotton_canvas,cff_other_plant_based_recycling,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_2))"
+baseline_cotton_canvas,cff_other_plant_based_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_2))"
+baseline_engineered_bamboo,cff_solid_wood_A,0.8,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_engineered_bamboo,cff_solid_wood_B,0.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_engineered_bamboo,cff_solid_wood_LHV,18.5,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_engineered_bamboo,cff_solid_wood_Qsin_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_engineered_bamboo,cff_solid_wood_Qsout_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_engineered_bamboo,cff_solid_wood_X_el,0.15,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_engineered_bamboo,cff_solid_wood_X_heat,0.26,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_engineered_bamboo,cff_solid_wood_incineration,0.8,,"cff_inputs.csv (baseline LCI protocol, official run (batch_3))"
+baseline_engineered_bamboo,cff_solid_wood_mass_share,1.0,,cff_inputs.csv
+baseline_engineered_bamboo,cff_solid_wood_recycling,0.1,,"cff_inputs.csv (baseline LCI protocol, official run (batch_3))"
+baseline_engineered_bamboo,cff_solid_wood_reuse,0.05,,"cff_inputs.csv (baseline LCI protocol, official run (batch_3))"
+baseline_fibre_cement,cff_mineral_crushed_to_aggregate_A,0.5,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_fibre_cement,cff_mineral_crushed_to_aggregate_B,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_fibre_cement,cff_mineral_crushed_to_aggregate_LHV,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_fibre_cement,cff_mineral_crushed_to_aggregate_Qsin_Qp,1.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_fibre_cement,cff_mineral_crushed_to_aggregate_Qsout_Qp,1.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_fibre_cement,cff_mineral_crushed_to_aggregate_X_el,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_fibre_cement,cff_mineral_crushed_to_aggregate_X_heat,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_fibre_cement,cff_mineral_crushed_to_aggregate_incineration,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_1))"
+baseline_fibre_cement,cff_mineral_crushed_to_aggregate_mass_share,1.0,,cff_inputs.csv
+baseline_fibre_cement,cff_mineral_crushed_to_aggregate_recycling,0.99,,"cff_inputs.csv (baseline LCI protocol, official run (batch_1))"
+baseline_fibre_cement,cff_mineral_crushed_to_aggregate_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_1))"
+baseline_glulam,cff_solid_wood_A,0.8,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_glulam,cff_solid_wood_B,0.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_glulam,cff_solid_wood_LHV,18.5,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_glulam,cff_solid_wood_Qsin_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_glulam,cff_solid_wood_Qsout_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_glulam,cff_solid_wood_X_el,0.15,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_glulam,cff_solid_wood_X_heat,0.26,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_glulam,cff_solid_wood_incineration,0.8,,"cff_inputs.csv (baseline LCI protocol, official run (batch_7))"
+baseline_glulam,cff_solid_wood_mass_share,1.0,,cff_inputs.csv
+baseline_glulam,cff_solid_wood_recycling,0.1,,"cff_inputs.csv (baseline LCI protocol, official run (batch_7))"
+baseline_glulam,cff_solid_wood_reuse,0.05,,"cff_inputs.csv (baseline LCI protocol, official run (batch_7))"
+baseline_gypsum_board,cff_gypsum_A,0.5,,archetype 'Gypsum' (assumption): no Annex C default found; mineral value used
+baseline_gypsum_board,cff_gypsum_B,0.0,,archetype 'Gypsum' (assumption): no Annex C default found; mineral value used
+baseline_gypsum_board,cff_gypsum_LHV,0.0,,archetype 'Gypsum' (assumption): no Annex C default found; mineral value used
+baseline_gypsum_board,cff_gypsum_Qsin_Qp,1.0,,archetype 'Gypsum' (assumption): no Annex C default found; mineral value used
+baseline_gypsum_board,cff_gypsum_Qsout_Qp,1.0,,archetype 'Gypsum' (assumption): no Annex C default found; mineral value used
+baseline_gypsum_board,cff_gypsum_X_el,0.0,,archetype 'Gypsum' (assumption): no Annex C default found; mineral value used
+baseline_gypsum_board,cff_gypsum_X_heat,0.0,,archetype 'Gypsum' (assumption): no Annex C default found; mineral value used
+baseline_gypsum_board,cff_gypsum_incineration,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_5))"
+baseline_gypsum_board,cff_gypsum_mass_share,1.0,,cff_inputs.csv
+baseline_gypsum_board,cff_gypsum_recycling,0.05,,"cff_inputs.csv (baseline LCI protocol, official run (batch_5))"
+baseline_gypsum_board,cff_gypsum_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_5))"
+baseline_hemp_fibre_mat,cff_other_plant_based_A,0.8,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_hemp_fibre_mat,cff_other_plant_based_B,0.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_hemp_fibre_mat,cff_other_plant_based_LHV,16.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_hemp_fibre_mat,cff_other_plant_based_Qsin_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_hemp_fibre_mat,cff_other_plant_based_Qsout_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_hemp_fibre_mat,cff_other_plant_based_X_el,0.15,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_hemp_fibre_mat,cff_other_plant_based_X_heat,0.26,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_hemp_fibre_mat,cff_other_plant_based_incineration,0.95,,"cff_inputs.csv (baseline LCI protocol, official run (batch_3))"
+baseline_hemp_fibre_mat,cff_other_plant_based_mass_share,1.0,,cff_inputs.csv
+baseline_hemp_fibre_mat,cff_other_plant_based_recycling,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_3))"
+baseline_hemp_fibre_mat,cff_other_plant_based_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_3))"
+baseline_hempcrete,cff_mineral_crushed_to_aggregate_A,0.5,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_hempcrete,cff_mineral_crushed_to_aggregate_B,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_hempcrete,cff_mineral_crushed_to_aggregate_LHV,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_hempcrete,cff_mineral_crushed_to_aggregate_Qsin_Qp,1.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_hempcrete,cff_mineral_crushed_to_aggregate_Qsout_Qp,1.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_hempcrete,cff_mineral_crushed_to_aggregate_X_el,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_hempcrete,cff_mineral_crushed_to_aggregate_X_heat,0.0,,"archetype 'Mineral, crushed to aggregate' (assumption): A: concrete 0.5 (PEFCR guidance v6.3); Q ratios assumption"
+baseline_hempcrete,cff_mineral_crushed_to_aggregate_incineration,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_5))"
+baseline_hempcrete,cff_mineral_crushed_to_aggregate_mass_share,1.0,,cff_inputs.csv
+baseline_hempcrete,cff_mineral_crushed_to_aggregate_recycling,0.99,,"cff_inputs.csv (baseline LCI protocol, official run (batch_5))"
+baseline_hempcrete,cff_mineral_crushed_to_aggregate_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_5))"
+baseline_mdf,cff_wood_panels_A,0.8,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_mdf,cff_wood_panels_B,0.0,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_mdf,cff_wood_panels_LHV,17.0,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_mdf,cff_wood_panels_Qsin_Qp,1.0,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_mdf,cff_wood_panels_Qsout_Qp,1.0,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_mdf,cff_wood_panels_X_el,0.15,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_mdf,cff_wood_panels_X_heat,0.26,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_mdf,cff_wood_panels_incineration,0.85,,"cff_inputs.csv (baseline LCI protocol, official run (batch_6))"
+baseline_mdf,cff_wood_panels_mass_share,1.0,,cff_inputs.csv
+baseline_mdf,cff_wood_panels_recycling,0.1,,"cff_inputs.csv (baseline LCI protocol, official run (batch_6))"
+baseline_mdf,cff_wood_panels_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_6))"
+baseline_mycelium,cff_other_plant_based_A,0.8,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_mycelium,cff_other_plant_based_B,0.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_mycelium,cff_other_plant_based_LHV,16.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_mycelium,cff_other_plant_based_Qsin_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_mycelium,cff_other_plant_based_Qsout_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_mycelium,cff_other_plant_based_X_el,0.15,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_mycelium,cff_other_plant_based_X_heat,0.26,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+baseline_mycelium,cff_other_plant_based_incineration,0.95,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_mycelium,cff_other_plant_based_mass_share,1.0,,cff_inputs.csv
+baseline_mycelium,cff_other_plant_based_recycling,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_mycelium,cff_other_plant_based_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_osb3,cff_wood_panels_A,0.8,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_osb3,cff_wood_panels_B,0.0,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_osb3,cff_wood_panels_LHV,17.0,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_osb3,cff_wood_panels_Qsin_Qp,1.0,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_osb3,cff_wood_panels_Qsout_Qp,1.0,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_osb3,cff_wood_panels_X_el,0.15,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_osb3,cff_wood_panels_X_heat,0.26,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_osb3,cff_wood_panels_incineration,0.85,,"cff_inputs.csv (baseline LCI protocol, official run (batch_3))"
+baseline_osb3,cff_wood_panels_mass_share,1.0,,cff_inputs.csv
+baseline_osb3,cff_wood_panels_recycling,0.1,,"cff_inputs.csv (baseline LCI protocol, official run (batch_3))"
+baseline_osb3,cff_wood_panels_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_3))"
+baseline_plywood,cff_wood_panels_A,0.8,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_plywood,cff_wood_panels_B,0.0,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_plywood,cff_wood_panels_LHV,17.0,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_plywood,cff_wood_panels_Qsin_Qp,1.0,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_plywood,cff_wood_panels_Qsout_Qp,1.0,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_plywood,cff_wood_panels_X_el,0.15,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_plywood,cff_wood_panels_X_heat,0.26,,archetype 'Wood panels' (assumption): as solid wood; LHV lowered for resin: assumption
+baseline_plywood,cff_wood_panels_incineration,0.85,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_plywood,cff_wood_panels_mass_share,1.0,,cff_inputs.csv
+baseline_plywood,cff_wood_panels_recycling,0.1,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_plywood,cff_wood_panels_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_4))"
+baseline_ptfe_coated_glass_fabric,cff_coated_fabrics_and_composites_A,0.5,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+baseline_ptfe_coated_glass_fabric,cff_coated_fabrics_and_composites_B,0.0,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+baseline_ptfe_coated_glass_fabric,cff_coated_fabrics_and_composites_LHV,20.0,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+baseline_ptfe_coated_glass_fabric,cff_coated_fabrics_and_composites_Qsin_Qp,0.5,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+baseline_ptfe_coated_glass_fabric,cff_coated_fabrics_and_composites_Qsout_Qp,0.5,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+baseline_ptfe_coated_glass_fabric,cff_coated_fabrics_and_composites_X_el,0.15,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+baseline_ptfe_coated_glass_fabric,cff_coated_fabrics_and_composites_X_heat,0.26,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+baseline_ptfe_coated_glass_fabric,cff_coated_fabrics_and_composites_incineration,0.85,,"cff_inputs.csv (baseline LCI protocol, official run (batch_5))"
+baseline_ptfe_coated_glass_fabric,cff_coated_fabrics_and_composites_mass_share,1.0,,cff_inputs.csv
+baseline_ptfe_coated_glass_fabric,cff_coated_fabrics_and_composites_recycling,0.05,,"cff_inputs.csv (baseline LCI protocol, official run (batch_5))"
+baseline_ptfe_coated_glass_fabric,cff_coated_fabrics_and_composites_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_5))"
+baseline_pvc_coated_polyester,cff_coated_fabrics_and_composites_A,0.5,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+baseline_pvc_coated_polyester,cff_coated_fabrics_and_composites_B,0.0,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+baseline_pvc_coated_polyester,cff_coated_fabrics_and_composites_LHV,20.0,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+baseline_pvc_coated_polyester,cff_coated_fabrics_and_composites_Qsin_Qp,0.5,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+baseline_pvc_coated_polyester,cff_coated_fabrics_and_composites_Qsout_Qp,0.5,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+baseline_pvc_coated_polyester,cff_coated_fabrics_and_composites_X_el,0.15,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+baseline_pvc_coated_polyester,cff_coated_fabrics_and_composites_X_heat,0.26,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+baseline_pvc_coated_polyester,cff_coated_fabrics_and_composites_incineration,0.85,,"cff_inputs.csv (baseline LCI protocol, official run (batch_6))"
+baseline_pvc_coated_polyester,cff_coated_fabrics_and_composites_mass_share,1.0,,cff_inputs.csv
+baseline_pvc_coated_polyester,cff_coated_fabrics_and_composites_recycling,0.05,,"cff_inputs.csv (baseline LCI protocol, official run (batch_6))"
+baseline_pvc_coated_polyester,cff_coated_fabrics_and_composites_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_6))"
+baseline_pvc_u,cff_pvc_A,0.5,,archetype 'PVC' (assumption): A: plastics 0.5; Q ratios and LHV assumptions
+baseline_pvc_u,cff_pvc_B,0.0,,archetype 'PVC' (assumption): A: plastics 0.5; Q ratios and LHV assumptions
+baseline_pvc_u,cff_pvc_LHV,18.0,,archetype 'PVC' (assumption): A: plastics 0.5; Q ratios and LHV assumptions
+baseline_pvc_u,cff_pvc_Qsin_Qp,0.9,,archetype 'PVC' (assumption): A: plastics 0.5; Q ratios and LHV assumptions
+baseline_pvc_u,cff_pvc_Qsout_Qp,0.9,,archetype 'PVC' (assumption): A: plastics 0.5; Q ratios and LHV assumptions
+baseline_pvc_u,cff_pvc_X_el,0.15,,archetype 'PVC' (assumption): A: plastics 0.5; Q ratios and LHV assumptions
+baseline_pvc_u,cff_pvc_X_heat,0.26,,archetype 'PVC' (assumption): A: plastics 0.5; Q ratios and LHV assumptions
+baseline_pvc_u,cff_pvc_incineration,0.1,,"cff_inputs.csv (baseline LCI protocol, official run (batch_2))"
+baseline_pvc_u,cff_pvc_mass_share,1.0,,cff_inputs.csv
+baseline_pvc_u,cff_pvc_recycling,0.8,,"cff_inputs.csv (baseline LCI protocol, official run (batch_2))"
+baseline_pvc_u,cff_pvc_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_2))"
+baseline_sawn_hardwood_oak,cff_solid_wood_A,0.8,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_sawn_hardwood_oak,cff_solid_wood_B,0.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_sawn_hardwood_oak,cff_solid_wood_LHV,18.5,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_sawn_hardwood_oak,cff_solid_wood_Qsin_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_sawn_hardwood_oak,cff_solid_wood_Qsout_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_sawn_hardwood_oak,cff_solid_wood_X_el,0.15,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_sawn_hardwood_oak,cff_solid_wood_X_heat,0.26,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_sawn_hardwood_oak,cff_solid_wood_incineration,0.8,,"cff_inputs.csv (baseline LCI protocol, official run (batch_2))"
+baseline_sawn_hardwood_oak,cff_solid_wood_mass_share,1.0,,cff_inputs.csv
+baseline_sawn_hardwood_oak,cff_solid_wood_recycling,0.1,,"cff_inputs.csv (baseline LCI protocol, official run (batch_2))"
+baseline_sawn_hardwood_oak,cff_solid_wood_reuse,0.05,,"cff_inputs.csv (baseline LCI protocol, official run (batch_2))"
+baseline_sawn_softwood,cff_solid_wood_A,0.8,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_sawn_softwood,cff_solid_wood_B,0.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_sawn_softwood,cff_solid_wood_LHV,18.5,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_sawn_softwood,cff_solid_wood_Qsin_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_sawn_softwood,cff_solid_wood_Qsout_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_sawn_softwood,cff_solid_wood_X_el,0.15,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_sawn_softwood,cff_solid_wood_X_heat,0.26,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+baseline_sawn_softwood,cff_solid_wood_incineration,0.8,,"cff_inputs.csv (baseline LCI protocol, official run (batch_1))"
+baseline_sawn_softwood,cff_solid_wood_mass_share,1.0,,cff_inputs.csv
+baseline_sawn_softwood,cff_solid_wood_recycling,0.1,,"cff_inputs.csv (baseline LCI protocol, official run (batch_1))"
+baseline_sawn_softwood,cff_solid_wood_reuse,0.05,,"cff_inputs.csv (baseline LCI protocol, official run (batch_1))"
+baseline_stone_wool,cff_mineral_wool_A,0.5,,archetype 'Mineral wool' (assumption): no Annex C default found
+baseline_stone_wool,cff_mineral_wool_B,0.0,,archetype 'Mineral wool' (assumption): no Annex C default found
+baseline_stone_wool,cff_mineral_wool_LHV,0.0,,archetype 'Mineral wool' (assumption): no Annex C default found
+baseline_stone_wool,cff_mineral_wool_Qsin_Qp,1.0,,archetype 'Mineral wool' (assumption): no Annex C default found
+baseline_stone_wool,cff_mineral_wool_Qsout_Qp,1.0,,archetype 'Mineral wool' (assumption): no Annex C default found
+baseline_stone_wool,cff_mineral_wool_X_el,0.0,,archetype 'Mineral wool' (assumption): no Annex C default found
+baseline_stone_wool,cff_mineral_wool_X_heat,0.0,,archetype 'Mineral wool' (assumption): no Annex C default found
+baseline_stone_wool,cff_mineral_wool_incineration,0.05,,"cff_inputs.csv (baseline LCI protocol, official run (batch_1))"
+baseline_stone_wool,cff_mineral_wool_mass_share,1.0,,cff_inputs.csv
+baseline_stone_wool,cff_mineral_wool_recycling,0.1,,"cff_inputs.csv (baseline LCI protocol, official run (batch_1))"
+baseline_stone_wool,cff_mineral_wool_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_1))"
+baseline_structural_steel,cff_steel_A,0.2,,"archetype 'Steel' (sourced): A: metals 0.2; R1 = 1 (sections 100 % scrap, bauforumstahl EPD)"
+baseline_structural_steel,cff_steel_B,0.0,,"archetype 'Steel' (sourced): A: metals 0.2; R1 = 1 (sections 100 % scrap, bauforumstahl EPD)"
+baseline_structural_steel,cff_steel_LHV,0.0,,"archetype 'Steel' (sourced): A: metals 0.2; R1 = 1 (sections 100 % scrap, bauforumstahl EPD)"
+baseline_structural_steel,cff_steel_Qsin_Qp,1.0,,"archetype 'Steel' (sourced): A: metals 0.2; R1 = 1 (sections 100 % scrap, bauforumstahl EPD)"
+baseline_structural_steel,cff_steel_Qsout_Qp,1.0,,"archetype 'Steel' (sourced): A: metals 0.2; R1 = 1 (sections 100 % scrap, bauforumstahl EPD)"
+baseline_structural_steel,cff_steel_X_el,0.0,,"archetype 'Steel' (sourced): A: metals 0.2; R1 = 1 (sections 100 % scrap, bauforumstahl EPD)"
+baseline_structural_steel,cff_steel_X_heat,0.0,,"archetype 'Steel' (sourced): A: metals 0.2; R1 = 1 (sections 100 % scrap, bauforumstahl EPD)"
+baseline_structural_steel,cff_steel_incineration,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_6))"
+baseline_structural_steel,cff_steel_mass_share,1.0,,cff_inputs.csv
+baseline_structural_steel,cff_steel_recycling,0.94,,"cff_inputs.csv (baseline LCI protocol, official run (batch_6))"
+baseline_structural_steel,cff_steel_reuse,0.05,,"cff_inputs.csv (baseline LCI protocol, official run (batch_6))"
+baseline_toughened_glass,cff_flat_glass_A,0.2,,"archetype 'Flat glass' (assumption): A: glass 0.2 (Annex C, container glass); R1 = cullet share (BV Flachglas EPD)"
+baseline_toughened_glass,cff_flat_glass_B,0.0,,"archetype 'Flat glass' (assumption): A: glass 0.2 (Annex C, container glass); R1 = cullet share (BV Flachglas EPD)"
+baseline_toughened_glass,cff_flat_glass_LHV,0.0,,"archetype 'Flat glass' (assumption): A: glass 0.2 (Annex C, container glass); R1 = cullet share (BV Flachglas EPD)"
+baseline_toughened_glass,cff_flat_glass_Qsin_Qp,1.0,,"archetype 'Flat glass' (assumption): A: glass 0.2 (Annex C, container glass); R1 = cullet share (BV Flachglas EPD)"
+baseline_toughened_glass,cff_flat_glass_Qsout_Qp,1.0,,"archetype 'Flat glass' (assumption): A: glass 0.2 (Annex C, container glass); R1 = cullet share (BV Flachglas EPD)"
+baseline_toughened_glass,cff_flat_glass_X_el,0.0,,"archetype 'Flat glass' (assumption): A: glass 0.2 (Annex C, container glass); R1 = cullet share (BV Flachglas EPD)"
+baseline_toughened_glass,cff_flat_glass_X_heat,0.0,,"archetype 'Flat glass' (assumption): A: glass 0.2 (Annex C, container glass); R1 = cullet share (BV Flachglas EPD)"
+baseline_toughened_glass,cff_flat_glass_incineration,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_5))"
+baseline_toughened_glass,cff_flat_glass_mass_share,1.0,,cff_inputs.csv
+baseline_toughened_glass,cff_flat_glass_recycling,0.7,,"cff_inputs.csv (baseline LCI protocol, official run (batch_5))"
+baseline_toughened_glass,cff_flat_glass_reuse,0.0,,"cff_inputs.csv (baseline LCI protocol, official run (batch_5))"
+raw_biopol_prototype,cff_other_plant_based_A,0.8,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_biopol_prototype,cff_other_plant_based_B,0.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_biopol_prototype,cff_other_plant_based_LHV,16.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_biopol_prototype,cff_other_plant_based_Qsin_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_biopol_prototype,cff_other_plant_based_Qsout_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_biopol_prototype,cff_other_plant_based_X_el,0.15,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_biopol_prototype,cff_other_plant_based_X_heat,0.26,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_biopol_prototype,cff_other_plant_based_incineration,0.95,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_biopol_prototype,cff_other_plant_based_mass_share,1.0,,cff_inputs.csv
+raw_biopol_prototype,cff_other_plant_based_recycling,0.0,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_biopol_prototype,cff_other_plant_based_reuse,0.0,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_biopol_scaled_up,cff_other_plant_based_A,0.8,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_biopol_scaled_up,cff_other_plant_based_B,0.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_biopol_scaled_up,cff_other_plant_based_LHV,16.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_biopol_scaled_up,cff_other_plant_based_Qsin_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_biopol_scaled_up,cff_other_plant_based_Qsout_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_biopol_scaled_up,cff_other_plant_based_X_el,0.15,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_biopol_scaled_up,cff_other_plant_based_X_heat,0.26,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_biopol_scaled_up,cff_other_plant_based_incineration,0.95,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_biopol_scaled_up,cff_other_plant_based_mass_share,1.0,,cff_inputs.csv
+raw_biopol_scaled_up,cff_other_plant_based_recycling,0.0,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_biopol_scaled_up,cff_other_plant_based_reuse,0.0,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_cfw_prototype,cff_coated_fabrics_and_composites_A,0.5,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+raw_cfw_prototype,cff_coated_fabrics_and_composites_B,0.0,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+raw_cfw_prototype,cff_coated_fabrics_and_composites_LHV,20.0,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+raw_cfw_prototype,cff_coated_fabrics_and_composites_Qsin_Qp,0.5,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+raw_cfw_prototype,cff_coated_fabrics_and_composites_Qsout_Qp,0.5,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+raw_cfw_prototype,cff_coated_fabrics_and_composites_X_el,0.15,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+raw_cfw_prototype,cff_coated_fabrics_and_composites_X_heat,0.26,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+raw_cfw_prototype,cff_coated_fabrics_and_composites_incineration,1.0,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_cfw_prototype,cff_coated_fabrics_and_composites_mass_share,1.0,,cff_inputs.csv
+raw_cfw_prototype,cff_coated_fabrics_and_composites_recycling,0.0,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_cfw_prototype,cff_coated_fabrics_and_composites_reuse,0.0,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_cfw_scaled_up,cff_coated_fabrics_and_composites_A,0.5,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+raw_cfw_scaled_up,cff_coated_fabrics_and_composites_B,0.0,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+raw_cfw_scaled_up,cff_coated_fabrics_and_composites_LHV,20.0,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+raw_cfw_scaled_up,cff_coated_fabrics_and_composites_Qsin_Qp,0.5,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+raw_cfw_scaled_up,cff_coated_fabrics_and_composites_Qsout_Qp,0.5,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+raw_cfw_scaled_up,cff_coated_fabrics_and_composites_X_el,0.15,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+raw_cfw_scaled_up,cff_coated_fabrics_and_composites_X_heat,0.26,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
+raw_cfw_scaled_up,cff_coated_fabrics_and_composites_incineration,1.0,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_cfw_scaled_up,cff_coated_fabrics_and_composites_mass_share,1.0,,cff_inputs.csv
+raw_cfw_scaled_up,cff_coated_fabrics_and_composites_recycling,0.0,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_cfw_scaled_up,cff_coated_fabrics_and_composites_reuse,0.0,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_knit_prototype,cff_other_plant_based_A,0.8,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_knit_prototype,cff_other_plant_based_B,0.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_knit_prototype,cff_other_plant_based_LHV,16.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_knit_prototype,cff_other_plant_based_Qsin_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_knit_prototype,cff_other_plant_based_Qsout_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_knit_prototype,cff_other_plant_based_X_el,0.15,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_knit_prototype,cff_other_plant_based_X_heat,0.26,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_knit_prototype,cff_other_plant_based_incineration,0.95,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_knit_prototype,cff_other_plant_based_mass_share,1.0,,cff_inputs.csv
+raw_knit_prototype,cff_other_plant_based_recycling,0.0,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_knit_prototype,cff_other_plant_based_reuse,0.0,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_knit_scaled_up,cff_other_plant_based_A,0.8,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_knit_scaled_up,cff_other_plant_based_B,0.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_knit_scaled_up,cff_other_plant_based_LHV,16.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_knit_scaled_up,cff_other_plant_based_Qsin_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_knit_scaled_up,cff_other_plant_based_Qsout_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_knit_scaled_up,cff_other_plant_based_X_el,0.15,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_knit_scaled_up,cff_other_plant_based_X_heat,0.26,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
+raw_knit_scaled_up,cff_other_plant_based_incineration,0.95,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_knit_scaled_up,cff_other_plant_based_mass_share,1.0,,cff_inputs.csv
+raw_knit_scaled_up,cff_other_plant_based_recycling,0.0,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_knit_scaled_up,cff_other_plant_based_reuse,0.0,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_timber_prototype,cff_solid_wood_A,0.8,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+raw_timber_prototype,cff_solid_wood_B,0.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+raw_timber_prototype,cff_solid_wood_LHV,18.5,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+raw_timber_prototype,cff_solid_wood_Qsin_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+raw_timber_prototype,cff_solid_wood_Qsout_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+raw_timber_prototype,cff_solid_wood_X_el,0.15,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+raw_timber_prototype,cff_solid_wood_X_heat,0.26,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+raw_timber_prototype,cff_solid_wood_incineration,0.8,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_timber_prototype,cff_solid_wood_mass_share,1.0,,cff_inputs.csv
+raw_timber_prototype,cff_solid_wood_recycling,0.1,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_timber_prototype,cff_solid_wood_reuse,0.05,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_timber_scaled_up,cff_solid_wood_A,0.8,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+raw_timber_scaled_up,cff_solid_wood_B,0.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+raw_timber_scaled_up,cff_solid_wood_LHV,18.5,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+raw_timber_scaled_up,cff_solid_wood_Qsin_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+raw_timber_scaled_up,cff_solid_wood_Qsout_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+raw_timber_scaled_up,cff_solid_wood_X_el,0.15,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+raw_timber_scaled_up,cff_solid_wood_X_heat,0.26,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
+raw_timber_scaled_up,cff_solid_wood_incineration,0.8,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_timber_scaled_up,cff_solid_wood_mass_share,1.0,,cff_inputs.csv
+raw_timber_scaled_up,cff_solid_wood_recycling,0.1,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_timber_scaled_up,cff_solid_wood_reuse,0.05,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet

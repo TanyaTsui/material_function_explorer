@@ -20,8 +20,12 @@ IMAGE SSP2-L pathway for 2050). Only the background changes between them; the LC
 
 **Impact method:** EF 3.1, all 25 categories as implemented in ecoinvent 3.12 (`ecoinvent-3.12 / EF v3.1` in Brightway).
 
-**Deterministic:** each exchange is taken at its typical value (the `amount` column of the LCI sheet). The ranges in
-the RAW sheets are not used here.
+**Brightway does all calculations.** The LCI sheets are imported into Brightway (bw2io), with their parameters, and
+all LCI and LCIA calculations are done by Brightway (bw2calc). Versions are pinned in `environment.yml`.
+
+**Deterministic:** each parameter is taken at its typical value. The parameters of the RAW sheets and of the CFF carry
+ranges (stats_arrays columns), so that sensitivity and uncertainty analysis can be run on the same Brightway databases
+later; they are not used here.
 
 ## 2. Life cycle modules (EN 15804)
 
@@ -41,35 +45,33 @@ the RAW sheets are not used here.
 The RAW workbooks originally also held B3 (repair) and B4 (replacement) blocks. They were removed when the workbooks
 were split per variant (24 Nov 2026), so that module B is counted once, in component 2. At typical values both were 0.
 
-## 3. Modules A and C (steps 1a to 1c)
+## 3. Modules A and C (steps 1a and 1c)
 
-Each LCI sheet is a chain of blocks: A1–A3 → A4 → A5 → C1 → C2 → C3–C4. Each block's first input is the output of the
-block before it, so the last activity of a block needs everything up to the end of that block.
+Each LCI sheet is a chain of blocks: A1–A3 → A4 → A5 → C1 → C2 → C3–C4 (the `module` field of each activity). Each
+block's first input is the output of the block before it, so the last activity of a block needs everything up to the
+end of that block.
 
-1. **Impact of one unit of every ecoinvent dataset used** (step 1b, Brightway): for each background dataset of the LCIs
-   and each dataset of the CFF (section 4), the EF 3.1 score of one unit (1 kg, 1 kWh, 1 tkm, 1 MJ, ...), per scenario.
-   A dataset missing in the 2050 database gets today's value (noted in the output table).
-2. **Cumulative inventory of an activity** (step 1c), per unit of its output: the amount of every ecoinvent dataset it
-   needs, upstream included:
+1. **Import** (step 1a): each sheet becomes one Brightway database per scenario: `<case id>`, linked to ecoinvent 3.12
+   cut-off, and `<case id>__2050`, linked to the premise 2050 database. The sheet's parameters become database
+   parameters, and Brightway recalculates the exchanges that have a formula. The import stops if an exchange cannot be
+   linked to the scenario's database.
+2. **Cumulative impact** (step 1c): for every case, Brightway calculates the impact of 1 unit of the last activity of
+   each module, i.e. the impact cumulated from cradle to the end of that module, for the 25 EF 3.1 categories. Per
+   scenario, one Brightway LCA holds all cases; its matrix is factorised once and solved for each module end in turn.
+3. **Impact of a module** = cumulative(end of M) − cumulative(end of the module before M), with nothing before A1–A3.
+   The modules therefore add up to the cradle-to-grave impact of 1 kg.
 
-   `inventory(activity) = Σ over its inputs of amount × inventory(input) / amount produced`
+**Losses.** When A5 needs, for example, 1.03 kg delivered per kg installed, step 3 subtracts the cumulative impact of
+1 kg (not 1.03 kg) delivered, so the production and transport of the lost 0.03 kg are counted in A5, as EN 15804 asks.
 
-   where the inventory of an ecoinvent input is just its own amount, and the inventory of an activity of the same LCI
-   sheet is found the same way.
-3. **Inventory of a module**: `inventory(M) = inventory(end of M) − inventory(end of the module before M)`, with nothing
-   before A1–A3. The modules therefore add up to the cradle-to-grave inventory of 1 kg.
-4. **Impact of a module** = Σ over its inventory of amount × impact of one unit (step 1).
+**Precision.** Brightway stores matrix values as 32-bit floats, so results can differ from a calculation in 64-bit
+floats by about one in a million; differences between modules magnify this slightly.
 
-The inventory per module (`unit_lcia_steps/1c_inventory_by_module.csv`) is the same in both scenarios and shows, for
-every case, how much of each ecoinvent dataset each module uses.
+**Check.** Step 1f compares the results with those of the first version of the model (26 Nov 2026), which did the same
+calculation in its own scripts (`01_data/02_processed/reference_old_pipeline/`). They agree apart from Brightway's
+rounding and one expected difference (section 4).
 
-**Losses.** When A5 needs, for example, 1.03 kg delivered per kg installed, step 3 subtracts 1 kg (not 1.03 kg) of the
-A4 inventory, so the production and transport of the lost 0.03 kg are counted in A5, as EN 15804 asks.
-
-**Check.** Step 1g recomputes the cradle-to-grave impact of every case with the matrix method (all foreground
-activities of the sheet solved as one system of linear equations) and stops if it differs from the sum of the modules.
-
-## 4. Circular footprint formula: recycled input and module D (step 1d)
+## 4. Circular footprint formula: recycled input and module D (step 1b)
 
 **Principle.** The LCI sheets hold only physical flows: what goes in and out, in what amounts. The allocation of
 recycling between the user and the supplier of recycled material is a method choice, applied by the model on both
@@ -90,8 +92,27 @@ material credit (D)               = −(1 − A) × (R_recycling + R_reuse) × (
 energy credit (D)                 = −(1 − B) × R_incineration × LHV × (X_heat × E_heat + X_el × E_el / 3.6)
 ```
 
-**Recycled content.** `m_recycled` is the kg of the archetype's recycled material in the A1–A3 inventory of the case
-(step 1c), so the recycled content is read from the LCI itself, losses in production included. With the correction,
+**In Brightway** (step 1b). The parameters (A, Qsin/Qp, Qsout/Qp, B, LHV, X_heat, X_el, mass share, end-of-life
+shares) become database parameters of each case, named `cff_<archetype>_<parameter>`
+(`unit_lcia_steps/1b_cff_parameters.csv` lists them). For the RAW cases, the end-of-life shares are formulas of the
+sheet's `eol_pct_*` parameters, so modules C3–C4 and D move together in a sensitivity run. Two kinds of activity are
+added to each case, with amounts that are formulas of these parameters:
+
+- **recycled content (CFF)**, per unit of recycled material: `+(1 − A) × Qsin/Qp` of the virgin material and
+  `−(1 − A)` of the recycled material. It is an input of the activity that uses the recycled material, with the same
+  amount, so Brightway scales it with the recycled input.
+- **module D (CFF)**, per kg of product: the material and energy credits below, as negative inputs of the avoided
+  product, electricity and heat. It is calculated on its own (it is not part of the chain).
+
+Datasets in other units than kg (virgin sawnwood, in cubic meter) are converted with the `kg per unit` column of
+`cff_datasets.csv`.
+
+**Recycled content.** `m_recycled` is the amount of the archetype's recycled material that the LCI uses, so the
+recycled content is read from the LCI itself, losses in production included. Step 1c reports
+`(amount of the CFF activity used by the A1–A3 chain) × (its impact per unit)` as the CFF row, and A1–A3 without it.
+The CFF for recycled material lost during installation (A5 losses) is counted in A5, like the rest of the lost
+material. (The first version of the model applied the CFF only at the factory gate; for structural steel, with 3 %
+installation losses, its A5 differs by 3 % of the CFF row.) With the correction,
 each kg of recycled input costs `A × E_recycled + (1 − A) × Qsin/Qp × E_virgin`, as the CFF asks. The correction is
 reported on its own row, "A1–A3 recycled content (CFF)", next to A1–A3. Two cases have one:
 
@@ -113,15 +134,15 @@ archetype), both with the shares of its C3–C4 block (99 % to reinforced concre
 | Symbol | Meaning | Source |
 |---|---|---|
 | A | allocation of the benefit of recycling between the user (A) and the supplier (1 − A) of recycled material | archetype (JRC Annex C defaults where available) |
-| m_recycled | kg of recycled input per kg of product (the CFF's R1, as an amount) | the LCI, through the inventory of step 1c |
+| m_recycled | kg of recycled input per kg of product (the CFF's R1, as an amount) | the LCI (the exchange of the recycled material) |
 | Qsin/Qp, Qsout/Qp | quality of the recycled input / output relative to the primary material | archetype (JRC defaults for glass and metals; otherwise assumptions) |
-| E_virgin, E_recycled | impact of 1 kg of the virgin material and of the recycled material as the LCI uses it | step 1b; datasets in `method_constants/cff_datasets.csv` |
+| E_virgin, E_recycled | impact of 1 kg of the virgin material and of the recycled material as the LCI uses it | Brightway; datasets in `method_constants/cff_datasets.csv` |
 | mass share | share of the case's mass that belongs to this archetype (1 unless the case has parts) | `cff_inputs.csv` |
-| R_recycling, R_reuse, R_incineration | end-of-life shares | `cff_inputs.csv` (NMD end-of-life defaults, as in C3–C4) |
+| R_recycling, R_reuse, R_incineration | end-of-life shares | `cff_inputs.csv` (NMD end-of-life defaults, as in C3–C4); RAW cases: the sheet's `eol_pct_*` parameters |
 | B | allocation factor of energy recovery; 0 in the EF method | archetype |
 | LHV | lower heating value, MJ per kg | archetype |
 | X_heat, X_el | heat and electricity efficiency of the incinerator | archetype |
-| E_avoided product, E_heat (per MJ), E_el (per kWh) | impact of the avoided product and energy | step 1b; datasets in `cff_datasets.csv` |
+| E_avoided product, E_heat (per MJ), E_el (per kWh) | impact of the avoided product and energy | Brightway; datasets in `cff_datasets.csv` |
 
 **Choices and limitations**
 
@@ -138,7 +159,7 @@ archetype), both with the shares of its C3–C4 block (99 % to reinforced concre
 - EN 15804+A2 (behind the ÖKOBAUDAT EPDs used in the protocol check) uses a different module D rule; the CFF is used here
   because the impact method is the EF method.
 
-## 5. Biogenic carbon stored in the product (step 1e)
+## 5. Biogenic carbon stored in the product (step 1d)
 
 Per constituent of the product (`bioc_inputs.csv`, losses excluded: only what ends up in the product):
 
@@ -156,10 +177,10 @@ service life), which depends on the function. Component 2 therefore applies the 
 Guest et al. (2012) for virgin biomass and the dynamic characterisation factor of Levasseur et al. (2010) for
 co-products and recycled biomass (tables in `method_constants/gwpbio_table.csv` and `dcf_bern.csv`), as in the bcic model.
 
-**No double counting with EF 3.1 (to confirm).** The EF method's simplified approach to biogenic carbon is expected
-to give biogenic CO2 uptake and emission a factor of 0 in "climate change", so that only biogenic methane counts. Step
-1b prints the factors of `carbon dioxide, in air` and `carbon dioxide, non-fossil` in the database used: if they are
-not 0, stored carbon would be counted twice and this section has to change.
+**No double counting with EF 3.1.** The EF method's simplified approach to biogenic carbon gives biogenic CO2 uptake
+and emission a factor of 0 in "climate change", so that only biogenic methane counts. Step 1c checks this for
+`carbon dioxide, in air` and `carbon dioxide, non-fossil` and stops if a factor is not 0 (in which case stored carbon
+would be counted twice and this section has to change).
 
 Not included: CO2 taken up by lime binders as they carbonate (relevant for hempcrete).
 
