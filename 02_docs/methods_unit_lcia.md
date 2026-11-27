@@ -5,12 +5,13 @@ tables in `01_data/02_processed/`.
 
 ## 1. What is assessed
 
-**35 cases**, each 1 kg of a construction material:
+**31 cases**, each 1 kg of a construction material:
 
 - 27 **baseline** materials (conventional and bio-based), one LCI each, written with the baseline LCI protocol
   (`02_docs/lci_protocol/`).
-- 4 **RAW** products, each assessed twice: as built in the project (**prototype**) and at industrial scale
-  (**scaled-up**). 8 cases, one LCI each.
+- 4 **RAW** products, as built in the project (the **prototype**), one LCI each. Industrial scale-up is not a case of
+  its own: the scaled-up values are the far ends of the manufacturing ranges of the sensitivity analysis.
+  (Until 27 Nov 2026 the scaled-up variants were separate cases.)
 
 **Functional unit of component 1:** 1 kg of the material, installed, over one life (cradle to grave plus module D). The
 amount needed for a function, and how often it is repaired or replaced, come in component 2.
@@ -118,7 +119,7 @@ reported on its own row, "A1–A3 recycled content (CFF)", next to A1–A3. Two 
 
 | Case | Recycled material in the LCI | Virgin material it stands in for | A, Qsin/Qp |
 |---|---|---|---|
-| RAW timber (prototype and scaled-up) | reclaimed wood (waste wood market, as in v19), 1.25 kg per kg of product | virgin sawnwood | 0.8, 1 |
+| RAW timber | reclaimed wood (waste wood market, as in v19), 1.25 kg per kg of product | virgin sawnwood | 0.8, 1 |
 | Structural steel | steel, structural, 100 % scrap, 1 kg per kg | converter steel (to check) | 0.2, 1 |
 
 Until 24 Nov 2026 the RAW timber LCI applied this correction in its own sheet (with Qsin/Qp = 0.9); it now holds the
@@ -191,7 +192,7 @@ Not included: CO2 taken up by lime binders as they carbonate (relevant for hempc
 | `unit_impacts_by_module_<scenario>.csv` | long: one row per case × module × impact category | A1–A3, A1–A3 recycled content (CFF), A4, A5, C1, C2, C3–C4, D; plus one row per case with module `in product`, category `biogenic CO2 stored`, unit kg CO2 |
 | `unit_impacts_total_<scenario>.csv` | wide: one row per case | one column per impact category (unit in the column name) = sum of all these rows; last column: biogenic CO2 stored (kg CO2) |
 
-`case_type` is `baseline`, `RAW prototype` or `RAW scaled-up`. All values are per kg of product.
+`case_type` is `baseline` or `RAW`. All values are per kg of product.
 
 Intermediate tables of each step are in `01_data/02_processed/unit_lcia_steps/`, named after the step that writes them.
 

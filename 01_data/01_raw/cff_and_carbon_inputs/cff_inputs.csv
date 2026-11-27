@@ -27,11 +27,7 @@ baseline_sawn_softwood,Solid wood,1.0,0.1,0.05,0.8,0.05,"baseline LCI protocol, 
 baseline_stone_wool,Mineral wool,1.0,0.1,0.0,0.05,0.85,"baseline LCI protocol, official run (batch_1)",built with proxies and BREF energy,NMD category 78
 baseline_structural_steel,Steel,1.0,0.94,0.05,0.0,0.01,"baseline LCI protocol, official run (batch_6)",,"shares as in sheet nmd_eol (given there in %, converted to fractions on 24 Nov 2026) (NMD 70 steel, structural sections)"
 baseline_toughened_glass,Flat glass,1.0,0.7,0.0,0.0,0.3,"baseline LCI protocol, official run (batch_5)", review flag,NMD category 28 flat glass
-raw_biopol_prototype,Other plant-based,1.0,0.0,0.0,0.95,0.05,"written by hand from the RAW LCI (Claude, 24 Nov 2026); checked by Tanya",,"closest archetype: bio-based composite of sawdust, seagrass and pea protein; shares as in the LCI"
-raw_biopol_scaled_up,Other plant-based,1.0,0.0,0.0,0.95,0.05,"written by hand from the RAW LCI (Claude, 24 Nov 2026); checked by Tanya",,"closest archetype: bio-based composite of sawdust, seagrass and pea protein; shares as in the LCI"
-raw_cfw_prototype,Coated fabrics and composites,1.0,0.0,0.0,1.0,0.0,"written by hand from the RAW LCI (Claude, 24 Nov 2026); checked by Tanya",,flax-epoxy composite; shares as in the LCI
-raw_cfw_scaled_up,Coated fabrics and composites,1.0,0.0,0.0,1.0,0.0,"written by hand from the RAW LCI (Claude, 24 Nov 2026); checked by Tanya",,flax-epoxy composite; shares as in the LCI
-raw_knit_prototype,Other plant-based,1.0,0.0,0.0,0.95,0.05,"written by hand from the RAW LCI (Claude, 24 Nov 2026); checked by Tanya",,hemp textile; shares as in the LCI
-raw_knit_scaled_up,Other plant-based,1.0,0.0,0.0,0.95,0.05,"written by hand from the RAW LCI (Claude, 24 Nov 2026); checked by Tanya",,hemp textile; shares as in the LCI
-raw_timber_prototype,Solid wood,1.0,0.1,0.05,0.8,0.05,"written by hand from the RAW LCI (Claude, 24 Nov 2026); checked by Tanya",,"NMD category 34, shares as in the LCI's C3–C4 block"
-raw_timber_scaled_up,Solid wood,1.0,0.1,0.05,0.8,0.05,"written by hand from the RAW LCI (Claude, 24 Nov 2026); checked by Tanya",,"NMD category 34, shares as in the LCI's C3–C4 block"
+raw_biopol,Other plant-based,1.0,0.0,0.0,0.95,0.05,"written by hand from the RAW LCI (Claude, 24 Nov 2026); checked by Tanya",,"closest archetype: bio-based composite of sawdust, seagrass and pea protein; shares as in the LCI"
+raw_cfw,Coated fabrics and composites,1.0,0.0,0.0,1.0,0.0,"written by hand from the RAW LCI (Claude, 24 Nov 2026); checked by Tanya",,flax-epoxy composite; shares as in the LCI
+raw_knit,Other plant-based,1.0,0.0,0.0,0.95,0.05,"written by hand from the RAW LCI (Claude, 24 Nov 2026); checked by Tanya",,hemp textile; shares as in the LCI
+raw_timber,Solid wood,1.0,0.1,0.05,0.8,0.05,"written by hand from the RAW LCI (Claude, 24 Nov 2026); checked by Tanya",,"NMD category 34, shares as in the LCI's C3–C4 block"

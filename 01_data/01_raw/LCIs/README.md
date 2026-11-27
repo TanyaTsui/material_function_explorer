@@ -6,7 +6,25 @@ C3–C4, per kg of product. The file name is the case id used everywhere in the 
 | Files | Cases | Made by |
 |---|---|---|
 | `baseline_<material>.xlsx` | 27 baseline materials | the baseline LCI protocol, official run of 19 Nov 2026 (`02_docs/lci_protocol/`), then checked by hand |
-| `raw_<product>_prototype.xlsx`, `raw_<product>_scaled_up.xlsx` | 4 RAW products × 2 variants | Tanya, from the partners' data (`RAW_LCA_inputs_v19`), in the same format |
+| `raw_<product>.xlsx` | 4 RAW products, the prototype as measured by the partners | Tanya, from the partners' data (`RAW_LCA_inputs_v19`), in the same format |
+
+## Changes on 27 Nov 2026 (one LCI per RAW case)
+
+- Each RAW case has one LCI, the prototype: `raw_<product>_prototype.xlsx` became `raw_<product>.xlsx` (database
+  `raw_<product>`, activity names without "prototype", sheet `LCI`). The prototype and scaled-up sheets are in
+  `archive/` (not to be confused with `archive/raw_<product>.xlsx`, the two-variant workbooks of 24 Nov). The
+  scaled-up values are now the far ends of the manufacturing ranges in
+  `01_data/01_raw/sensitivity/sensitivity_ranges.csv`: scaling up is a path in the sensitivity analysis, not a case.
+- Parameters are only the intrinsic levers (machines, recipe, reuse rate, end-of-life shares, distances, grid).
+  Extrinsic values became fixed numbers in the exchange amounts, with their derivation in the exchange's `comment`
+  ("fixed (extrinsic data): <formula> with <name> = <value>"): the 22 pea protein supply parameters of biopol (GFI
+  data) and `sawnwood_kg_per_m3` of timber. Their uncertainty is covered by the pedigree ranges of the exchange amounts.
+- Grid switch: the processes take their electricity from `electricity, low voltage, chosen grid` (module
+  `electricity (grid choice)`), which takes 1 kWh from one of five low-voltage markets, chosen by the parameter `grid`:
+  1 NO, 2 FR, 3 NL, 4 DE, 5 PL (a dummy shortlist; the prototype is 3, NL). The pea protein steps keep the European
+  medium-voltage grid (the supplier's process, extrinsic).
+- The exchange tables got the header `comment` on their notes column.
+- Check: component 1 gives the same results for the four RAW cases as the old `raw_<product>_prototype` rows.
 
 ## Changes on 24 Nov 2026 (move to this repository)
 

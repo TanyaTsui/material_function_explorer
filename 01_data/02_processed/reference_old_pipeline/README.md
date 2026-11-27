@@ -9,3 +9,6 @@ Expected differences (everything else agrees to Brightway's float32 rounding, ab
 - `baseline_structural_steel`, module A5: the circular footprint formula is now also applied to the recycled steel
   of the 3 % lost during installation (A5 takes 1.03 kg of product per kg installed). The old pipeline applied it
   only to the steel at the factory gate.
+
+Since 27 Nov 2026 there is one LCI per RAW case. Step 1f compares `raw_<product>` with the reference's
+`raw_<product>_prototype` rows and leaves out the reference's `_scaled_up` rows.

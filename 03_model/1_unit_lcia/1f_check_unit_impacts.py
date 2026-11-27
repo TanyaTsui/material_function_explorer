@@ -67,6 +67,9 @@ differences = []
 for scenario in s.SCENARIOS:
     new = pd.read_csv(s.PROCESSED_DATA / f"unit_impacts_by_module_{scenario}.csv")
     old = pd.read_csv(s.PROCESSED_DATA / "reference_old_pipeline" / f"unit_impacts_by_module_{scenario}.csv")
+    # the reference had a prototype and a scaled-up case per RAW product; one LCI per RAW case since 27 Nov 2026
+    old = old[~old.case_id.str.endswith("_scaled_up")]
+    old["case_id"] = old.case_id.str.replace(r"_prototype$", "", regex=True)
     both = new.merge(old, on=["case_id", "module", "impact_category"], suffixes=("", "_old"))
     assert len(both) == len(new) == len(old), f"{scenario}: the tables do not have the same rows"
     scale = both.groupby(["case_id", "impact_category"]).value_old.transform(lambda v: v.abs().max())

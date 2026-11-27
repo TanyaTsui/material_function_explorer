@@ -38,7 +38,7 @@ biogenic = pd.read_csv(s.STEPS_FOLDER / "1d_biogenic_carbon.csv")
 def case_type(case_id):
     if case_id.startswith("baseline_"):
         return "baseline"
-    return "RAW scaled-up" if case_id.endswith("_scaled_up") else "RAW prototype"
+    return "RAW"
 
 
 # %% Combine, scenario by scenario

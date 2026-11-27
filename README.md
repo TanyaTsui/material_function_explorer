@@ -10,7 +10,7 @@ intermediate result is a CSV you can open in Excel. It runs once to produce the 
 
 | | Component | Question | Status |
 |---|---|---|---|
-| 1 | **Unit impacts** | What is the impact of 1 kg of each material (27 baselines, 4 RAW products as prototype and scaled-up), today and in 2050? | built |
+| 1 | **Unit impacts** | What is the impact of 1 kg of each material (27 baselines, 4 RAW products as prototype), today and in 2050? | built |
 | 2 | **Function–material map** | How many kg of each material does each function need, and what is its impact per function? | to do |
 | 3 | **Function explorer** | How do the materials compare, function by function? (interactive page) | to do |
 

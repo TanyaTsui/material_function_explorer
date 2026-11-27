@@ -8,7 +8,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]           # the material_function_explorer folder
 
 RAW_DATA = REPO / "01_data" / "01_raw"
-LCI_FOLDER = RAW_DATA / "LCIs"                       # one Excel LCI sheet per case (27 baselines + 8 RAW cases)
+LCI_FOLDER = RAW_DATA / "LCIs"                       # one Excel LCI sheet per case (27 baselines + 4 RAW cases)
 CFF_AND_CARBON_FOLDER = RAW_DATA / "cff_and_carbon_inputs"
 METHOD_CONSTANTS_FOLDER = RAW_DATA / "method_constants"
 
