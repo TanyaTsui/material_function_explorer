@@ -1,28 +1,68 @@
 # Function–material map data
 
-The three tables behind the RAW Function–Material Map artifact (tabs: Function library, Ashby archetypes, Materials).
-They replace `data/materials/` and `data/screening/` (built 20 Nov 2026). All three are long or one-row-per-item
-tables with identifying columns repeated, so each file is self-contained.
+The two input tables of component 2, read by `03_model/function_sizing.py` and step 2a. They match the RAW
+Function–Material Map artifact (version of 1 Dec 2026). The CSVs are UTF-8 with a byte-order mark so Excel shows ρ, σ, ≥
+and ² correctly; pandas reads them with `encoding="utf-8-sig"`.
 
-| File | One row per | Rows | What it holds |
-|---|---|---|---|
-| `functions.csv` | function × requirement | 66 (20 functions) | Function id, name, element type, `ashby_archetype`, functional unit, reference service life, reference product, and each requirement: `kind` = `screen` (pass/fail: property, `op`, `threshold`) or `sizing` / `sizing_fixed` (Ashby: `property`, `exponent`, anchor `m_ref_kg`, `rho_ref_kg_m3`, `p_ref`). The largest sizing mass governs. `old_function_id` is the id in the pre-Nov-2026 library (F01–F25). |
-| `archetypes.csv` | Ashby archetype | 8 | Geometry assumption, derivation, material index, properties used, the functions that use it, and warnings. Formula for every sizing row: m = m_ref × (ρ/ρ_ref) × (P_ref/P)^n. |
-| `materials.csv` | material × property | 161 (27 baseline + 4 RAW materials) | Material fields (`group` = `baseline` or `raw`, family, kind, element types, the three screening checks `flexible`, `max_length_m`, `outdoor`, and `lci_file` in `data/LCI/`), then one property row with `low`, `high`, `unit`, `basis`, `status`, `sources` and `source_urls` (baselines) or `low_factor`, `high_factor`, `orientation` (RAW). |
+| File | One row per | Rows |
+|---|---|---|
+| `functions.csv` | function variant | 30 (10 functions) |
+| `materials.csv` | material × property | 150 (23 baseline + 4 RAW materials) |
 
-Properties: `rho` kg/m³, `E` GPa, `sigma_f` / `sigma_c` / `sigma_t` MPa (bending, compression, tension), `alpha_w` (sound
-absorption). RAW rows also carry `phi`, `min_thickness`, `lambda` and `moisture_resistant`. Baseline values are typical
-mean values: characteristic standard values were converted (timber ÷ 0.7, glulam and panels ÷ 0.8).
+## functions.csv
 
-Notes
-- The CSVs are UTF-8 with a byte-order mark so Excel shows ρ, σ and ⅔ correctly. Read them in Python with `encoding="utf-8-sig"` (pandas does this by default).
-- Exponents 1/3 and 2/3 are stored as 0.3333 and 0.6667, as in the artifact, so results reproduce it exactly.
-- Baselines are the 27 materials with a final LCI `data/LCI/baseline_*.xlsx`. Reinforced concrete σf and σt are derived
-  estimates for the whole section including rebar (1.4 vol % × fy 500–550 MPa); see its `property_note`.
-- RAW rows have one value (`low` = `high`), as in the artifact. The bands from the old `properties.csv` are kept as
-  `low_factor` / `high_factor` for the uncertainty step. Their `max_length`, `flexible` and `outdoor_durable` values are
-  in the material columns; their status and rationale are in `material_note`.
-- Sources are written out in `materials.csv`, so there is no separate sources file.
-- `data/screening/` was deleted: the old screening code (`raw_lca/screening/`, `pipeline/08_function_screen.py`,
-  `pipeline/09_background_additions.py`, `tests/test_screening.py`) read it and has to be rewritten for these tables.
-  The old files are in git history (last commit before 20 Nov 2026).
+The 10 functions the RAW products are meant for, each in variants:
+
+| Role | Functions | Variants (suffix) |
+|---|---|---|
+| Structural | F01 beam, F02 joists, F03 column, F04 load-bearing wall | residential A (-A), office B (-B), public C3 (-C): loads from EN 1991-1-1 Table 6.2, spans and storey heights per use |
+| Non-load-bearing | F05 interior partition | residential, office, public (-A, -B, -C): height, horizontal line load, sound class, service life |
+| Decorative | F06 wall lining board, F07 ceiling panel, F08 acoustic absorber, F09 skirting, F10 interior tensioned membrane | residential 25 yr, commercial 5 yr, temporary 1 yr (-25, -5, -1): same size, different required service life |
+
+Columns:
+
+- Identity: `function_id`, `base_function_id`, `name`, `role`, `building_use`, `element_type`, `functional_unit`,
+  `required_service_life_yr` (the study period of the function).
+- `archetype`: the structural case that sizes it (beam, beam_depth, column, panel, wall, membrane, fixed); the
+  equations are in `function_sizing.py`.
+- Inputs of the archetype (blank if not used): `load` and `load_unit` (kN/m for beams, walls and membranes, kN for
+  columns, kN/m² for panels), `span_m` (span, or height for columns and walls), `sag_limit_n` (sag ≤ span ÷ n),
+  `depth_to_width` (beam), `width_m` (fixed width of beam_depth), `per_fu` and `per_fu_unit` (metres of member or m² per
+  functional unit), `slenderness_limit` (wall height ÷ thickness), `horizontal_load_kN_m` (partition, at 1.2 m height),
+  `volume_per_fu_m3` (fixed geometry), `min_mass_kg_m2` (mass law for sound insulation), `safety_factor` (γ on
+  strength: 1.5, membranes 5).
+- Screens on the material: `form` (rigid or flexible), `min_length_m` (piece length; `stackable_ok` = yes lets bricks
+  and blocks pass), `min_sigma_c_MPa` (0 means "must carry compression"), `min_alpha_w` (sound absorber).
+- Where the values come from: `basis` (one line), `reference_class` (EC = Eurocode value, EC-P = Eurocode-based project
+  choice, PS = other standard, NONE = no standard value), `references`, `reference_note` (the reasoning).
+
+## materials.csv
+
+One row per material and property, with the material fields repeated on every row so the file is self-contained.
+
+- Material fields: `material_id`, `name`, `group` (baseline or raw), `family`, `kind` (bio or conventional),
+  `used_for_structural` / `_walls` / `_interior` / `_membranes` (yes or no: a baseline is only sized for functions of
+  the element types it is used for; RAW materials are tried everywhere), `flexible` (1 or 0), `max_length_m`,
+  `stackable`, `outdoor` (not used since all functions are indoors), `lci_file` (the LCI sheet of component 1),
+  `material_note`.
+- Technical service life (used in step 2b): `technical_life_yr` with `technical_life_low_yr` and
+  `technical_life_high_yr` (range for the uncertainty analysis), and `technical_life_basis`. Blank means the material
+  has no degradation mechanism that acts within the required service life indoors, so it is never replaced. Values come
+  from literature only (cotton canvas 10 yr, and knit hemp by proxy); where there is none, a blanket 15 yr (biopol,
+  mycelium).
+- Property fields: `property` (`rho` kg/m³, `E` GPa, `sigma_f` / `sigma_c` / `sigma_t` MPa, `alpha_w`, the shape
+  factors `phi_e`, `phi_f`, `phi_c` for steel and aluminium sections; RAW rows also carry `phi`, `min_thickness`,
+  `lambda`, `moisture_resistant`), `low`, `high`, `unit`, `basis`, `status`, `sources`, `source_urls`, `property_note`.
+  RAW rows have one value (low = high) and keep their uncertainty bands as `low_factor` / `high_factor`.
+
+Baseline values are typical mean values: characteristic values from standards were converted (timber ÷ 0.7, glulam and
+panels ÷ 0.8). Reinforced concrete σf and σt are derived for the whole section including rebar (see `property_note`).
+
+## Changes on 1 Dec 2026
+
+- Function library narrowed from 20 functions to the 10 the RAW products are meant for, in 30 variants; sizing changed
+  from reference-product scaling (Ashby) to first principles, so `archetypes.csv` was removed (the old files are in git
+  history, commit 59e382d).
+- Dropped materials with no function left: PVC-U, ceramic tile, toughened glass, PTFE-coated glass fabric (their LCIs
+  stay in component 1). Aluminium is used for decorative interior functions only.
+- Added: element-type yes/no columns, `stackable`, shape factors for steel and aluminium, technical service life.

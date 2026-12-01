@@ -11,15 +11,15 @@ intermediate result is a CSV you can open in Excel. It runs once to produce the 
 | | Component | Question | Status |
 |---|---|---|---|
 | 1 | **Unit impacts** | What is the impact of 1 kg of each material (27 baselines, 4 RAW products as prototype), today and in 2050? | built |
-| 2 | **Function–material map** | How many kg of each material does each function need, and what is its impact per function? | to do |
+| 2 | **Function–material map** | How many kg of each material does each function need, and what is its impact per function? | 2a done (kg per function); 2b to do |
 | 3 | **Function explorer** | How do the materials compare, function by function? (interactive page) | to do |
 
 ```
  LCI sheets ──► 1. unit impacts ──────────────┐
  (per kg)       per kg, per module, 2 scenarios │
                                                 ▼
- material properties ──► 2. kg per function ──► impact per function ──► 3. function explorer
- function requirements    (Ashby sizing)         (+ module B, carbon credit)
+ material properties ──► 2. kg per function ──► impact per function ──► 5. function explorer
+ function requirements    (first principles)     (+ replacement or repair)
 ```
 
 ## Folders
@@ -30,7 +30,7 @@ intermediate result is a CSV you can open in Excel. It runs once to produce the 
     LCIs/                      one LCI sheet per case (Brightway Excel format); see its README
     cff_and_carbon_inputs/     per case: CFF archetype and end-of-life shares; constituents and carbon archetypes
     method_constants/          CFF and carbon archetype tables, the ecoinvent datasets of the CFF, GWP_bio and Bern tables
-    function_material_map/     [component 2] functions, Ashby archetypes, material properties
+    function_material_map/     [component 2] functions (30 variants) and material properties
   02_processed/
     unit_impacts_by_module_<today|2050>.csv   ◀ result of component 1
     unit_impacts_total_<today|2050>.csv       ◀ result of component 1
@@ -41,8 +41,11 @@ intermediate result is a CSV you can open in Excel. It runs once to produce the 
 03_model/
   settings.py                  paths, Brightway project, scenarios, impact method
   1_unit_lcia/                 component 1, scripts 1a to 1f
-  2_function_material_map/     [component 2]
-  3_function_explorer/         [component 3]
+  function_sizing.py           sizing equations, one function per archetype (components 2, 3, 4)
+  2_function_material_map/     component 2, scripts 2a and 2c (2b to do)
+  3_uncertainty_analysis/      test run (27 Nov 2026)
+  4_sensitivity_analysis/      test run (27 Nov 2026)
+  5_function_explorer/         to do
 04_results/
   tables/, figures/            for the paper
 ```

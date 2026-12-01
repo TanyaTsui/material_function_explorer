@@ -55,8 +55,15 @@ MODULE_D = "D"
 ALL_MODULES = ["A1–A3", CFF_RECYCLED_CONTENT, "A4", "A5", "C1", "C2", "C3–C4", MODULE_D]
 
 # ── Component 2: function–material map ─────────────────────────────────────────────────────────────────────────────
-FUNCTION_MAP_INPUTS = RAW_DATA / "function_material_map"     # functions.csv, archetypes.csv, materials.csv
+FUNCTION_MAP_INPUTS = RAW_DATA / "function_material_map"     # functions.csv, materials.csv
 FUNCTION_MAP_FOLDER = PROCESSED_DATA / "function_material_map"
+
+# Repair (step 2b): when a function's required service life is longer than a material's technical life, the prototype
+# RAW variants and all baselines are replaced; the scaled-up RAW variants are repaired instead. A repair renews this share
+# of the product's mass, as often as a replacement would happen (round-up count, EN 15978). 10 % follows the partial
+# replacements in the facade scenarios of Francart et al. 2021 (Int J LCA); range for components 3–4.
+REPAIR_SHARE = 0.10
+REPAIR_SHARE_RANGE = (0.05, 0.25)
 
 # ── Components 3 and 4: uncertainty and sensitivity analysis ───────────────────────────────────────────────────────
 SENSITIVITY_RANGES = RAW_DATA / "sensitivity" / "sensitivity_ranges.csv"   # one row per lever parameter and RAW case
@@ -64,9 +71,10 @@ UNCERTAINTY_FOLDER = PROCESSED_DATA / "uncertainty_analysis"
 SENSITIVITY_FOLDER = PROCESSED_DATA / "sensitivity_analysis"
 RAW_CASES = ["raw_biopol", "raw_cfw", "raw_knit", "raw_timber"]
 
-# The functions analysed in components 3 and 4, each with the RAW case it is analysed for. Test run (27 Nov 2026):
+# The functions analysed in components 3 and 4, each with the RAW case it is analysed for. Test run (27 Nov 2026; IDs
+# updated to the 1 Dec 2026 function library):
 # one stand-in function per RAW case; replace with the functions each RAW product is meant for.
-ANALYSED_FUNCTIONS = {"F01": "raw_timber", "F03": "raw_cfw", "F06": "raw_biopol", "F19": "raw_knit"}
+ANALYSED_FUNCTIONS = {"F01-A": "raw_timber", "F03-A": "raw_cfw", "F05-A": "raw_biopol", "F10-25": "raw_knit"}
 HEADLINE_CATEGORY = "climate change"     # the impact category shown in the figures
 
 # Figures: RAW in the first categorical colour, baselines in grey; text in the text inks.
