@@ -5,7 +5,7 @@ check,expected,found,pass
 "RAW knit membrane F10-25, by hand",0.2222,0.2222,True
 "clay brick partition F05-C, by hand (largest of three checks)",303.26,303.26,True
 every RAW material is listed in every function,120,120,True
-every sized pair has kg > 0,all > 0,min 0.0945,True
+every sized pair has kg > 0,all > 0,min 0.0946,True
 light ≤ mid ≤ heavy mass for every sized pair,all,0 exceptions,True
 decorative variants (25 / 5 / 1 yr) give the same kg,0 difference,max 0,True
 structural kg does not fall from residential to office to public,all,0 exceptions,True
