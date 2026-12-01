@@ -31,7 +31,7 @@ sys.path.append(str(HERE.parent))
 import settings as s
 
 categories = list(pd.read_csv(s.STEPS_FOLDER / "1c_impact_categories.csv").impact_category)
-cases = sorted(p.stem for p in s.LCI_FOLDER.glob("*.xlsx"))
+cases = s.all_cases()
 (s.RESULTS_FOLDER / "tables").mkdir(parents=True, exist_ok=True)
 (s.RESULTS_FOLDER / "figures").mkdir(parents=True, exist_ok=True)
 
@@ -67,16 +67,18 @@ differences = []
 for scenario in s.SCENARIOS:
     new = pd.read_csv(s.PROCESSED_DATA / f"unit_impacts_by_module_{scenario}.csv")
     old = pd.read_csv(s.PROCESSED_DATA / "reference_old_pipeline" / f"unit_impacts_by_module_{scenario}.csv")
-    # the reference had a prototype and a scaled-up case per RAW product; one LCI per RAW case since 27 Nov 2026
-    old = old[~old.case_id.str.endswith("_scaled_up")]
+    # the reference had a prototype and a scaled-up sheet per RAW product. Since 1 Dec 2026 the scaled-up case is the
+    # prototype sheet with its manufacturing parameters at the scaled-up end: differences with the old scaled-up sheet
+    # are reported (in the table, marked expected) but do not stop the check
     old["case_id"] = old.case_id.str.replace(r"_prototype$", "", regex=True)
+    old = old[old.case_id.isin(cases)]
     both = new.merge(old, on=["case_id", "module", "impact_category"], suffixes=("", "_old"))
     assert len(both) == len(new) == len(old), f"{scenario}: the tables do not have the same rows"
     scale = both.groupby(["case_id", "impact_category"]).value_old.transform(lambda v: v.abs().max())
     both["difference"] = both.value - both.value_old
     both["relative to the case"] = both.difference.abs() / scale.where(scale > 0, 1)
     found = both[both["relative to the case"] > 1e-4].assign(scenario=scenario)
-    found["expected"] = [(c, m) in EXPECTED for c, m in zip(found.case_id, found.module)]
+    found["expected"] = [(c, m) in EXPECTED or c.endswith(s.SCALED_UP) for c, m in zip(found.case_id, found.module)]
     differences.append(found)
 differences = pd.concat(differences)
 differences.to_csv(s.RESULTS_FOLDER / "tables" / "check_vs_old_pipeline.csv", index=False)

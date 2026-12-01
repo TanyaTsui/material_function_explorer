@@ -35,6 +35,40 @@ SCENARIOS = {
 
 
 
+# ── Cases ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+# Every LCI sheet is a case. Every RAW sheet is also a second case, '<sheet>_scaled_up' (since 1 Dec 2026): the same
+# sheet with its manufacturing parameters at their scaled-up end (column 'improved' of sensitivity_ranges.csv, rows of
+# group 'manufacturing'). Design, circularity, location and material performance stay at the prototype values, so the
+# difference between the two variants is the effect of scale alone.
+SCALED_UP = "_scaled_up"
+
+
+def sheet_cases():
+    """The cases that have their own LCI sheet."""
+    return sorted(p.stem for p in LCI_FOLDER.glob("*.xlsx"))
+
+
+def all_cases():
+    """Every case: one per LCI sheet, plus a scaled-up case per RAW sheet."""
+    sheets = sheet_cases()
+    return sorted(sheets + [c + SCALED_UP for c in sheets if c.startswith("raw_")])
+
+
+def sheet_of(case_id):
+    """The LCI sheet of a case (the scaled-up variant uses the prototype's sheet)."""
+    return case_id[:-len(SCALED_UP)] if case_id.endswith(SCALED_UP) else case_id
+
+
+def scaled_up_parameters(case_id):
+    """{parameter: value} that turn the prototype sheet into the scaled-up variant ({} for other cases)."""
+    if not case_id.endswith(SCALED_UP):
+        return {}
+    import pandas as pd
+    r = pd.read_csv(SENSITIVITY_RANGES)
+    r = r[(r.case == sheet_of(case_id)) & (r.group == "manufacturing") & (r.lives_in == "LCI") & (r.scale != "fixed")]
+    return {p: float(v) for p, v in zip(r.parameter, r.improved)}
+
+
 def foreground_database(case_id, scenario):
     """Name of the Brightway database of one case in one scenario: the case id today, '<case id>__<scenario>' else."""
     return case_id if scenario == "today" else f"{case_id}__{scenario}"

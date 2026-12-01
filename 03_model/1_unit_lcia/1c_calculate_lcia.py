@@ -43,7 +43,7 @@ import settings as s
 
 warnings.filterwarnings("ignore")
 bd.projects.set_current(s.BRIGHTWAY_PROJECT)
-cases = sorted(p.stem for p in s.LCI_FOLDER.glob("*.xlsx"))
+cases = s.all_cases()
 
 
 # %% The impact categories: all EF 3.1 methods of ecoinvent 3.12

@@ -9,9 +9,15 @@ tables in `01_data/02_processed/`.
 
 - 27 **baseline** materials (conventional and bio-based), one LCI each, written with the baseline LCI protocol
   (`02_docs/lci_protocol/`).
-- 4 **RAW** products, as built in the project (the **prototype**), one LCI each. Industrial scale-up is not a case of
-  its own: the scaled-up values are the far ends of the manufacturing ranges of the sensitivity analysis.
-  (Until 27 Nov 2026 the scaled-up variants were separate cases.)
+- 4 **RAW** products, each in two variants: as built in the project (the **prototype**, one LCI sheet each) and
+  **scaled-up** (case `<sheet>_scaled_up`, since 1 Dec 2026). The scaled-up variant is the prototype sheet with its
+  manufacturing parameters at their scaled-up end ('improved' in `01_data/01_raw/sensitivity/sensitivity_ranges.csv`,
+  group 'manufacturing'); design, circularity, location and material performance stay at prototype values, so the
+  difference between the variants is the effect of scale alone. Step 1a imports it as its own Brightway database, so
+  1b–1f treat it like any other case; it shares the prototype's rows of `cff_inputs.csv` and `bioc_inputs.csv`.
+  Several manufacturing values are still placeholders (marked 'dummy' in the ranges), so the scaled-up results are
+  provisional. (Until 27 Nov 2026 the variants were two separate sheets; step 1f compares the new scaled-up results
+  with those, for information.)
 
 **Functional unit of component 1:** 1 kg of the material, installed, over one life (cradle to grave plus module D). The
 amount needed for a function, and how often it is repaired or replaced, come in component 2.

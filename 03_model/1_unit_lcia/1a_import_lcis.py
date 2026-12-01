@@ -2,7 +2,8 @@
 Step 1a: import the LCI sheets into Brightway, once per scenario.
 
 Each LCI sheet (01_data/01_raw/LCIs/<case id>.xlsx) becomes one Brightway database, linked to the background database
-of the scenario:
+of the scenario. Each RAW sheet is imported a second time as '<case id>_scaled_up', with its manufacturing parameters
+set to their scaled-up end (settings.scaled_up_parameters, from sensitivity_ranges.csv):
 
     today   database '<case id>'        linked to ecoinvent 3.12 cut-off
     2050    database '<case id>__2050'  linked to premise IMAGE SSP2-L 2050
@@ -42,8 +43,8 @@ bd.projects.set_current(s.BRIGHTWAY_PROJECT)
 print("Brightway project:", s.BRIGHTWAY_PROJECT, "| background databases:", list(s.SCENARIOS.values()))
 
 FIELDS = ("name", "reference product", "location", "unit")          # how an exchange is matched to a dataset
-files = sorted(s.LCI_FOLDER.glob("*.xlsx"))
-print(len(files), "LCI sheets")
+cases = s.all_cases()
+print(len(s.sheet_cases()), "LCI sheets,", len(cases), "cases (scaled-up RAW variants included)")
 
 
 def quietly():
@@ -63,10 +64,24 @@ def remove_database(db_name):
 
 
 # %% Function: import one LCI sheet into one database, linked to one background database
-def import_lci(path, db_name, background_name, background_datasets):
+def import_lci(path, db_name, background_name, background_datasets, overrides):
     with quietly():
         imp = bi.ExcelImporter(path)
     sheet_db = imp.db_name
+
+    # scaled-up variant: new values for the manufacturing parameters; their uncertainty range moves with them
+    if overrides:
+        found = set()
+        for p in imp.database_parameters:
+            if p["name"] in overrides:
+                old, new = p["amount"], overrides[p["name"]]
+                p["amount"] = new
+                for key in ("loc", "minimum", "maximum"):
+                    if p.get(key) is not None and old:
+                        p[key] = p[key] * new / old
+                found.add(p["name"])
+        if found != set(overrides):
+            raise ValueError(f"{db_name}: not in the sheet's parameters: {sorted(set(overrides) - found)}")
 
     # give the database its name for this scenario, and point the background exchanges to the scenario's database
     imp.db_name = db_name
@@ -104,30 +119,31 @@ for scenario, background_name in s.SCENARIOS.items():
     # the datasets of the background database, read once (matching against them is then fast)
     background_datasets = [{**{f: a.get(f) for f in FIELDS}, "database": background_name, "code": a["code"]}
                            for a in bd.Database(background_name)]
-    for path in files:
-        import_lci(path, s.foreground_database(path.stem, scenario), background_name, background_datasets)
-    print(f"{scenario}: {len(files)} databases imported, linked to {background_name}")
+    for case_id in cases:
+        import_lci(s.LCI_FOLDER / f"{s.sheet_of(case_id)}.xlsx", s.foreground_database(case_id, scenario),
+                   background_name, background_datasets, s.scaled_up_parameters(case_id))
+    print(f"{scenario}: {len(cases)} databases imported, linked to {background_name}")
 
 with quietly():
     parameters.recalculate()                                             # all formulas, all databases
 
 
 # %% Check: every case has an activity in each of the six modules
-for path in files:
+for case_id in cases:
     for scenario in s.SCENARIOS:
-        modules = {a.get("module") for a in bd.Database(s.foreground_database(path.stem, scenario))}
+        modules = {a.get("module") for a in bd.Database(s.foreground_database(case_id, scenario))}
         missing = set(s.MODULES) - modules
         if missing:
-            raise ValueError(f"{path.stem} ({scenario}): no activity for module(s) {sorted(missing)}")
+            raise ValueError(f"{case_id} ({scenario}): no activity for module(s) {sorted(missing)}")
 print("Check passed: every case has the six modules in both scenarios.")
 
 
 # %% Save all exchanges (today) as one table, to read the LCIs without opening Brightway
 rows = []
-for path in files:
-    for act in bd.Database(s.foreground_database(path.stem, "today")):
+for case_id in cases:
+    for act in bd.Database(s.foreground_database(case_id, "today")):
         for e in act.exchanges():
-            rows.append({"case_id": path.stem, "activity": act["name"], "activity_module": act.get("module"),
+            rows.append({"case_id": case_id, "activity": act["name"], "activity_module": act.get("module"),
                          "exchange_type": e["type"], "input_name": e.input["name"],
                          "input_reference_product": e.input.get("reference product"),
                          "input_location": e.input.get("location"), "input_unit": e.input.get("unit"),

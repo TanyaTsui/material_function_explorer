@@ -58,12 +58,12 @@ bd.projects.set_current(s.BRIGHTWAY_PROJECT)
 cff_inputs = pd.read_csv(s.CFF_AND_CARBON_FOLDER / "cff_inputs.csv")
 archetypes = pd.read_csv(s.METHOD_CONSTANTS_FOLDER / "cff_archetypes.csv").set_index("archetype")
 datasets = pd.read_csv(s.METHOD_CONSTANTS_FOLDER / "cff_datasets.csv").set_index("item")
-cases = sorted(p.stem for p in s.LCI_FOLDER.glob("*.xlsx"))
+cases = s.all_cases()          # the scaled-up RAW variants use the rows of their prototype sheet
 EOL_PCT = ["eol_pct_recycling", "eol_pct_reuse", "eol_pct_incineration", "eol_pct_landfill"]   # RAW sheets
 
 
 # %% Checks on cff_inputs.csv: every case has one or more rows, mass shares and end-of-life shares add up to 1
-missing = set(cases) - set(cff_inputs.case_id)
+missing = {s.sheet_of(c) for c in cases} - set(cff_inputs.case_id)
 if missing:
     raise ValueError(f"No row in cff_inputs.csv for: {sorted(missing)}")
 mass_shares = cff_inputs.groupby("case_id").mass_share.sum()
@@ -99,7 +99,7 @@ def find_dataset(item, background):
 def cff_parameters(case_id, existing):
     """The CFF parameters of one case: a list of dicts as Brightway wants them."""
     params = []
-    for _, part in cff_inputs[cff_inputs.case_id == case_id].iterrows():
+    for _, part in cff_inputs[cff_inputs.case_id == s.sheet_of(case_id)].iterrows():
         a, p = archetypes.loc[part.cff_archetype], f"cff_{slug(part.cff_archetype)}_"
         note = f"archetype '{part.cff_archetype}' ({a['status']}): {a['basis']}"
         for name, column in [("A", "A"), ("Qsin_Qp", "Qsin/Qp"), ("Qsout_Qp", "Qsout/Qp"), ("B", "B"),
@@ -154,7 +154,7 @@ for scenario, background_name in s.SCENARIOS.items():
                 log.append(f"WARNING {case_id}: {p['name']} = {values[p['name']]:.4g} from the sheet's eol_pct_* "
                            f"parameters, {p['amount']:.4g} in cff_inputs.csv (the sheet's value is used)")
 
-        parts = cff_inputs[cff_inputs.case_id == case_id]
+        parts = cff_inputs[cff_inputs.case_id == s.sheet_of(case_id)]
 
         # 2. recycled content: where the LCI uses a recycled material
         recycled_datasets = {find_dataset(i, background).id: i for i in recycled_items}

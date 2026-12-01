@@ -36,8 +36,13 @@ constituents = pd.read_csv(s.CFF_AND_CARBON_FOLDER / "bioc_inputs.csv")
 archetypes = pd.read_csv(s.METHOD_CONSTANTS_FOLDER / "carbon_archetypes.csv")
 archetypes = archetypes.set_index("archetype")[["carbon fraction of dry mass", "default moisture (dry basis)"]]
 
-# every case of the LCIs needs rows in bioc_inputs.csv
+# every case of the LCIs needs rows in bioc_inputs.csv. A scaled-up RAW variant has the same constituents per kg as its
+# prototype (scale changes how the product is made, not what is in it), so it gets a copy of the prototype's rows.
 cases = set(pd.read_csv(s.STEPS_FOLDER / "1a_lci_exchanges.csv").case_id)
+for case in sorted(cases):
+    if case.endswith(s.SCALED_UP) and case not in set(constituents.case_id):
+        prototype = constituents[constituents.case_id == s.sheet_of(case)]
+        constituents = pd.concat([constituents, prototype.assign(case_id=case)], ignore_index=True)
 missing = cases - set(constituents.case_id)
 if missing:
     raise ValueError(f"No rows in bioc_inputs.csv for: {sorted(missing)}")
