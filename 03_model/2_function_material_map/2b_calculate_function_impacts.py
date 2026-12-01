@@ -16,9 +16,10 @@ RAW materials appear twice: as prototype (case 'raw_<product>') and scaled-up (c
 3. Stored biogenic carbon, as an extra indicator 'climate change incl. stored biogenic carbon' = EF climate change
    (which counts biogenic CO2 as 0) + a time-dependent credit for the carbon stored in the product:
        credit = kg × Σ over biogenic constituents: CO2 stored per kg × f(storage time)
-   - virgin biomass:     f = GWP_bio of Guest et al. (2012), by rotation period and storage time
-                         (method_constants/gwpbio_table.csv, interpolated; can be positive for short storage of
-                         slow-growing biomass: the carbon is released before the forest has grown it back)
+   - virgin biomass:     f = GWP_bio of Guest et al. (2012), by rotation period and storage time, calculated with
+                         their method (gwp_bio.py), so that rotations beyond their 100-year table can be used; can be
+                         positive for short storage of slow-growing biomass: the carbon is released before the forest
+                         has grown it back
    - recycled biomass and co-products ('secondary' in bioc_inputs.csv): f = −(1 − AGWP(H − s) / AGWP(H)), the
                          benefit of delaying a CO2 emission by s years within the 100-year horizon H (Bern carbon cycle,
                          Levasseur et al. 2010; method_constants/dcf_bern.csv)
@@ -30,7 +31,7 @@ Reads   01_data/02_processed/function_material_map/2a_kg_per_function.csv
         01_data/02_processed/unit_impacts_by_module_<scenario>.csv           (component 1)
         01_data/02_processed/unit_lcia_steps/1d_biogenic_carbon_by_constituent.csv
         01_data/01_raw/function_material_map/{functions,materials}.csv
-        01_data/01_raw/cff_and_carbon_inputs/bioc_inputs.csv, method_constants/{carbon_archetypes,gwpbio_table,dcf_bern}.csv
+        01_data/01_raw/cff_and_carbon_inputs/bioc_inputs.csv, method_constants/{carbon_archetypes,dcf_bern}.csv
 Writes  01_data/02_processed/function_material_map/2b_function_impacts_by_module_<scenario>.csv
             one row per function × case × module × impact category
         01_data/02_processed/function_material_map/2b_function_impacts_total_excl_D_<scenario>.csv  (A–C)
@@ -44,6 +45,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import settings as s
+import gwp_bio as gwp
 
 CLIMATE = "climate change"
 CLIMATE_WITH_STORAGE = "climate change incl. stored biogenic carbon"
@@ -79,35 +81,8 @@ cases["renewed_share"] = np.where(cases.intervention == "repair", s.REPAIR_SHARE
 print(cases[cases.n > 0].groupby(["material_id", "intervention"]).function_id.apply(list).to_string())
 
 
-# %% Time-dependent factor of stored biogenic carbon
-gwpbio = pd.read_csv(s.METHOD_CONSTANTS_FOLDER / "gwpbio_table.csv")
-storage_columns = [c for c in gwpbio.columns if c.startswith("storage_")]
-storage_years = np.array([float(c.split("_")[1].rstrip("yr")) for c in storage_columns])
-rotation_years = gwpbio.rotation_period_yr.to_numpy(float)
-guest = gwpbio[storage_columns].to_numpy(float)                  # [rotation, storage]
-bern = pd.read_csv(s.METHOD_CONSTANTS_FOLDER / "dcf_bern.csv").set_index("term")
-
-
-def guest_factor(rotation, storage):
-    """GWP_bio of Guest et al. (2012), linearly interpolated in rotation period and storage time (capped at 100 yr)."""
-    rotation, storage = np.clip(rotation, rotation_years[0], rotation_years[-1]), min(storage, storage_years[-1])
-    by_rotation = [np.interp(storage, storage_years, row) for row in guest]
-    return float(np.interp(rotation, rotation_years, by_rotation))
-
-
-def agwp(T):
-    """Integrated CO2 remaining in the air over T years after a 1 kg pulse (Bern model), up to a constant factor."""
-    total = bern.loc["a0", "coefficient_a"] * T
-    for term in ["a1", "a2", "a3"]:
-        a, tau = bern.loc[term, "coefficient_a"], bern.loc[term, "time_constant_tau_yr"]
-        total += a * tau * (1 - np.exp(-T / tau))
-    return total
-
-
-def delay_factor(storage):
-    """−(1 − AGWP(H − s)/AGWP(H)): the benefit of emitting s years later within the horizon H (0 for s = 0)."""
-    s_ = min(storage, HORIZON_YR)
-    return -(1 - agwp(HORIZON_YR - s_) / agwp(HORIZON_YR))
+# %% Time-dependent factor of stored biogenic carbon (gwp_bio.py: Guest et al. GWP_bio, calculated; Bern delay)
+guest_factor, delay_factor = gwp.gwp_bio, gwp.delay_factor
 
 
 constituents = pd.read_csv(s.STEPS_FOLDER / "1d_biogenic_carbon_by_constituent.csv")

@@ -150,7 +150,16 @@ co2 = unit[(unit.case_id == "baseline_sawn_softwood") & (unit.module == "in prod
 hand = kg_of("F06-25", "sawn_softwood") * co2 * (0.18 + 0.10) / 2
 found = result("F06-25", "baseline_sawn_softwood", CCS) - result("F06-25", "baseline_sawn_softwood", CC)
 check("stored carbon, virgin softwood F06-25 (Guest, rotation 80, 25 yr), by hand", round(hand, 3), round(found, 3),
-      np.isclose(hand, found))
+      abs(hand - found) <= 0.01 * kg_of("F06-25", "sawn_softwood") * co2)    # table interpolated vs calculated
+
+# GWP_bio as calculated in gwp_bio.py reproduces Table 1 of Guest et al. (2012), every rotation and storage time
+import gwp_bio as gwp
+table = pd.read_csv(s.METHOD_CONSTANTS_FOLDER / "gwpbio_table.csv")
+cols = [c for c in table.columns if c.startswith("storage_")]
+diff = max(abs(gwp.gwp_bio(r.rotation_period_yr, float(c.split("_")[1].rstrip("yr"))) - getattr(r, c))
+           for r in table.itertuples() for c in cols)
+check("GWP_bio formula reproduces Guest et al. Table 1 (121 values)", "≤ 0.015", f"max difference {diff:.3f}",
+      diff <= 0.015)
 
 # stored carbon, reclaimed timber lining for 25 years: emission delayed 25 years within 100 (Bern model)
 bern = pd.read_csv(s.METHOD_CONSTANTS_FOLDER / "dcf_bern.csv").set_index("term")

@@ -14,7 +14,8 @@ draws (arrays) give the same kg as single values,84.9733,84.9733,True
 "prototype biopol F06-25, 1 replacement, by hand",38.876,38.876,True
 "scaled-up biopol F06-25, 1 repair of 10 %, by hand",10.445,10.445,True
 cotton canvas F10-25: ceil(25/10) − 1 = 2 replacements,2,2,True
-"stored carbon, virgin softwood F06-25 (Guest, rotation 80, 25 yr), by hand",0.622,0.622,True
+"stored carbon, virgin softwood F06-25 (Guest, rotation 80, 25 yr), by hand",0.622,0.637,True
+GWP_bio formula reproduces Guest et al. Table 1 (121 values),≤ 0.015,max difference 0.010,True
 "stored carbon, reclaimed timber F06-25 (delay of 25 yr), by hand",-0.981,-0.981,True
 total = sum of the modules (climate change),equal,max difference 5.7e-14,True
 total incl. D − total excl. D = module D (climate change),equal,max difference 8.5e-14,True
