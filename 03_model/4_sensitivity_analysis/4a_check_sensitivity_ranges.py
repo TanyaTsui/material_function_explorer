@@ -4,7 +4,10 @@ Step 4a: check that sensitivity_ranges.csv and the parameters of the RAW LCI she
   1. every Database parameter of every raw_*.xlsx sheet has a row in the CSV (lives_in = LCI), and vice versa;
   2. the CSV's 'prototype' value equals the parameter's amount in the sheet;
   3. every row has an improved end and a valid scale (linear, log, categorical with options, or fixed = not varied);
-  4. every RAW case has the product-level rows (lives_in = function-material map).
+  4. every RAW case has the product-level rows (lives_in = function-material map);
+  5. the material-property levers match materials.csv: one row property_factor_<property> for every property the
+     product uses (status without "(not used)"), none for the others; prototype 1; improved = the favourable end of
+     the property's band (low_factor for density, high_factor for the rest); lever name from settings.PROPERTY_LEVERS.
 Stops with an error listing every mismatch, so the analysis never runs on a lever that does not exist.
 """
 import sys
@@ -15,7 +18,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import settings as s
 
-PRODUCT_LEVEL = {"material_use_factor", "property_factor", "service_life_factor"}
+PRODUCT_LEVEL = {"material_use_factor", "service_life_factor"}
 
 
 def sheet_parameters(path):
@@ -31,6 +34,7 @@ def sheet_parameters(path):
 
 
 ranges = pd.read_csv(s.SENSITIVITY_RANGES)
+materials = pd.read_csv(s.FUNCTION_MAP_INPUTS / "materials.csv", encoding="utf-8-sig")
 problems = []
 for case in s.RAW_CASES:
     lci = sheet_parameters(s.LCI_FOLDER / f"{case}.xlsx")
@@ -45,6 +49,25 @@ for case in s.RAW_CASES:
             problems.append(f"{case}: '{p}' prototype {in_csv.loc[p, 'prototype']} in the CSV, {lci[p]} in the sheet")
     for p in sorted(PRODUCT_LEVEL - set(rows[rows.lives_in == "function-material map"].parameter)):
         problems.append(f"{case}: product-level row '{p}' missing")
+
+for case in s.RAW_CASES:                                                       # 5. material-property levers
+    mat = materials[materials.lci_file == f"{case}.xlsx"]
+    used = mat[~mat.status.astype(str).str.contains("not used")].set_index("property")
+    rows = ranges[(ranges.case == case) & ranges.parameter.str.startswith("property_factor_")]
+    rows = rows.set_index(rows.parameter.str.replace("property_factor_", "", regex=False))
+    for p in sorted(set(used.index) - set(rows.index)):
+        problems.append(f"{case}: property '{p}' is used but has no lever row property_factor_{p}")
+    for p in sorted(set(rows.index) - set(used.index)):
+        problems.append(f"{case}: lever row property_factor_{p}, but '{p}' is not used (or not a property) in materials.csv")
+    for p in sorted(set(used.index) & set(rows.index)):
+        r, b = rows.loc[p], used.loc[p]
+        favourable = b.low_factor if p in s.LOWER_IS_BETTER else b.high_factor
+        if abs(float(r.prototype) - 1) > 1e-9:
+            problems.append(f"{case}: property_factor_{p} prototype is {r.prototype}, must be 1")
+        if abs(float(r.improved) - float(favourable)) > 1e-9:
+            problems.append(f"{case}: property_factor_{p} improved is {r.improved}; the band in materials.csv gives {favourable}")
+        if r.group != s.PROPERTY_GROUP or r.lever != s.PROPERTY_LEVERS.get(p):
+            problems.append(f"{case}: property_factor_{p} should be group '{s.PROPERTY_GROUP}', lever '{s.PROPERTY_LEVERS.get(p)}'")
 
 for r in ranges.itertuples():
     if pd.isna(r.improved):

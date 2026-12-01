@@ -43,6 +43,19 @@ SCENARIOS = {
 SCALED_UP = "_scaled_up"
 
 
+# ── Material-property levers (step 4) ──────────────────────────────────────────────────────────────────────────────
+# One lever per RAW property that the product uses (status without "(not used)" in materials.csv), group 'material
+# performance'. Parameter name in sensitivity_ranges.csv: property_factor_<property>, a factor on the property before
+# sizing; prototype 1, improved = the favourable end of the property's band in materials.csv (low_factor for density,
+# high_factor for the rest). Step 4 reports these levers one by one as well as the group.
+PROPERTY_LEVERS = {"rho": "density ρ", "E": "stiffness E", "sigma_f": "bending strength σf",
+                   "sigma_c": "compression strength σc", "sigma_t": "tensile strength σt",
+                   "alpha_w": "sound absorption αw", "phi_e": "shape factor φe (stiffness)",
+                   "phi_f": "shape factor φf (bending)", "phi_c": "shape factor φc (columns)"}
+LOWER_IS_BETTER = {"rho"}
+PROPERTY_GROUP = "material performance"
+
+
 def sheet_cases():
     """The cases that have their own LCI sheet."""
     return sorted(p.stem for p in LCI_FOLDER.glob("*.xlsx"))

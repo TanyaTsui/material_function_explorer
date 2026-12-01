@@ -41,8 +41,15 @@ raw_biopol,eol_pct_recycling,LCI,circularity,end-of-life routes,0.0,15.0,linear,
 raw_biopol,eol_pct_reuse,LCI,circularity,end-of-life routes,0.0,5.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
 raw_biopol,grid,LCI,location,electricity grid,3.0,1.0,categorical,1;2;3;4;5,-,"dummy shortlist: 1 NO, 2 FR, 3 NL, 4 DE, 5 PL; improved = NO",to replace by a shortlist from the ecoinvent ranking (rank_electricity_grids.py)
 raw_biopol,material_use_factor,function-material map,design,material savings,1.0,0.8,linear,,x kg per function,dummy,
-raw_biopol,property_factor,function-material map,material performance,material performance,1.0,1.3,linear,,x strength and stiffness,dummy,
 raw_biopol,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,
+raw_biopol,property_factor_rho,function-material map,material performance,density ρ,1.0,0.8,linear,,x rho,materials.csv band (favourable end),"rho 350 kg/m3 × 0.8; band ×0.8–1.2, status partner estimate"
+raw_biopol,property_factor_E,function-material map,material performance,stiffness E,1.0,2.5,linear,,x E,materials.csv band (favourable end),"E 0.3 GPa × 2.5; band ×0.3–2.5, status estimate"
+raw_biopol,property_factor_sigma_f,function-material map,material performance,bending strength σf,1.0,1.5,linear,,x sigma_f,materials.csv band (favourable end),"sigma_f 1.2 MPa × 1.5; band ×0.5–1.5, status estimate"
+raw_biopol,property_factor_sigma_c,function-material map,material performance,compression strength σc,1.0,1.5,linear,,x sigma_c,materials.csv band (favourable end),"sigma_c 0.9 MPa × 1.5; band ×0.5–1.5, status estimate"
+raw_biopol,property_factor_phi_e,function-material map,material performance,shape factor φe (stiffness),1.0,2.5,linear,,x phi_e,materials.csv band (favourable end),"phi_e 1 - × 2.5; band ×1–2.5, status assumed"
+raw_biopol,property_factor_phi_f,function-material map,material performance,shape factor φf (bending),1.0,2.5,linear,,x phi_f,materials.csv band (favourable end),"phi_f 1 - × 2.5; band ×1–2.5, status assumed"
+raw_biopol,property_factor_phi_c,function-material map,material performance,shape factor φc (columns),1.0,2.5,linear,,x phi_c,materials.csv band (favourable end),"phi_c 1 - × 2.5; band ×1–2.5, status assumed"
+raw_biopol,property_factor_alpha_w,function-material map,material performance,sound absorption αw,1.0,1.3,linear,,x alpha_w,materials.csv band (favourable end),"alpha_w 0.7 - × 1.3; band ×0.7–1.3, status literature-assumed"
 raw_cfw,offline_impregnation_weight_kg,LCI,manufacturing,offline_impregnation scale-up,100.0,150.0,log,,kg,dummy: x1.5 (no scale-up data for this step),
 raw_cfw,offline_impregnation_power_kW,LCI,manufacturing,offline_impregnation scale-up,0.0003,0.00045,log,,kW,dummy: x1.5 (no scale-up data for this step),
 raw_cfw,offline_impregnation_rate_kg_h,LCI,manufacturing,offline_impregnation scale-up,2.5,5.0,log,,kg/hr,dummy: x2.0 (no scale-up data for this step),
@@ -76,8 +83,15 @@ raw_cfw,eol_pct_recycling,LCI,circularity,end-of-life routes,0.0,15.0,linear,,%,
 raw_cfw,eol_pct_reuse,LCI,circularity,end-of-life routes,0.0,5.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
 raw_cfw,grid,LCI,location,electricity grid,3.0,1.0,categorical,1;2;3;4;5,-,"dummy shortlist: 1 NO, 2 FR, 3 NL, 4 DE, 5 PL; improved = NO",to replace by a shortlist from the ecoinvent ranking (rank_electricity_grids.py)
 raw_cfw,material_use_factor,function-material map,design,material savings,1.0,0.8,linear,,x kg per function,dummy,
-raw_cfw,property_factor,function-material map,material performance,material performance,1.0,1.3,linear,,x strength and stiffness,dummy,
 raw_cfw,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,
+raw_cfw,property_factor_rho,function-material map,material performance,density ρ,1.0,0.95,linear,,x rho,materials.csv band (favourable end),"rho 1300 kg/m3 × 0.95; band ×0.95–1.05, status literature"
+raw_cfw,property_factor_E,function-material map,material performance,stiffness E,1.0,1.2,linear,,x E,materials.csv band (favourable end),"E 25 GPa × 1.2; band ×0.6–1.2, status estimate"
+raw_cfw,property_factor_sigma_f,function-material map,material performance,bending strength σf,1.0,1.2,linear,,x sigma_f,materials.csv band (favourable end),"sigma_f 200 MPa × 1.2; band ×0.6–1.2, status estimate"
+raw_cfw,property_factor_sigma_c,function-material map,material performance,compression strength σc,1.0,1.2,linear,,x sigma_c,materials.csv band (favourable end),"sigma_c 120 MPa × 1.2; band ×0.6–1.2, status estimate"
+raw_cfw,property_factor_phi_e,function-material map,material performance,shape factor φe (stiffness),1.0,5,linear,,x phi_e,materials.csv band (favourable end),"phi_e 1 - × 5; band ×1–5, status assumed"
+raw_cfw,property_factor_phi_f,function-material map,material performance,shape factor φf (bending),1.0,5,linear,,x phi_f,materials.csv band (favourable end),"phi_f 1 - × 5; band ×1–5, status assumed"
+raw_cfw,property_factor_phi_c,function-material map,material performance,shape factor φc (columns),1.0,5,linear,,x phi_c,materials.csv band (favourable end),"phi_c 1 - × 5; band ×1–5, status assumed"
+raw_cfw,property_factor_alpha_w,function-material map,material performance,sound absorption αw,1.0,2,linear,,x alpha_w,materials.csv band (favourable end),"alpha_w 0.1 - × 2; band ×0.5–2, status literature-assumed"
 raw_knit,carding_roving_weight_kg,LCI,manufacturing,carding_roving scale-up,3000.0,4500.0,log,,kg,dummy: x1.5 (no scale-up data for this step),
 raw_knit,carding_roving_power_kW,LCI,manufacturing,carding_roving scale-up,12.0,18.0,log,,kW,dummy: x1.5 (no scale-up data for this step),
 raw_knit,carding_roving_rate_kg_h,LCI,manufacturing,carding_roving scale-up,15.0,30.0,log,,kg/hr,dummy: x2.0 (no scale-up data for this step),
@@ -105,8 +119,9 @@ raw_knit,eol_pct_recycling,LCI,circularity,end-of-life routes,0.0,15.0,linear,,%
 raw_knit,eol_pct_reuse,LCI,circularity,end-of-life routes,0.0,5.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
 raw_knit,grid,LCI,location,electricity grid,3.0,1.0,categorical,1;2;3;4;5,-,"dummy shortlist: 1 NO, 2 FR, 3 NL, 4 DE, 5 PL; improved = NO",to replace by a shortlist from the ecoinvent ranking (rank_electricity_grids.py)
 raw_knit,material_use_factor,function-material map,design,material savings,1.0,0.8,linear,,x kg per function,dummy,
-raw_knit,property_factor,function-material map,material performance,material performance,1.0,1.3,linear,,x strength and stiffness,dummy,
 raw_knit,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,
+raw_knit,property_factor_rho,function-material map,material performance,density ρ,1.0,0.8,linear,,x rho,materials.csv band (favourable end),"rho 200 kg/m3 × 0.8; band ×0.8–1.2, status derived"
+raw_knit,property_factor_sigma_t,function-material map,material performance,tensile strength σt,1.0,1.2,linear,,x sigma_t,materials.csv band (favourable end),"sigma_t 9 MPa × 1.2; band ×0.6–1.2, status partner estimate"
 raw_timber,ct_scanning_weight_kg,LCI,manufacturing,ct_scanning scale-up,2500.0,10000.0,log,,kg,scaled-up sheet (v19 scale-up assumptions),
 raw_timber,ct_scanning_power_kW,LCI,manufacturing,ct_scanning scale-up,10.0,50.0,log,,kW,scaled-up sheet (v19 scale-up assumptions),
 raw_timber,ct_scanning_rate_kg_h,LCI,manufacturing,ct_scanning scale-up,940.0,10000.0,log,,kg/hr,scaled-up sheet (v19 scale-up assumptions),
@@ -140,5 +155,9 @@ raw_timber,eol_pct_recycling,LCI,circularity,end-of-life routes,10.0,25.0,linear
 raw_timber,eol_pct_reuse,LCI,circularity,end-of-life routes,5.0,10.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
 raw_timber,grid,LCI,location,electricity grid,3.0,1.0,categorical,1;2;3;4;5,-,"dummy shortlist: 1 NO, 2 FR, 3 NL, 4 DE, 5 PL; improved = NO",to replace by a shortlist from the ecoinvent ranking (rank_electricity_grids.py)
 raw_timber,material_use_factor,function-material map,design,material savings,1.0,0.8,linear,,x kg per function,dummy,
-raw_timber,property_factor,function-material map,material performance,material performance,1.0,1.3,linear,,x strength and stiffness,dummy,
 raw_timber,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,
+raw_timber,property_factor_rho,function-material map,material performance,density ρ,1.0,0.9,linear,,x rho,materials.csv band (favourable end),"rho 480 kg/m3 × 0.9; band ×0.9–1.1, status measured"
+raw_timber,property_factor_E,function-material map,material performance,stiffness E,1.0,1,linear,,x E,materials.csv band (favourable end),"E 11 GPa × 1; band ×0.8–1, status literature"
+raw_timber,property_factor_sigma_f,function-material map,material performance,bending strength σf,1.0,1,linear,,x sigma_f,materials.csv band (favourable end),"sigma_f 24 MPa × 1; band ×0.8–1, status literature"
+raw_timber,property_factor_sigma_c,function-material map,material performance,compression strength σc,1.0,1,linear,,x sigma_c,materials.csv band (favourable end),"sigma_c 21 MPa × 1; band ×0.8–1, status literature"
+raw_timber,property_factor_alpha_w,function-material map,material performance,sound absorption αw,1.0,1.5,linear,,x alpha_w,materials.csv band (favourable end),"alpha_w 0.1 - × 1.5; band ×0.5–1.5, status literature-assumed"

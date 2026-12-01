@@ -11,9 +11,13 @@ Settings, all with the same random numbers for the groups that are not secured (
   prototype         every u = 0 (one point)
   all paths open    every u uniform on [0, 1]   (the reference distribution)
   <group> secured   u = 1 for that group's levers, the others as in 'all paths open'
+  <lever> secured   only for the levers of group 'material performance' (one per material property): u = 1 for
+                    that lever alone, the others as in 'all paths open'. So the material properties are reported one
+                    by one as well as together; the other groups are reported as groups only.
   all secured       every u = 1 (one point)
-Product-level levers: material_use_factor × kg; property_factor × the RAW strength and stiffness properties before
-sizing; service_life_factor × the RAW technical life, which sets the replacements within the function's required
+Product-level levers: material_use_factor × kg; property_factor_<property> × that RAW property before sizing (one
+lever per property the product uses: density, stiffness, strengths, sound absorption, shape factors; settings.
+PROPERTY_LEVERS); service_life_factor × the RAW technical life, which sets the replacements within the function's required
 service life (service_life.py, the rules of step 2b). The lever space runs from the prototype, so the product is
 replaced when it wears out (not repaired, as the scaled-up variant of steps 2b and 3c is).
 
@@ -26,8 +30,8 @@ scale.
 Usage: python 4b_run_sensitivity.py [draws] [scenario ...]      (default: 500 draws, settings.ANALYSIS_SCENARIOS)
 
 One analysis per (function, RAW product) pair of settings.analysed_pairs(): every function the product passes.
-For every impact category the measures of sensitivity_measures.py compare each '<group> secured' with 'all paths
-open'. The draws themselves are kept for the headline category only (for the figures of 4d); keeping them for all
+For every impact category the measures of sensitivity_measures.py compare each '<group> secured', and each
+'<material-property lever> secured', with 'all paths open' (column 'level': group or lever). The draws themselves are kept for the headline category only (for the figures of 4d); keeping them for all
 categories and all pairs would take about 1 GB per scenario.
 
 Writes 01_data/02_processed/sensitivity_analysis/4b_sensitivity_draws_<scenario>.csv     (headline category)
@@ -51,7 +55,7 @@ N_DRAWS = int(sys.argv[1]) if len(sys.argv) > 1 else 500
 SEED = 44
 SCENARIOS = sys.argv[2:] or s.ANALYSIS_SCENARIOS
 GROUPS = ["design", "material performance", "manufacturing", "circularity", "location"]
-SIZING_PROPERTIES = {"E", "sigma_f", "sigma_c", "sigma_t", "alpha_w"}     # scaled by property_factor
+FACTOR_PREFIX = "property_factor_"                                        # property_factor_<property>
 
 
 def lever_values(rows, u):
@@ -131,6 +135,11 @@ for scenario in SCENARIOS:
             Ug = U.copy()
             Ug[:, (levers == g).to_numpy()] = 1
             settings[f"{g} secured"] = Ug
+        property_levers = [lv for lv in levers.index if levers[lv] == s.PROPERTY_GROUP]
+        for lv in property_levers:                                            # material properties one by one
+            Ul = U.copy()
+            Ul[:, levers.index.get_loc(lv)] = 1
+            settings[f"{lv} secured"] = Ul
         settings["all secured"] = np.ones((1, len(levers)))
 
         ranks = {}                                                               # setting -> [n, categories]
@@ -142,8 +151,9 @@ for scenario in SCENARIOS:
             lci_draws = {p: v for p, v in values.items() if p in {q.name for q in fg.params}}
             per_kg = fg.impacts_per_kg(lci_draws, n, h, include_D=False)          # [n, categories], A–C
             props = dict(base_props[material])
-            for p in SIZING_PROPERTIES & set(props):
-                props[p] = props[p] * values.get("property_factor", np.ones(n))
+            for name_, f_ in values.items():
+                if name_.startswith(FACTOR_PREFIX) and name_[len(FACTOR_PREFIX):] in props:
+                    props[name_[len(FACTOR_PREFIX):]] = props[name_[len(FACTOR_PREFIX):]] * f_
             kg, _ = fs.kg_per_function(frows, props)
             kg = np.broadcast_to(kg, (n,)) * values.get("material_use_factor", np.ones(n))
             t = lives.get(material, (np.nan,) * 3)[1] * values.get("service_life_factor", np.ones(n))
@@ -159,10 +169,14 @@ for scenario in SCENARIOS:
                                           "scaled_rank": ranks[name][:, headline]}))
         for k, cat in enumerate(categories):                                     # the measures, every category
             ref = ranks["all paths open"][:, k]
+            ends = {"prototype": ranks["prototype"][0, k], "all_secured": ranks["all secured"][0, k]}
             for g in GROUPS:
-                measure_rows.append({"function_id": fid, "case_id": case, "impact_category": cat, "group": g,
-                                     **sm.measures(ref, ranks[f"{g} secured"][:, k]),
-                                     "prototype": ranks["prototype"][0, k], "all_secured": ranks["all secured"][0, k]})
+                measure_rows.append({"function_id": fid, "case_id": case, "impact_category": cat, "level": "group",
+                                     "group": g, "lever": "", **sm.measures(ref, ranks[f"{g} secured"][:, k]), **ends})
+            for lv in property_levers:
+                measure_rows.append({"function_id": fid, "case_id": case, "impact_category": cat, "level": "lever",
+                                     "group": s.PROPERTY_GROUP, "lever": lv,
+                                     **sm.measures(ref, ranks[f"{lv} secured"][:, k]), **ends})
         # checks: the prototype per kg equals component 1 (A–C + D), and per function step 2b (A–C)
         proto = fg.impacts_per_kg({}, 1, h)[0]
         ref = unit.loc[case, categories].to_numpy(float)

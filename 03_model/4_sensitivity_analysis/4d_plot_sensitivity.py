@@ -4,7 +4,9 @@ its baselines.
 
 x: scaled interpolated rank (0 = best baseline, 1 = worst; the grey band is the range of the baselines).
 Rows: 'all paths open' (every lever free), then each lever group secured at its improved end, always in the same
-order (design, material performance, manufacturing, circularity, location), with the area measure (step 4c) on the right. Dashed line: the prototype as measured; diamond: everything secured.
+order (design, material performance, manufacturing, circularity, location), with the area measure (step 4c) on the right.
+Under 'material performance', each material property secured on its own (lighter orange, sorted by area), so the
+figure shows which property to test first. Dashed line: the prototype as measured; diamond: everything secured.
 
 Writes 04_results/figures/sensitivity/sensitivity_<function>_<RAW product>_<scenario>.png (and .pdf if in FIGURE_FORMATS)
 """
@@ -27,6 +29,7 @@ SCENARIOS = sys.argv[1:] or s.ANALYSIS_SCENARIOS
 GROUP_COLOURS = {"design": "#257de0", "material performance": "#f47230", "manufacturing": "#00b894",
                  "circularity": "#f2a600", "location": "#6a4ce2"}        # fixed order, one colour per group
 REFERENCE_COLOUR = "#8c8c8c"
+LEVER_COLOUR = "#f7a77a"                                                 # material-property levers: lighter orange
 functions, _ = fs.load_tables()
 name_of = functions.groupby("function_id")["name"].first()
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": s.COLOUR_TEXT_SECONDARY, "xtick.color": s.COLOUR_TEXT_SECONDARY,
@@ -53,10 +56,15 @@ for scenario in SCENARIOS:
     FOLDER.mkdir(parents=True, exist_ok=True)
     for (fid, case), d in draws.groupby(["function_id", "case_id"]):
         m = measures[(measures.function_id == fid) & (measures.case_id == case)]
-        m = m.set_index("group").loc[list(GROUP_COLOURS)].reset_index()                          # fixed order
+        level = m.level if "level" in m else pd.Series("group", index=m.index)
+        lv = m[level == "lever"].sort_values("area", ascending=False)
+        m = m[level == "group"].set_index("group").loc[list(GROUP_COLOURS)].reset_index()       # fixed order
         by = {k: v.scaled_rank.to_numpy() for k, v in d.groupby("setting")}
         rows = [("all paths open", by["all paths open"], REFERENCE_COLOUR, None)]
-        rows += [(f"{g} secured", by[f"{g} secured"], GROUP_COLOURS[g], a) for g, a in zip(m.group, m.area)]
+        for g, a in zip(m.group, m.area):
+            rows.append((f"{g} secured", by[f"{g} secured"], GROUP_COLOURS[g], a))
+            if g == s.PROPERTY_GROUP:
+                rows += [(f"    {x} only", by[f"{x} secured"], LEVER_COLOUR, b) for x, b in zip(lv.lever, lv.area)]
         # zoom to the draws (and the prototype and 'all secured' points); baselines outside the view are named at the
         # edges with an arrow, so the neighbours are always known
         bl = baselines[(baselines.function_id == fid) & (baselines.impact_category == s.HEADLINE_CATEGORY)]
@@ -116,7 +124,7 @@ for scenario in SCENARIOS:
         n = len(by["all paths open"])
         note = (f"Grey lines: the baselines (grey band: their range); the axis is zoomed to the draws, and the nearest "
                 f"baseline outside the view is named at each edge. Shapes: distribution of {n} paired draws (vertical tick: median). 'Secured': that group's levers at "
-                f"their improved end, the others free. Area: 0 = securing the group changes nothing, 1 = no overlap "
+                f"their improved end, the others free; '<property> only': that material property alone at the favourable end of its band. Area: 0 = securing the group changes nothing, 1 = no overlap "
                 f"with 'all paths open'.")
         fig.text(0.01, 0.01, textwrap.fill(note, 115), fontsize=7, color=s.COLOUR_TEXT_SECONDARY, va="bottom")
         fig.tight_layout(rect=(0, 0.13, 0.93, 0.92))
