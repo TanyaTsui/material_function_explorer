@@ -1,8 +1,9 @@
 """
-Step 2c: checks on the function–material map (step 2a now; step 2b to be added).
+Step 2c: checks on the function–material map (steps 2a and 2b).
 
 Reads   01_data/01_raw/function_material_map/{functions,materials}.csv
         01_data/02_processed/function_material_map/2a_kg_per_function.csv
+        01_data/02_processed/function_material_map/2b_function_impacts_{total,by_module}_today.csv
 Writes  04_results/tables/check_kg_per_function.csv   one row per check: what is checked, expected, found, pass
 
 Hand calculations are written out here, separately from function_sizing.py, so they check the code rather than repeat it.
@@ -106,6 +107,72 @@ draws = {k: (np.full(4, v) if isinstance(v, (int, float)) and k not in ("flexibl
 kg_draws, _ = fs.kg_per_function(f, draws)
 check("draws (arrays) give the same kg as single values", round(kg_of("F01-A", "glulam"), 4),
       round(float(np.asarray(kg_draws)[0]), 4), np.allclose(kg_draws, kg_of("F01-A", "glulam")))
+
+# %% 4. Step 2b: impacts per function (today)
+total = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_total_today.csv")
+by_module = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_by_module_today.csv")
+unit = pd.read_csv(s.PROCESSED_DATA / "unit_impacts_by_module_today.csv")
+CC = "climate change [kg CO2-Eq]"
+CCS = "climate change incl. stored biogenic carbon [kg CO2-Eq]"
+
+
+def per_kg(case, modules):
+    u = unit[(unit.case_id == case) & (unit.impact_category == "climate change")]
+    return u[u.module.isin(modules)].value.sum()
+
+
+def result(fid, case, column=CC):
+    return total[(total.function_id == fid) & (total.case_id == case)][column].iloc[0]
+
+
+ALL = ["A1–A3", "A1–A3 recycled content (CFF)", "A4", "A5", "C1", "C2", "C3–C4", "D"]
+MADE = ALL[:-1]
+
+# prototype biopol, residential lining: 25 yr required, 15 yr technical life → 1 replacement
+k = kg_of("F06-25", "biopol")
+hand = k * per_kg("raw_biopol", ALL) + 1 * k * (per_kg("raw_biopol", MADE) + per_kg("raw_biopol", ["D"]))
+check("prototype biopol F06-25, 1 replacement, by hand", round(hand, 3), round(result("F06-25", "raw_biopol"), 3),
+      np.isclose(hand, result("F06-25", "raw_biopol")))
+
+# scaled-up biopol, same function → 1 repair renewing 10 % of the mass
+case = "raw_biopol" + s.SCALED_UP
+hand = k * per_kg(case, ALL) + 1 * s.REPAIR_SHARE * k * (per_kg(case, MADE) + per_kg(case, ["D"]))
+check("scaled-up biopol F06-25, 1 repair of 10 %, by hand", round(hand, 3), round(result("F06-25", case), 3),
+      np.isclose(hand, result("F06-25", case)))
+
+# cotton canvas, residential membrane: 25 yr required, 10 yr technical life → 2 replacements
+n = total[(total.function_id == "F10-25") & (total.case_id == "baseline_cotton_canvas")].replacements_or_repairs.iloc[0]
+check("cotton canvas F10-25: ceil(25/10) − 1 = 2 replacements", 2, int(n), n == 2)
+
+# stored carbon, virgin softwood lining for 25 years: Guest et al. at 80-yr rotation, between 20 yr (0.18) and 30 yr (0.10)
+co2 = unit[(unit.case_id == "baseline_sawn_softwood") & (unit.module == "in product")].value.iloc[0]
+hand = kg_of("F06-25", "sawn_softwood") * co2 * (0.18 + 0.10) / 2
+found = result("F06-25", "baseline_sawn_softwood", CCS) - result("F06-25", "baseline_sawn_softwood", CC)
+check("stored carbon, virgin softwood F06-25 (Guest, rotation 80, 25 yr), by hand", round(hand, 3), round(found, 3),
+      np.isclose(hand, found))
+
+# stored carbon, reclaimed timber lining for 25 years: emission delayed 25 years within 100 (Bern model)
+bern = pd.read_csv(s.METHOD_CONSTANTS_FOLDER / "dcf_bern.csv").set_index("term")
+agwp = lambda T: bern.loc["a0", "coefficient_a"] * T + sum(
+    bern.loc[t, "coefficient_a"] * bern.loc[t, "time_constant_tau_yr"] * (1 - np.exp(-T / bern.loc[t, "time_constant_tau_yr"]))
+    for t in ["a1", "a2", "a3"])
+co2 = unit[(unit.case_id == "raw_timber") & (unit.module == "in product")].value.iloc[0]
+hand = kg_of("F06-25", "timber") * co2 * -(1 - agwp(75) / agwp(100))
+found = result("F06-25", "raw_timber", CCS) - result("F06-25", "raw_timber", CC)
+check("stored carbon, reclaimed timber F06-25 (delay of 25 yr), by hand", round(hand, 3), round(found, 3),
+      np.isclose(hand, found))
+
+summed = by_module.groupby(["function_id", "case_id", "impact_category"]).value.sum()
+cc_total = total.set_index(["function_id", "case_id"])[CC]
+check("total = sum of the modules (climate change)", "equal",
+      f"max difference {np.abs(summed.xs('climate change', level=2) - cc_total).max():.2g}",
+      np.allclose(summed.xs("climate change", level=2).reindex(cc_total.index), cc_total))
+proto = total[total.variant == "prototype"]
+check("every RAW prototype row has a scaled-up row", len(proto), (total.variant == "scaled-up").sum(),
+      len(proto) == (total.variant == "scaled-up").sum())
+short = total[total.required_service_life_yr <= 5]
+check("no replacement or repair in the 5-yr and 1-yr variants", 0, int(short.replacements_or_repairs.sum()),
+      short.replacements_or_repairs.sum() == 0)
 
 # %% Result
 table = pd.DataFrame(checks)
