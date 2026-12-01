@@ -67,3 +67,7 @@ panels ÷ 0.8). Reinforced concrete σf and σt are derived for the whole sectio
 - Dropped materials with no function left: PVC-U, ceramic tile, toughened glass, PTFE-coated glass fabric, and (1 Dec 2026) hemp fibre mat, which is flexible and so cannot be a rigid absorber panel (their LCIs
   stay in component 1). Aluminium is used for decorative interior functions only.
 - Added: used-for yes/no columns per function family (F01–F10) with their basis, `stackable`, shape factors for steel and aluminium, technical service life.
+
+## Partner-data coverage (RAW rows)
+
+`partner_data` says whether the partner files in `02_docs/partner_data` cover a RAW property: `data`, `partial`, `none` or `n/a` (does not apply). `partner_data_note` says what the files give and where. Checked 1 Dec 2026 against: all_RAW_cases_partner_info.xlsx, biopol_fromElifteria.docx, knit_fromYuliya_261201.xlsx (+ explanation pdf), timber_fromAmin.xlsx. Empty for baseline materials.
