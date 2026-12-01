@@ -195,14 +195,16 @@ def beam_depth(f, v):
 
 def with_shape_factors(f, v, solid, I_needed, Z_needed):
     """For materials with shape factors: area from I = φe·A²/12 and Z = φf·A^1.5/6; keep the solid result where that
-    area would be below 5 cm²."""
+    area would be below 5 cm², or where the solid section (fixed width) is lighter. φ = 1 is a solid square, which can
+    be heavier than the solid rectangle, so a shape factor never makes a member heavier than it is without one."""
     if "phi_e" not in v or "phi_f" not in v:
         return solid
     A_stiff = np.sqrt(12 * I_needed / v["phi_e"])
     A_strength = (6 * Z_needed / v["phi_f"]) ** (2 / 3)
     shaped = np.maximum(A_stiff, A_strength) >= SHAPE_MIN_AREA_M2
-    return {"sag": np.where(shaped, v["rho"] * A_stiff * f.per_fu, solid["sag"]),
-            "bending strength": np.where(shaped, v["rho"] * A_strength * f.per_fu, solid["bending strength"])}
+    return {"sag": np.where(shaped, np.minimum(v["rho"] * A_stiff * f.per_fu, solid["sag"]), solid["sag"]),
+            "bending strength": np.where(shaped, np.minimum(v["rho"] * A_strength * f.per_fu, solid["bending strength"]),
+                                         solid["bending strength"])}
 
 
 def column(f, v):
