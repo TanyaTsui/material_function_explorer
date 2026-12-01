@@ -33,7 +33,8 @@ Reads   01_data/02_processed/function_material_map/2a_kg_per_function.csv
         01_data/01_raw/cff_and_carbon_inputs/bioc_inputs.csv, method_constants/{carbon_archetypes,gwpbio_table,dcf_bern}.csv
 Writes  01_data/02_processed/function_material_map/2b_function_impacts_by_module_<scenario>.csv
             one row per function × case × module × impact category
-        01_data/02_processed/function_material_map/2b_function_impacts_total_<scenario>.csv
+        01_data/02_processed/function_material_map/2b_function_impacts_total_excl_D_<scenario>.csv  (A–C)
+        01_data/02_processed/function_material_map/2b_function_impacts_total_incl_D_<scenario>.csv  (A–C + D)
             one row per function × case: kg, service lives, replacements or repairs, one column per impact category
 """
 import sys
@@ -175,18 +176,23 @@ for scenario in s.SCENARIOS:
     by_module = by_module[ID_COLS + ["module", "impact_category", "unit", "value"]]
     by_module.to_csv(s.FUNCTION_MAP_FOLDER / f"2b_function_impacts_by_module_{scenario}.csv", index=False)
 
-    totals = by_module.groupby(ID_COLS + ["impact_category"], sort=False).value.sum().unstack("impact_category")
-    totals.columns = [f"{c} [{units.get(c, units[CLIMATE])}]" for c in totals.columns]
+    # two totals tables: the life cycle A–C (the headline, as EN 15804 reports it) and A–C plus module D
     info = cases.set_index(ID_COLS)[["kg_per_fu", "required_service_life_yr", "technical_life_yr", "n", "intervention"]]
     info = info.rename(columns={"n": "replacements_or_repairs"})
-    total = info.join(totals).reset_index()
-    total.to_csv(s.FUNCTION_MAP_FOLDER / f"2b_function_impacts_total_{scenario}.csv", index=False)
+    # an empty technical life means the material outlasts every function: write "n/a" so it doesn't look missing
+    info["technical_life_yr"] = info.technical_life_yr.astype(object).where(info.technical_life_yr.notna(), "n/a")
+    for suffix, rows_in in [("excl_D", by_module.module != s.MODULE_D), ("incl_D", by_module.module == by_module.module)]:
+        totals = (by_module[rows_in].groupby(ID_COLS + ["impact_category"], sort=False).value.sum()
+                  .unstack("impact_category"))
+        totals.columns = [f"{c} [{units.get(c, units[CLIMATE])}]" for c in totals.columns]
+        total = info.join(totals).reset_index()
+        total.to_csv(s.FUNCTION_MAP_FOLDER / f"2b_function_impacts_total_{suffix}_{scenario}.csv", index=False)
     print(f"{scenario}: {len(total)} function × case rows, {len(by_module)} rows by module. Saved 2b_function_impacts_*")
 
 
 # %% Look at one function: climate change per functional unit, lowest first
 f = "F06-25"
-show = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_total_today.csv")
+show = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_total_incl_D_today.csv")
 cols = [c for c in show.columns if c.startswith(CLIMATE + " [") or c.startswith(CLIMATE_WITH_STORAGE)]
 print(show[show.function_id == f].sort_values(cols[0])[["case_id", "kg_per_fu", "intervention", *cols]]
       .round(3).to_string(index=False))

@@ -3,7 +3,7 @@ Step 2c: checks on the function–material map (steps 2a and 2b).
 
 Reads   01_data/01_raw/function_material_map/{functions,materials}.csv
         01_data/02_processed/function_material_map/2a_kg_per_function.csv
-        01_data/02_processed/function_material_map/2b_function_impacts_{total,by_module}_today.csv
+        01_data/02_processed/function_material_map/2b_function_impacts_{total_incl_D,total_excl_D,by_module}_today.csv
 Writes  04_results/tables/check_kg_per_function.csv   one row per check: what is checked, expected, found, pass
 
 Hand calculations are written out here, separately from function_sizing.py, so they check the code rather than repeat it.
@@ -109,7 +109,8 @@ check("draws (arrays) give the same kg as single values", round(kg_of("F01-A", "
       round(float(np.asarray(kg_draws)[0]), 4), np.allclose(kg_draws, kg_of("F01-A", "glulam")))
 
 # %% 4. Step 2b: impacts per function (today)
-total = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_total_today.csv")
+total = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_total_incl_D_today.csv")
+total_excl_D = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_total_excl_D_today.csv")
 by_module = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_by_module_today.csv")
 unit = pd.read_csv(s.PROCESSED_DATA / "unit_impacts_by_module_today.csv")
 CC = "climate change [kg CO2-Eq]"
@@ -167,6 +168,12 @@ cc_total = total.set_index(["function_id", "case_id"])[CC]
 check("total = sum of the modules (climate change)", "equal",
       f"max difference {np.abs(summed.xs('climate change', level=2) - cc_total).max():.2g}",
       np.allclose(summed.xs("climate change", level=2).reindex(cc_total.index), cc_total))
+d_rows = by_module[(by_module.module == "D") & (by_module.impact_category == "climate change")]
+d_sum = d_rows.groupby(["function_id", "case_id"]).value.sum()
+excl = total_excl_D.set_index(["function_id", "case_id"])[CC]
+check("total incl. D − total excl. D = module D (climate change)", "equal",
+      f"max difference {np.abs(cc_total - excl - d_sum.reindex(cc_total.index)).max():.2g}",
+      np.allclose(cc_total - excl, d_sum.reindex(cc_total.index)))
 proto = total[total.variant == "prototype"]
 check("every RAW prototype row has a scaled-up row", len(proto), (total.variant == "scaled-up").sum(),
       len(proto) == (total.variant == "scaled-up").sum())

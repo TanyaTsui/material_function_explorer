@@ -11,8 +11,10 @@ How many kg of each material each function needs, and (step 2b) the impact per f
 Inputs: `01_data/01_raw/function_material_map/` (see its README) and the unit impacts of component 1. Outputs in
 `01_data/02_processed/function_material_map/`: `2a_kg_per_function.csv`, and per scenario
 `2b_function_impacts_by_module_<scenario>.csv` (function × case × module × impact category) and
-`2b_function_impacts_total_<scenario>.csv` (function × case: kg, service lives, replacements or repairs, one column per
-impact category).
+two totals tables (function × case: kg, service lives, replacements or repairs, one column per impact category):
+`2b_function_impacts_total_excl_D_<scenario>.csv` (modules A–C, the headline result, as EN 15804 reports it) and
+`2b_function_impacts_total_incl_D_<scenario>.csv` (A–C plus module D, the credits beyond the system boundary).
+A technical life of "n/a" means the material outlasts every function: it is never replaced or repaired.
 
 ## Decisions in step 2b (1 Dec 2026)
 
