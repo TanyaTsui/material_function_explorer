@@ -80,10 +80,7 @@ def material_property_ends(materials, end):
 def screen_fields(first_row):
     return {"flexible": int(first_row.flexible), "max_length": first_row.max_length_m,
             "stackable": first_row.stackable == "yes",
-            "used_for": {"Structural elements": first_row.used_for_structural == "yes",
-                         "Walls": first_row.used_for_walls == "yes",
-                         "Interior finishes and joinery": first_row.used_for_interior == "yes",
-                         "Membranes": first_row.used_for_membranes == "yes"}}
+            "used_for": {f"F{i:02d}": getattr(first_row, f"used_for_F{i:02d}") == "yes" for i in range(1, 11)}}
 
 
 def as_row(function_rows):
@@ -103,8 +100,8 @@ def screen(function_rows, props):
     `conditions` notes a pass that depends on something (e.g. bricks pass the height screen because they are stacked)."""
     f = as_row(function_rows)
     failed, missing, conditions = [], [], []
-    if not props["used_for"][f.element_type]:
-        failed.append(f"not used for {f.element_type.lower()} (element-type columns of materials.csv)")
+    if not props["used_for"][f.base_function_id]:
+        failed.append(f"not used for {f.base_function_id} (used_for columns of materials.csv)")
     if f.form == "rigid" and props["flexible"] == 1:
         failed.append("rigid member required (material is flexible)")
     if f.form == "flexible" and props["flexible"] == 0:

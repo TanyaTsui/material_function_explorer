@@ -41,8 +41,9 @@ Columns:
 One row per material and property, with the material fields repeated on every row so the file is self-contained.
 
 - Material fields: `material_id`, `name`, `group` (baseline or raw), `family`, `kind` (bio or conventional),
-  `used_for_structural` / `_walls` / `_interior` / `_membranes` (yes or no: a baseline is only sized for functions of
-  the element types it is used for; RAW materials are tried everywhere), `flexible` (1 or 0), `max_length_m`,
+  `used_for_F01` … `used_for_F10` (yes or no, one per function family: a baseline is only sized for the function
+  families it is used for according to its product standard; RAW materials are tried everywhere), `used_for_basis`
+  (the standard or documented use behind the ticks), `flexible` (1 or 0), `max_length_m`,
   `stackable`, `outdoor` (not used since all functions are indoors), `lci_file` (the LCI sheet of component 1),
   `material_note`.
 - Technical service life (used in step 2b): `technical_life_yr` with `technical_life_low_yr` and

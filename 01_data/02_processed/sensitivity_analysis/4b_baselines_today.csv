@@ -1,576 +1,626 @@
 function_id,impact_category,case_id,value,scaled_rank
-F01,acidification,baseline_aluminium_extrusion,12.007199232232566,1.0
-F01,acidification,baseline_engineered_bamboo,0.5830688002033235,0.8333333333333334
-F01,acidification,baseline_clt,0.12802946293625939,0.3333333333333333
-F01,acidification,baseline_concrete_reinforced_structural,0.395597400703712,0.6666666666666666
-F01,acidification,baseline_glulam,0.10639793553578296,0.16666666666666666
-F01,acidification,baseline_sawn_softwood,0.010607654437486552,0.0
-F01,acidification,baseline_structural_steel,0.3625402800885613,0.5
-F01,climate change,baseline_aluminium_extrusion,1645.728984432581,1.0
-F01,climate change,baseline_engineered_bamboo,40.96871930482237,0.5
-F01,climate change,baseline_clt,-0.34871814912878524,0.3333333333333333
-F01,climate change,baseline_concrete_reinforced_structural,102.89524325844592,0.6666666666666666
-F01,climate change,baseline_glulam,-1.0866956524073557,0.16666666666666666
-F01,climate change,baseline_sawn_softwood,-17.883354297957613,0.0
-F01,climate change,baseline_structural_steel,111.0400712341044,0.8333333333333334
-F01,climate change: biogenic,baseline_aluminium_extrusion,7.379129294788684,1.0
-F01,climate change: biogenic,baseline_engineered_bamboo,0.6938414906744974,0.8333333333333334
-F01,climate change: biogenic,baseline_clt,0.2953219548606553,0.6666666666666666
-F01,climate change: biogenic,baseline_concrete_reinforced_structural,0.08484354719055233,0.0
-F01,climate change: biogenic,baseline_glulam,0.256020135702828,0.5
-F01,climate change: biogenic,baseline_sawn_softwood,0.20729540995825768,0.3333333333333333
-F01,climate change: biogenic,baseline_structural_steel,0.12848493886300752,0.16666666666666666
-F01,climate change: fossil,baseline_aluminium_extrusion,1639.1135696899914,1.0
-F01,climate change: fossil,baseline_engineered_bamboo,40.01962470369502,0.5
-F01,climate change: fossil,baseline_clt,-0.8355601731580736,0.3333333333333333
-F01,climate change: fossil,baseline_concrete_reinforced_structural,102.75719126068043,0.6666666666666666
-F01,climate change: fossil,baseline_glulam,-1.4503614787309318,0.16666666666666666
-F01,climate change: fossil,baseline_sawn_softwood,-18.186000504931595,0.0
-F01,climate change: fossil,baseline_structural_steel,110.7938267399548,0.8333333333333334
-F01,climate change: land use and land use change,baseline_aluminium_extrusion,-0.7637145521989219,0.0
-F01,climate change: land use and land use change,baseline_engineered_bamboo,0.25525311045282706,1.0
-F01,climate change: land use and land use change,baseline_clt,0.19152006916858752,0.8333333333333334
-F01,climate change: land use and land use change,baseline_concrete_reinforced_structural,0.053208450574887795,0.16666666666666666
-F01,climate change: land use and land use change,baseline_glulam,0.10764569062072474,0.5
-F01,climate change: land use and land use change,baseline_sawn_softwood,0.09535079701569134,0.3333333333333333
-F01,climate change: land use and land use change,baseline_structural_steel,0.11775955528617937,0.6666666666666666
-F01,ecotoxicity: freshwater,baseline_aluminium_extrusion,6131.601814219902,1.0
-F01,ecotoxicity: freshwater,baseline_engineered_bamboo,412.8383783807303,0.8333333333333334
-F01,ecotoxicity: freshwater,baseline_clt,163.26022342598415,0.3333333333333333
-F01,ecotoxicity: freshwater,baseline_concrete_reinforced_structural,290.43915813865823,0.6666666666666666
-F01,ecotoxicity: freshwater,baseline_glulam,66.05464153323322,0.16666666666666666
-F01,ecotoxicity: freshwater,baseline_sawn_softwood,-7.070109793078291,0.0
-F01,ecotoxicity: freshwater,baseline_structural_steel,235.369082577759,0.5
-F01,"ecotoxicity: freshwater, inorganics",baseline_aluminium_extrusion,6006.3284074728645,1.0
-F01,"ecotoxicity: freshwater, inorganics",baseline_engineered_bamboo,393.6488186456478,0.8333333333333334
-F01,"ecotoxicity: freshwater, inorganics",baseline_clt,148.41376775496948,0.3333333333333333
-F01,"ecotoxicity: freshwater, inorganics",baseline_concrete_reinforced_structural,279.6710546391997,0.6666666666666666
-F01,"ecotoxicity: freshwater, inorganics",baseline_glulam,57.88768350518289,0.16666666666666666
-F01,"ecotoxicity: freshwater, inorganics",baseline_sawn_softwood,-9.638666443378787,0.0
-F01,"ecotoxicity: freshwater, inorganics",baseline_structural_steel,168.4456777674364,0.5
-F01,"ecotoxicity: freshwater, organics",baseline_aluminium_extrusion,125.27340674702842,1.0
-F01,"ecotoxicity: freshwater, organics",baseline_engineered_bamboo,19.189559735082543,0.6666666666666666
-F01,"ecotoxicity: freshwater, organics",baseline_clt,14.846455671014576,0.5
-F01,"ecotoxicity: freshwater, organics",baseline_concrete_reinforced_structural,10.768103499458565,0.3333333333333333
-F01,"ecotoxicity: freshwater, organics",baseline_glulam,8.16695802805029,0.16666666666666666
-F01,"ecotoxicity: freshwater, organics",baseline_sawn_softwood,2.5685566503004718,0.0
-F01,"ecotoxicity: freshwater, organics",baseline_structural_steel,66.92340481032396,0.8333333333333334
-F01,energy resources: non-renewable,baseline_aluminium_extrusion,14112.551324889206,1.0
-F01,energy resources: non-renewable,baseline_engineered_bamboo,172.0879007452817,0.5
-F01,energy resources: non-renewable,baseline_clt,-123.0204200841534,0.3333333333333333
-F01,energy resources: non-renewable,baseline_concrete_reinforced_structural,812.0576560309783,0.6666666666666666
-F01,energy resources: non-renewable,baseline_glulam,-137.7076658153431,0.16666666666666666
-F01,energy resources: non-renewable,baseline_sawn_softwood,-410.9738083520616,0.0
-F01,energy resources: non-renewable,baseline_structural_steel,1428.3708567154847,0.8333333333333334
-F01,eutrophication: freshwater,baseline_aluminium_extrusion,0.4813558106412967,1.0
-F01,eutrophication: freshwater,baseline_engineered_bamboo,0.012097873158270945,0.5
-F01,eutrophication: freshwater,baseline_clt,-0.005898210076349702,0.3333333333333333
-F01,eutrophication: freshwater,baseline_concrete_reinforced_structural,0.01829514964806493,0.6666666666666666
-F01,eutrophication: freshwater,baseline_glulam,-0.006100970978811721,0.16666666666666666
-F01,eutrophication: freshwater,baseline_sawn_softwood,-0.012519124718063343,0.0
-F01,eutrophication: freshwater,baseline_structural_steel,0.0775101557163867,0.8333333333333334
-F01,eutrophication: marine,baseline_aluminium_extrusion,2.0083308433478853,1.0
-F01,eutrophication: marine,baseline_engineered_bamboo,0.18167116344469675,0.8333333333333334
-F01,eutrophication: marine,baseline_clt,0.06742051695581193,0.3333333333333333
-F01,eutrophication: marine,baseline_concrete_reinforced_structural,0.12604060196837222,0.6666666666666666
-F01,eutrophication: marine,baseline_glulam,0.053902149065745975,0.16666666666666666
-F01,eutrophication: marine,baseline_sawn_softwood,0.02634107047977179,0.0
-F01,eutrophication: marine,baseline_structural_steel,0.09621829645490697,0.5
-F01,eutrophication: terrestrial,baseline_aluminium_extrusion,20.72220609039131,1.0
-F01,eutrophication: terrestrial,baseline_engineered_bamboo,2.0262614168263937,0.8333333333333334
-F01,eutrophication: terrestrial,baseline_clt,0.7244985436187231,0.3333333333333333
-F01,eutrophication: terrestrial,baseline_concrete_reinforced_structural,1.3748989590674516,0.6666666666666666
-F01,eutrophication: terrestrial,baseline_glulam,0.6017228402841328,0.16666666666666666
-F01,eutrophication: terrestrial,baseline_sawn_softwood,0.29589434228065,0.0
-F01,eutrophication: terrestrial,baseline_structural_steel,0.9995022330935643,0.5
-F01,human toxicity: carcinogenic,baseline_aluminium_extrusion,9.791990388438898e-07,1.0
-F01,human toxicity: carcinogenic,baseline_engineered_bamboo,3.8868098180229784e-08,0.6666666666666666
-F01,human toxicity: carcinogenic,baseline_clt,3.265562974843089e-08,0.5
-F01,human toxicity: carcinogenic,baseline_concrete_reinforced_structural,2.5434356045193746e-08,0.3333333333333333
-F01,human toxicity: carcinogenic,baseline_glulam,4.1222772005461415e-08,0.8333333333333334
-F01,human toxicity: carcinogenic,baseline_sawn_softwood,5.225754649654857e-09,0.0
-F01,human toxicity: carcinogenic,baseline_structural_steel,7.505243056140334e-09,0.16666666666666666
-F01,"human toxicity: carcinogenic, inorganics",baseline_aluminium_extrusion,2.1229301657868538e-07,1.0
-F01,"human toxicity: carcinogenic, inorganics",baseline_engineered_bamboo,2.4138004291384994e-08,0.6666666666666666
-F01,"human toxicity: carcinogenic, inorganics",baseline_clt,2.6466075827291524e-09,0.3333333333333333
-F01,"human toxicity: carcinogenic, inorganics",baseline_concrete_reinforced_structural,1.2328845026046039e-08,0.5
-F01,"human toxicity: carcinogenic, inorganics",baseline_glulam,2.1009975033058858e-09,0.16666666666666666
-F01,"human toxicity: carcinogenic, inorganics",baseline_sawn_softwood,5.802609017261171e-10,0.0
-F01,"human toxicity: carcinogenic, inorganics",baseline_structural_steel,5.365621185405385e-08,0.8333333333333334
-F01,"human toxicity: carcinogenic, organics",baseline_aluminium_extrusion,7.669060222652062e-07,1.0
-F01,"human toxicity: carcinogenic, organics",baseline_engineered_bamboo,1.4730093888844768e-08,0.5
-F01,"human toxicity: carcinogenic, organics",baseline_clt,3.0009022165701735e-08,0.6666666666666666
-F01,"human toxicity: carcinogenic, organics",baseline_concrete_reinforced_structural,1.3105511019147722e-08,0.3333333333333333
-F01,"human toxicity: carcinogenic, organics",baseline_glulam,3.912177450215555e-08,0.8333333333333334
-F01,"human toxicity: carcinogenic, organics",baseline_sawn_softwood,4.64549374792873e-09,0.16666666666666666
-F01,"human toxicity: carcinogenic, organics",baseline_structural_steel,-4.6150968797914013e-08,0.0
-F01,human toxicity: non-carcinogenic,baseline_aluminium_extrusion,1.831336632792619e-05,1.0
-F01,human toxicity: non-carcinogenic,baseline_engineered_bamboo,2.298848366674919e-06,0.8333333333333334
-F01,human toxicity: non-carcinogenic,baseline_clt,3.5505519786607006e-07,0.3333333333333333
-F01,human toxicity: non-carcinogenic,baseline_concrete_reinforced_structural,9.22907802728145e-07,0.5
-F01,human toxicity: non-carcinogenic,baseline_glulam,2.8561100969728894e-07,0.16666666666666666
-F01,human toxicity: non-carcinogenic,baseline_sawn_softwood,1.443945515417444e-07,0.0
-F01,human toxicity: non-carcinogenic,baseline_structural_steel,1.2743541048399257e-06,0.6666666666666666
-F01,"human toxicity: non-carcinogenic, inorganics",baseline_aluminium_extrusion,1.7641373317995118e-05,1.0
-F01,"human toxicity: non-carcinogenic, inorganics",baseline_engineered_bamboo,2.180783544646355e-06,0.8333333333333334
-F01,"human toxicity: non-carcinogenic, inorganics",baseline_clt,3.3009904042254443e-07,0.3333333333333333
-F01,"human toxicity: non-carcinogenic, inorganics",baseline_concrete_reinforced_structural,8.811693394964641e-07,0.5
-F01,"human toxicity: non-carcinogenic, inorganics",baseline_glulam,2.6868623339538984e-07,0.16666666666666666
-F01,"human toxicity: non-carcinogenic, inorganics",baseline_sawn_softwood,1.3444762618381336e-07,0.0
-F01,"human toxicity: non-carcinogenic, inorganics",baseline_structural_steel,1.2256212088407393e-06,0.6666666666666666
-F01,"human toxicity: non-carcinogenic, organics",baseline_aluminium_extrusion,6.719930099310672e-07,1.0
-F01,"human toxicity: non-carcinogenic, organics",baseline_engineered_bamboo,1.1806482202856339e-07,0.8333333333333334
-F01,"human toxicity: non-carcinogenic, organics",baseline_clt,2.4956157443525687e-08,0.3333333333333333
-F01,"human toxicity: non-carcinogenic, organics",baseline_concrete_reinforced_structural,4.1738463231680615e-08,0.5
-F01,"human toxicity: non-carcinogenic, organics",baseline_glulam,1.6924776301899353e-08,0.16666666666666666
-F01,"human toxicity: non-carcinogenic, organics",baseline_sawn_softwood,9.946925357931087e-09,0.0
-F01,"human toxicity: non-carcinogenic, organics",baseline_structural_steel,4.873289599918676e-08,0.6666666666666666
-F01,ionising radiation: human health,baseline_aluminium_extrusion,-40.50411432501343,0.0
-F01,ionising radiation: human health,baseline_engineered_bamboo,-9.738585630262193,0.16666666666666666
-F01,ionising radiation: human health,baseline_clt,-5.094426046013207,0.6666666666666666
-F01,ionising radiation: human health,baseline_concrete_reinforced_structural,2.2612063871561947,0.8333333333333334
-F01,ionising radiation: human health,baseline_glulam,-5.274002522996318,0.5
-F01,ionising radiation: human health,baseline_sawn_softwood,-8.022096608607425,0.3333333333333333
-F01,ionising radiation: human health,baseline_structural_steel,20.417716918055888,1.0
-F01,land use,baseline_aluminium_extrusion,5232.627944374765,0.5
-F01,land use,baseline_engineered_bamboo,2993.637042100464,0.3333333333333333
-F01,land use,baseline_clt,19624.52773819162,1.0
-F01,land use,baseline_concrete_reinforced_structural,420.9410400445553,0.0
-F01,land use,baseline_glulam,19392.07769690719,0.8333333333333334
-F01,land use,baseline_sawn_softwood,13441.510282205625,0.6666666666666666
-F01,land use,baseline_structural_steel,465.01422681518414,0.16666666666666666
-F01,material resources: metals/minerals,baseline_aluminium_extrusion,0.01009363051437271,1.0
-F01,material resources: metals/minerals,baseline_engineered_bamboo,0.0019080113788603984,0.8333333333333334
-F01,material resources: metals/minerals,baseline_clt,0.00010341027302077174,0.3333333333333333
-F01,material resources: metals/minerals,baseline_concrete_reinforced_structural,0.0005243792145655856,0.6666666666666666
-F01,material resources: metals/minerals,baseline_glulam,7.276261804513138e-05,0.16666666666666666
-F01,material resources: metals/minerals,baseline_sawn_softwood,2.5165200265633366e-07,0.0
-F01,material resources: metals/minerals,baseline_structural_steel,0.0004946302956853839,0.5
-F01,ozone depletion,baseline_aluminium_extrusion,3.967124003794597e-06,1.0
-F01,ozone depletion,baseline_engineered_bamboo,-4.846155634090273e-07,0.16666666666666666
-F01,ozone depletion,baseline_clt,-3.8038947476860254e-07,0.5
-F01,ozone depletion,baseline_concrete_reinforced_structural,7.43937219257265e-07,0.6666666666666666
-F01,ozone depletion,baseline_glulam,-4.365600124426913e-07,0.3333333333333333
-F01,ozone depletion,baseline_sawn_softwood,-7.301265268590088e-07,0.0
-F01,ozone depletion,baseline_structural_steel,2.5680396827964443e-06,0.8333333333333334
-F01,particulate matter formation,baseline_aluminium_extrusion,0.0001580300843901901,1.0
-F01,particulate matter formation,baseline_engineered_bamboo,5.546493054131173e-06,0.3333333333333333
-F01,particulate matter formation,baseline_clt,1.0763072655122761e-05,0.8333333333333334
-F01,particulate matter formation,baseline_concrete_reinforced_structural,1.0259648111773584e-05,0.6666666666666666
-F01,particulate matter formation,baseline_glulam,9.72858640754224e-06,0.5
-F01,particulate matter formation,baseline_sawn_softwood,5.41392945775223e-06,0.16666666666666666
-F01,particulate matter formation,baseline_structural_steel,5.238780163185657e-06,0.0
-F01,photochemical oxidant formation: human health,baseline_aluminium_extrusion,5.6641133115069175,1.0
-F01,photochemical oxidant formation: human health,baseline_engineered_bamboo,0.5665389594264921,0.8333333333333334
-F01,photochemical oxidant formation: human health,baseline_clt,0.2668246464339472,0.3333333333333333
-F01,photochemical oxidant formation: human health,baseline_concrete_reinforced_structural,0.42671141389046213,0.6666666666666666
-F01,photochemical oxidant formation: human health,baseline_glulam,0.19908369894852498,0.16666666666666666
-F01,photochemical oxidant formation: human health,baseline_sawn_softwood,0.11172902359259945,0.0
-F01,photochemical oxidant formation: human health,baseline_structural_steel,0.3689601586026593,0.5
-F01,water use,baseline_aluminium_extrusion,-83.41545341371018,0.0
-F01,water use,baseline_engineered_bamboo,24.11228667330321,0.6666666666666666
-F01,water use,baseline_clt,6.668455201265915,0.5
-F01,water use,baseline_concrete_reinforced_structural,39.64814059492231,0.8333333333333334
-F01,water use,baseline_glulam,6.241972239075308,0.3333333333333333
-F01,water use,baseline_sawn_softwood,-2.9378709836499737,0.16666666666666666
-F01,water use,baseline_structural_steel,124.62707043114659,1.0
-F03,acidification,baseline_aluminium_extrusion,3.921338483437977,1.0
-F03,acidification,baseline_engineered_bamboo,0.19041993728159173,0.8888888888888888
-F03,acidification,baseline_clt,0.04181215371842396,0.3333333333333333
-F03,acidification,baseline_concrete_reinforced_structural,0.07405611788584907,0.4444444444444444
-F03,acidification,baseline_glulam,0.0347476802129519,0.2222222222222222
-F03,acidification,baseline_osb3,0.1764129502904759,0.7777777777777778
-F03,acidification,baseline_plywood,0.13819847266678276,0.6666666666666666
-F03,acidification,baseline_sawn_hardwood_oak,0.0018544791920204913,0.0
-F03,acidification,baseline_sawn_softwood,0.0034642719555335825,0.1111111111111111
-F03,acidification,baseline_structural_steel,0.11839923071246684,0.5555555555555556
-F03,climate change,baseline_aluminium_extrusion,537.4659214982353,1.0
-F03,climate change,baseline_engineered_bamboo,13.37965769701794,0.5555555555555556
-F03,climate change,baseline_clt,-0.11388516769016024,0.3333333333333333
-F03,climate change,baseline_concrete_reinforced_structural,19.26206352995657,0.7777777777777778
-F03,climate change,baseline_glulam,-0.3548955421786048,0.2222222222222222
-F03,climate change,baseline_osb3,15.089654740668388,0.6666666666666666
-F03,climate change,baseline_plywood,5.625033964315065,0.4444444444444444
-F03,climate change,baseline_sawn_hardwood_oak,-9.205213813800361,0.0
-F03,climate change,baseline_sawn_softwood,-5.840386593510208,0.1111111111111111
-F03,climate change,baseline_structural_steel,36.263719466327764,0.8888888888888888
-F03,climate change: biogenic,baseline_aluminium_extrusion,2.4098928582980768,1.0
-F03,climate change: biogenic,baseline_engineered_bamboo,0.22659633492913966,0.8888888888888888
-F03,climate change: biogenic,baseline_clt,0.09644691690385959,0.4444444444444444
-F03,climate change: biogenic,baseline_concrete_reinforced_structural,0.015882773045071186,0.0
-F03,climate change: biogenic,baseline_glulam,0.08361163925484764,0.3333333333333333
-F03,climate change: biogenic,baseline_osb3,0.18163027929418657,0.7777777777777778
-F03,climate change: biogenic,baseline_plywood,0.13522766580538106,0.6666666666666666
-F03,climate change: biogenic,baseline_sawn_hardwood_oak,0.10632807748054561,0.5555555555555556
-F03,climate change: biogenic,baseline_sawn_softwood,0.06769900730282338,0.2222222222222222
-F03,climate change: biogenic,baseline_structural_steel,0.0419609040843746,0.1111111111111111
-F03,climate change: fossil,baseline_aluminium_extrusion,535.3054442785035,1.0
-F03,climate change: fossil,baseline_engineered_bamboo,13.069700219687743,0.5555555555555556
-F03,climate change: fossil,baseline_clt,-0.2728791451579532,0.3333333333333333
-F03,climate change: fossil,baseline_concrete_reinforced_structural,19.236220096701675,0.7777777777777778
-F03,climate change: fossil,baseline_glulam,-0.47366235634503856,0.2222222222222222
-F03,climate change: fossil,baseline_osb3,14.857840389035209,0.6666666666666666
-F03,climate change: fossil,baseline_plywood,5.422043638833555,0.4444444444444444
-F03,climate change: fossil,baseline_sawn_hardwood_oak,-9.35711589651922,0.0
-F03,climate change: fossil,baseline_sawn_softwood,-5.939225481357407,0.1111111111111111
-F03,climate change: fossil,baseline_structural_steel,36.18330037836498,0.8888888888888888
-F03,climate change: land use and land use change,baseline_aluminium_extrusion,-0.24941563856623022,0.0
-F03,climate change: land use and land use change,baseline_engineered_bamboo,0.08336114240104985,1.0
-F03,climate change: land use and land use change,baseline_clt,0.06254706056391846,0.7777777777777778
-F03,climate change: land use and land use change,baseline_concrete_reinforced_structural,0.009960660209818941,0.1111111111111111
-F03,climate change: land use and land use change,baseline_glulam,0.03515517491157846,0.3333333333333333
-F03,climate change: land use and land use change,baseline_osb3,0.05018407233898071,0.6666666666666666
-F03,climate change: land use and land use change,baseline_plywood,0.06776265967611798,0.8888888888888888
-F03,climate change: land use and land use change,baseline_sawn_hardwood_oak,0.04557400523829681,0.5555555555555556
-F03,climate change: land use and land use change,baseline_sawn_softwood,0.031139880544365017,0.2222222222222222
-F03,climate change: land use and land use change,baseline_structural_steel,0.03845818387827123,0.4444444444444444
-F03,ecotoxicity: freshwater,baseline_aluminium_extrusion,2002.4724912262468,1.0
-F03,ecotoxicity: freshwater,baseline_engineered_bamboo,134.82569825598534,0.7777777777777778
-F03,ecotoxicity: freshwater,baseline_clt,53.3178957517771,0.4444444444444444
-F03,ecotoxicity: freshwater,baseline_concrete_reinforced_structural,54.37041925837257,0.5555555555555556
-F03,ecotoxicity: freshwater,baseline_glulam,21.572275336169838,0.2222222222222222
-F03,ecotoxicity: freshwater,baseline_osb3,292.31284104772783,0.8888888888888888
-F03,ecotoxicity: freshwater,baseline_plywood,43.67198460748508,0.3333333333333333
-F03,ecotoxicity: freshwater,baseline_sawn_hardwood_oak,-4.314606686603356,0.0
-F03,ecotoxicity: freshwater,baseline_sawn_softwood,-2.308972565334429,0.1111111111111111
-F03,ecotoxicity: freshwater,baseline_structural_steel,76.86737127223014,0.6666666666666666
-F03,"ecotoxicity: freshwater, inorganics",baseline_aluminium_extrusion,1961.5604166177204,1.0
-F03,"ecotoxicity: freshwater, inorganics",baseline_engineered_bamboo,128.5587281146546,0.7777777777777778
-F03,"ecotoxicity: freshwater, inorganics",baseline_clt,48.46930643136978,0.4444444444444444
-F03,"ecotoxicity: freshwater, inorganics",baseline_concrete_reinforced_structural,52.35462253993007,0.5555555555555556
-F03,"ecotoxicity: freshwater, inorganics",baseline_glulam,18.905091575110365,0.2222222222222222
-F03,"ecotoxicity: freshwater, inorganics",baseline_osb3,251.84674426269302,0.8888888888888888
-F03,"ecotoxicity: freshwater, inorganics",baseline_plywood,39.56774676967265,0.3333333333333333
-F03,"ecotoxicity: freshwater, inorganics",baseline_sawn_hardwood_oak,-5.563899224508168,0.0
-F03,"ecotoxicity: freshwater, inorganics",baseline_sawn_softwood,-3.1478176485971225,0.1111111111111111
-F03,"ecotoxicity: freshwater, inorganics",baseline_structural_steel,55.011373245567825,0.6666666666666666
-F03,"ecotoxicity: freshwater, organics",baseline_aluminium_extrusion,40.912074608523206,1.0
-F03,"ecotoxicity: freshwater, organics",baseline_engineered_bamboo,6.266970141330756,0.6666666666666666
-F03,"ecotoxicity: freshwater, organics",baseline_clt,4.848589320407292,0.5555555555555556
-F03,"ecotoxicity: freshwater, organics",baseline_concrete_reinforced_structural,2.015796718442505,0.2222222222222222
-F03,"ecotoxicity: freshwater, organics",baseline_glulam,2.6671837610594618,0.3333333333333333
-F03,"ecotoxicity: freshwater, organics",baseline_osb3,40.466096785034836,0.8888888888888888
-F03,"ecotoxicity: freshwater, organics",baseline_plywood,4.104237837812398,0.4444444444444444
-F03,"ecotoxicity: freshwater, organics",baseline_sawn_hardwood_oak,1.2492925379047957,0.1111111111111111
-F03,"ecotoxicity: freshwater, organics",baseline_sawn_softwood,0.8388450832626856,0.0
-F03,"ecotoxicity: freshwater, organics",baseline_structural_steel,21.855998026662757,0.7777777777777778
-F03,energy resources: non-renewable,baseline_aluminium_extrusion,4608.9091668625515,1.0
-F03,energy resources: non-renewable,baseline_engineered_bamboo,56.20085872440846,0.4444444444444444
-F03,energy resources: non-renewable,baseline_clt,-40.17628909077415,0.3333333333333333
-F03,energy resources: non-renewable,baseline_concrete_reinforced_structural,152.0177771597075,0.6666666666666666
-F03,energy resources: non-renewable,baseline_glulam,-44.972883266276604,0.2222222222222222
-F03,energy resources: non-renewable,baseline_osb3,229.8312062513449,0.7777777777777778
-F03,energy resources: non-renewable,baseline_plywood,134.6588012381997,0.5555555555555556
-F03,energy resources: non-renewable,baseline_sawn_hardwood_oak,-208.85387194666504,0.0
-F03,energy resources: non-renewable,baseline_sawn_softwood,-134.21676272763528,0.1111111111111111
-F03,energy resources: non-renewable,baseline_structural_steel,466.48060890201896,0.8888888888888888
-F03,eutrophication: freshwater,baseline_aluminium_extrusion,0.15720227739930956,1.0
-F03,eutrophication: freshwater,baseline_engineered_bamboo,0.003950950980802411,0.7777777777777778
-F03,eutrophication: freshwater,baseline_clt,-0.001926250885693953,0.3333333333333333
-F03,eutrophication: freshwater,baseline_concrete_reinforced_structural,0.0034248651701609466,0.6666666666666666
-F03,eutrophication: freshwater,baseline_glulam,-0.001992469003206866,0.2222222222222222
-F03,eutrophication: freshwater,baseline_osb3,-0.00027115576842990703,0.4444444444444444
-F03,eutrophication: freshwater,baseline_plywood,0.00261614061400932,0.5555555555555556
-F03,eutrophication: freshwater,baseline_sawn_hardwood_oak,-0.006366047685257807,0.0
-F03,eutrophication: freshwater,baseline_sawn_softwood,-0.004088524275013091,0.1111111111111111
-F03,eutrophication: freshwater,baseline_structural_steel,0.02531344325927565,0.8888888888888888
-F03,eutrophication: marine,baseline_aluminium_extrusion,0.6558852627642462,1.0
-F03,eutrophication: marine,baseline_engineered_bamboo,0.05933058249206552,0.6666666666666666
-F03,eutrophication: marine,baseline_clt,0.022018346043796808,0.3333333333333333
-F03,eutrophication: marine,baseline_concrete_reinforced_structural,0.02359489132428359,0.4444444444444444
-F03,eutrophication: marine,baseline_glulam,0.01760348665691451,0.2222222222222222
-F03,eutrophication: marine,baseline_osb3,0.08728814787344459,0.8888888888888888
-F03,eutrophication: marine,baseline_plywood,0.06027706710634163,0.7777777777777778
-F03,eutrophication: marine,baseline_sawn_hardwood_oak,0.011623153906099448,0.1111111111111111
-F03,eutrophication: marine,baseline_sawn_softwood,0.008602526814912812,0.0
-F03,eutrophication: marine,baseline_structural_steel,0.03142319048780506,0.5555555555555556
-F03,eutrophication: terrestrial,baseline_aluminium_extrusion,6.767505280153112,1.0
-F03,eutrophication: terrestrial,baseline_engineered_bamboo,0.6617410703053287,0.6666666666666666
-F03,eutrophication: terrestrial,baseline_clt,0.23660838513117793,0.3333333333333333
-F03,eutrophication: terrestrial,baseline_concrete_reinforced_structural,0.2573820738273495,0.4444444444444444
-F03,eutrophication: terrestrial,baseline_glulam,0.1965120161940586,0.2222222222222222
-F03,eutrophication: terrestrial,baseline_osb3,0.8904347849530608,0.8888888888888888
-F03,eutrophication: terrestrial,baseline_plywood,0.6665290456910828,0.7777777777777778
-F03,eutrophication: terrestrial,baseline_sawn_hardwood_oak,0.13100284264925877,0.1111111111111111
-F03,eutrophication: terrestrial,baseline_sawn_softwood,0.09663384849165531,0.0
-F03,eutrophication: terrestrial,baseline_structural_steel,0.3264197166305564,0.5555555555555556
-F03,human toxicity: carcinogenic,baseline_aluminium_extrusion,3.197890531920551e-07,1.0
-F03,human toxicity: carcinogenic,baseline_engineered_bamboo,1.2693632063923146e-08,0.5555555555555556
-F03,human toxicity: carcinogenic,baseline_clt,1.0664749968474897e-08,0.4444444444444444
-F03,human toxicity: carcinogenic,baseline_concrete_reinforced_structural,4.7613297415072015e-09,0.3333333333333333
-F03,human toxicity: carcinogenic,baseline_glulam,1.3462626806846893e-08,0.6666666666666666
-F03,human toxicity: carcinogenic,baseline_osb3,4.3211939320030316e-08,0.7777777777777778
-F03,human toxicity: carcinogenic,baseline_plywood,1.8584531110482464e-07,0.8888888888888888
-F03,human toxicity: carcinogenic,baseline_sawn_hardwood_oak,2.575331170687286e-09,0.2222222222222222
-F03,human toxicity: carcinogenic,baseline_sawn_softwood,1.706638860267029e-09,0.0
-F03,human toxicity: carcinogenic,baseline_structural_steel,2.451079377828109e-09,0.1111111111111111
-F03,"human toxicity: carcinogenic, inorganics",baseline_aluminium_extrusion,6.933113705987446e-08,1.0
-F03,"human toxicity: carcinogenic, inorganics",baseline_engineered_bamboo,7.883044439464973e-09,0.7777777777777778
-F03,"human toxicity: carcinogenic, inorganics",baseline_clt,8.643351346128117e-10,0.3333333333333333
-F03,"human toxicity: carcinogenic, inorganics",baseline_concrete_reinforced_structural,2.307968654549004e-09,0.4444444444444444
-F03,"human toxicity: carcinogenic, inorganics",baseline_glulam,6.86148551712555e-10,0.2222222222222222
-F03,"human toxicity: carcinogenic, inorganics",baseline_osb3,3.151762842177924e-09,0.6666666666666666
-F03,"human toxicity: carcinogenic, inorganics",baseline_plywood,2.571418591784576e-09,0.5555555555555556
-F03,"human toxicity: carcinogenic, inorganics",baseline_sawn_hardwood_oak,2.5106665548434044e-10,0.1111111111111111
-F03,"human toxicity: carcinogenic, inorganics",baseline_sawn_softwood,1.8950292739916227e-10,0.0
-F03,"human toxicity: carcinogenic, inorganics",baseline_structural_steel,1.7523167921956824e-08,0.8888888888888888
-F03,"human toxicity: carcinogenic, organics",baseline_aluminium_extrusion,2.504579161321813e-07,1.0
-F03,"human toxicity: carcinogenic, organics",baseline_engineered_bamboo,4.810587624458165e-09,0.4444444444444444
-F03,"human toxicity: carcinogenic, organics",baseline_clt,9.800414833862086e-09,0.5555555555555556
-F03,"human toxicity: carcinogenic, organics",baseline_concrete_reinforced_structural,2.4533610869582005e-09,0.3333333333333333
-F03,"human toxicity: carcinogenic, organics",baseline_glulam,1.2776478255134344e-08,0.6666666666666666
-F03,"human toxicity: carcinogenic, organics",baseline_osb3,4.006017647785239e-08,0.7777777777777778
-F03,"human toxicity: carcinogenic, organics",baseline_plywood,1.832738925130403e-07,0.8888888888888888
-F03,"human toxicity: carcinogenic, organics",baseline_sawn_hardwood_oak,2.324264515202945e-09,0.2222222222222222
-F03,"human toxicity: carcinogenic, organics",baseline_sawn_softwood,1.5171359328678636e-09,0.1111111111111111
-F03,"human toxicity: carcinogenic, organics",baseline_structural_steel,-1.507208854412888e-08,0.0
-F03,human toxicity: non-carcinogenic,baseline_aluminium_extrusion,5.980820902031592e-06,1.0
-F03,human toxicity: non-carcinogenic,baseline_engineered_bamboo,7.507631374710495e-07,0.8888888888888888
-F03,human toxicity: non-carcinogenic,baseline_clt,1.1595473550562794e-07,0.3333333333333333
-F03,human toxicity: non-carcinogenic,baseline_concrete_reinforced_structural,1.7276900433376414e-07,0.4444444444444444
-F03,human toxicity: non-carcinogenic,baseline_glulam,9.327549430620324e-08,0.2222222222222222
-F03,human toxicity: non-carcinogenic,baseline_osb3,4.4297901719392125e-07,0.7777777777777778
-F03,human toxicity: non-carcinogenic,baseline_plywood,3.3263087043279854e-07,0.5555555555555556
-F03,human toxicity: non-carcinogenic,baseline_sawn_hardwood_oak,6.666151051046803e-08,0.1111111111111111
-F03,human toxicity: non-carcinogenic,baseline_sawn_softwood,4.715670164274691e-08,0.0
-F03,human toxicity: non-carcinogenic,baseline_structural_steel,4.1618146715025415e-07,0.6666666666666666
-F03,"human toxicity: non-carcinogenic, inorganics",baseline_aluminium_extrusion,5.761359893724989e-06,1.0
-F03,"human toxicity: non-carcinogenic, inorganics",baseline_engineered_bamboo,7.12205258884506e-07,0.8888888888888888
-F03,"human toxicity: non-carcinogenic, inorganics",baseline_clt,1.0780449674559046e-07,0.3333333333333333
-F03,"human toxicity: non-carcinogenic, inorganics",baseline_concrete_reinforced_structural,1.6495553400266208e-07,0.4444444444444444
-F03,"human toxicity: non-carcinogenic, inorganics",baseline_glulam,8.774816229874757e-08,0.2222222222222222
-F03,"human toxicity: non-carcinogenic, inorganics",baseline_osb3,4.034995779924158e-07,0.7777777777777778
-F03,"human toxicity: non-carcinogenic, inorganics",baseline_plywood,3.194977078930761e-07,0.5555555555555556
-F03,"human toxicity: non-carcinogenic, inorganics",baseline_sawn_hardwood_oak,6.15525710764374e-08,0.1111111111111111
-F03,"human toxicity: non-carcinogenic, inorganics",baseline_sawn_softwood,4.390821209547322e-08,0.0
-F03,"human toxicity: non-carcinogenic, inorganics",baseline_structural_steel,4.0026616693786165e-07,0.6666666666666666
-F03,"human toxicity: non-carcinogenic, organics",baseline_aluminium_extrusion,2.1946100830660172e-07,1.0
-F03,"human toxicity: non-carcinogenic, organics",baseline_engineered_bamboo,3.855787858654349e-08,0.7777777777777778
-F03,"human toxicity: non-carcinogenic, organics",baseline_clt,8.150238760037502e-09,0.4444444444444444
-F03,"human toxicity: non-carcinogenic, organics",baseline_concrete_reinforced_structural,7.813470331101984e-09,0.3333333333333333
-F03,"human toxicity: non-carcinogenic, organics",baseline_glulam,5.527332007455739e-09,0.2222222222222222
-F03,"human toxicity: non-carcinogenic, organics",baseline_osb3,3.94794392015054e-08,0.8888888888888888
-F03,"human toxicity: non-carcinogenic, organics",baseline_plywood,1.3133162539722495e-08,0.5555555555555556
-F03,"human toxicity: non-carcinogenic, organics",baseline_sawn_hardwood_oak,5.10893943403066e-09,0.1111111111111111
-F03,"human toxicity: non-carcinogenic, organics",baseline_sawn_softwood,3.2484895472736963e-09,0.0
-F03,"human toxicity: non-carcinogenic, organics",baseline_structural_steel,1.5915300212392635e-08,0.6666666666666666
-F03,ionising radiation: human health,baseline_aluminium_extrusion,-13.227925944118311,0.0
-F03,ionising radiation: human health,baseline_engineered_bamboo,-3.1804494843134763,0.3333333333333333
-F03,ionising radiation: human health,baseline_clt,-1.6637492656600095,0.6666666666666666
-F03,ionising radiation: human health,baseline_concrete_reinforced_structural,0.423299461709286,0.7777777777777778
-F03,ionising radiation: human health,baseline_glulam,-1.7223957606747469,0.5555555555555556
-F03,ionising radiation: human health,baseline_osb3,-3.7268174749294722,0.2222222222222222
-F03,ionising radiation: human health,baseline_plywood,0.712313087997949,0.8888888888888888
-F03,ionising radiation: human health,baseline_sawn_hardwood_oak,-4.0679829889912344,0.1111111111111111
-F03,ionising radiation: human health,baseline_sawn_softwood,-2.6198745886338175,0.4444444444444444
-F03,ionising radiation: human health,baseline_structural_steel,6.6680645124790106,1.0
-F03,land use,baseline_aluminium_extrusion,1708.8835565173283,0.3333333333333333
-F03,land use,baseline_engineered_bamboo,977.6688061543289,0.2222222222222222
-F03,land use,baseline_clt,6409.022982852453,0.8888888888888888
-F03,land use,baseline_concrete_reinforced_structural,78.80046539506748,0.0
-F03,land use,baseline_glulam,6333.108918736779,0.7777777777777778
-F03,land use,baseline_osb3,9633.296737112654,1.0
-F03,land use,baseline_plywood,5779.421058300544,0.5555555555555556
-F03,land use,baseline_sawn_hardwood_oak,6159.110873564125,0.6666666666666666
-F03,land use,baseline_sawn_softwood,4389.759054188672,0.4444444444444444
-F03,land use,baseline_structural_steel,151.86540571938923,0.1111111111111111
-F03,material resources: metals/minerals,baseline_aluminium_extrusion,0.003296400851529316,1.0
-F03,material resources: metals/minerals,baseline_engineered_bamboo,0.0006231227034759276,0.8888888888888888
-F03,material resources: metals/minerals,baseline_clt,3.3771962581467224e-05,0.3333333333333333
-F03,material resources: metals/minerals,baseline_concrete_reinforced_structural,9.816416604780175e-05,0.4444444444444444
-F03,material resources: metals/minerals,baseline_glulam,2.376298158942266e-05,0.2222222222222222
-F03,material resources: metals/minerals,baseline_osb3,0.00016642250082252185,0.7777777777777778
-F03,material resources: metals/minerals,baseline_plywood,9.983648688349947e-05,0.5555555555555556
-F03,material resources: metals/minerals,baseline_sawn_hardwood_oak,-6.54904412857303e-07,0.0
-F03,material resources: metals/minerals,baseline_sawn_softwood,8.218508441181529e-08,0.1111111111111111
-F03,material resources: metals/minerals,baseline_structural_steel,0.00016153748897066963,0.6666666666666666
-F03,ozone depletion,baseline_aluminium_extrusion,1.295592396175957e-06,1.0
-F03,ozone depletion,baseline_engineered_bamboo,-1.5826685488547982e-07,0.2222222222222222
-F03,ozone depletion,baseline_clt,-1.242284613801259e-07,0.4444444444444444
-F03,ozone depletion,baseline_concrete_reinforced_structural,1.3926558241025825e-07,0.5555555555555556
-F03,ozone depletion,baseline_glulam,-1.4257276355723339e-07,0.3333333333333333
-F03,ozone depletion,baseline_osb3,9.960313160960726e-07,0.8888888888888888
-F03,ozone depletion,baseline_plywood,1.9764394813740115e-07,0.6666666666666666
-F03,ozone depletion,baseline_sawn_hardwood_oak,-3.658011052941051e-07,0.0
-F03,ozone depletion,baseline_sawn_softwood,-2.384463847210434e-07,0.1111111111111111
-F03,ozone depletion,baseline_structural_steel,8.386762508373196e-07,0.7777777777777778
-F03,particulate matter formation,baseline_aluminium_extrusion,5.160982502869499e-05,1.0
-F03,particulate matter formation,baseline_engineered_bamboo,1.8113863391972691e-06,0.2222222222222222
-F03,particulate matter formation,baseline_clt,3.515028791166674e-06,0.6666666666666666
-F03,particulate matter formation,baseline_concrete_reinforced_structural,1.9206135042375772e-06,0.3333333333333333
-F03,particulate matter formation,baseline_glulam,3.177183915374555e-06,0.5555555555555556
-F03,particulate matter formation,baseline_osb3,4.993683432655705e-06,0.8888888888888888
-F03,particulate matter formation,baseline_plywood,3.957000026000451e-06,0.7777777777777778
-F03,particulate matter formation,baseline_sawn_hardwood_oak,2.4491875615360866e-06,0.4444444444444444
-F03,particulate matter formation,baseline_sawn_softwood,1.7680934178481966e-06,0.1111111111111111
-F03,particulate matter formation,baseline_structural_steel,1.710892762154303e-06,0.0
-F03,photochemical oxidant formation: human health,baseline_aluminium_extrusion,1.849799030846563,1.0
-F03,photochemical oxidant formation: human health,baseline_engineered_bamboo,0.18502158421776582,0.6666666666666666
-F03,photochemical oxidant formation: human health,baseline_clt,0.0871402009872891,0.4444444444444444
-F03,photochemical oxidant formation: human health,baseline_concrete_reinforced_structural,0.0798806835284974,0.3333333333333333
-F03,photochemical oxidant formation: human health,baseline_glulam,0.06501720801103728,0.2222222222222222
-F03,photochemical oxidant formation: human health,baseline_osb3,0.3042074822789374,0.8888888888888888
-F03,photochemical oxidant formation: human health,baseline_plywood,0.19514175518372812,0.7777777777777778
-F03,photochemical oxidant formation: human health,baseline_sawn_hardwood_oak,0.05217295769190914,0.1111111111111111
-F03,photochemical oxidant formation: human health,baseline_sawn_softwood,0.036488719097329946,0.0
-F03,photochemical oxidant formation: human health,baseline_structural_steel,0.12049584926517226,0.5555555555555556
-F03,water use,baseline_aluminium_extrusion,-27.24200883637624,0.0
-F03,water use,baseline_engineered_bamboo,7.8746455211547195,0.7777777777777778
-F03,water use,baseline_clt,2.177799293577982,0.5555555555555556
-F03,water use,baseline_concrete_reinforced_structural,7.422160430349697,0.6666666666666666
-F03,water use,baseline_glulam,2.0385175160524427,0.4444444444444444
-F03,water use,baseline_osb3,1.9503996290545114,0.3333333333333333
-F03,water use,baseline_plywood,32.0970621761657,0.8888888888888888
-F03,water use,baseline_sawn_hardwood_oak,-1.5038440880903925,0.1111111111111111
-F03,water use,baseline_sawn_softwood,-0.9594565997236622,0.2222222222222222
-F03,water use,baseline_structural_steel,40.70099262181749,1.0
-F06,acidification,baseline_clt,0.14057315864480002,0.5
-F06,acidification,baseline_concrete_non_structural,0.093011127236543,0.0
-F06,acidification,baseline_gypsum_board,3.21886970752385,1.0
-F06,climate change,baseline_clt,-0.38288383451399,0.0
-F06,climate change,baseline_concrete_non_structural,34.49191699965962,0.5
-F06,climate change,baseline_gypsum_board,43.76005551303701,1.0
-F06,climate change: biogenic,baseline_clt,0.32425614432662,0.5
-F06,climate change: biogenic,baseline_concrete_non_structural,0.0038052071129003333,0.0
-F06,climate change: biogenic,baseline_gypsum_board,0.57451830225576,1.0
-F06,climate change: fossil,baseline_clt,-0.91742424036492,0.0
-F06,climate change: fossil,baseline_concrete_non_structural,34.48483273243818,0.5
-F06,climate change: fossil,baseline_gypsum_board,43.11240812737164,1.0
-F06,climate change: land use and land use change,baseline_clt,0.21028426152426,1.0
-F06,climate change: land use and land use change,baseline_concrete_non_structural,0.003279060108553878,0.0
-F06,climate change: land use and land use change,baseline_gypsum_board,0.07312908340958,0.5
-F06,ecotoxicity: freshwater,baseline_clt,179.2556553913862,0.5
-F06,ecotoxicity: freshwater,baseline_concrete_non_structural,28.47340997449443,0.0
-F06,ecotoxicity: freshwater,baseline_gypsum_board,220.20551232894968,1.0
-F06,"ecotoxicity: freshwater, inorganics",baseline_clt,162.95461717338185,0.5
-F06,"ecotoxicity: freshwater, inorganics",baseline_concrete_non_structural,27.317491227095612,0.0
-F06,"ecotoxicity: freshwater, inorganics",baseline_gypsum_board,193.22690515552563,1.0
-F06,"ecotoxicity: freshwater, organics",baseline_clt,16.301038218004248,0.5
-F06,"ecotoxicity: freshwater, organics",baseline_concrete_non_structural,1.1559187473986765,0.0
-F06,"ecotoxicity: freshwater, organics",baseline_gypsum_board,26.97860717342404,1.0
-F06,energy resources: non-renewable,baseline_clt,-135.073354464115,0.0
-F06,energy resources: non-renewable,baseline_concrete_non_structural,168.73199997153677,0.5
-F06,energy resources: non-renewable,baseline_gypsum_board,520.4059758024869,1.0
-F06,eutrophication: freshwater,baseline_clt,-0.00647608762676646,0.0
-F06,eutrophication: freshwater,baseline_concrete_non_structural,0.004161772209715103,0.5
-F06,eutrophication: freshwater,baseline_gypsum_board,0.01218593013467,1.0
-F06,eutrophication: marine,baseline_clt,0.07402604688471,1.0
-F06,eutrophication: marine,baseline_concrete_non_structural,0.0355271600826215,0.0
-F06,eutrophication: marine,baseline_gypsum_board,0.07164335884561,0.5
-F06,eutrophication: terrestrial,baseline_clt,0.7954813397971199,1.0
-F06,eutrophication: terrestrial,baseline_concrete_non_structural,0.4007708214452615,0.0
-F06,eutrophication: terrestrial,baseline_gypsum_board,0.68612552975454,0.5
-F06,human toxicity: carcinogenic,baseline_clt,3.585506738833584e-08,1.0
-F06,human toxicity: carcinogenic,baseline_concrete_non_structural,3.1777433969255364e-09,0.0
-F06,human toxicity: carcinogenic,baseline_gypsum_board,1.584570364588417e-08,0.5
-F06,"human toxicity: carcinogenic, inorganics",baseline_clt,2.9059091482930004e-09,0.5
-F06,"human toxicity: carcinogenic, inorganics",baseline_concrete_non_structural,1.7208107745951987e-09,0.0
-F06,"human toxicity: carcinogenic, inorganics",baseline_gypsum_board,7.368144750803113e-09,1.0
-F06,"human toxicity: carcinogenic, organics",baseline_clt,3.294915824004284e-08,1.0
-F06,"human toxicity: carcinogenic, organics",baseline_concrete_non_structural,1.456932622330337e-09,0.0
-F06,"human toxicity: carcinogenic, organics",baseline_gypsum_board,8.477558895081055e-09,0.5
-F06,human toxicity: non-carcinogenic,baseline_clt,3.8984175605061056e-07,0.5
-F06,human toxicity: non-carcinogenic,baseline_concrete_non_structural,1.9598009931113537e-07,0.0
-F06,human toxicity: non-carcinogenic,baseline_gypsum_board,7.272618081906861e-07,1.0
-F06,"human toxicity: non-carcinogenic, inorganics",baseline_clt,3.6244051731215e-07,0.5
-F06,"human toxicity: non-carcinogenic, inorganics",baseline_concrete_non_structural,1.8408038234457872e-07,0.0
-F06,"human toxicity: non-carcinogenic, inorganics",baseline_gypsum_board,6.9235028059284e-07,1.0
-F06,"human toxicity: non-carcinogenic, organics",baseline_clt,2.740123873846065e-08,0.5
-F06,"human toxicity: non-carcinogenic, organics",baseline_concrete_non_structural,1.1899716966556628e-08,0.0
-F06,"human toxicity: non-carcinogenic, organics",baseline_gypsum_board,3.491152759784631e-08,1.0
-F06,ionising radiation: human health,baseline_clt,-5.59355279906901,0.0
-F06,ionising radiation: human health,baseline_concrete_non_structural,1.1077281895121156,0.5
-F06,ionising radiation: human health,baseline_gypsum_board,1.90995215157909,1.0
-F06,land use,baseline_clt,21547.242234730948,1.0
-F06,land use,baseline_concrete_non_structural,81.19691689561067,0.0
-F06,land use,baseline_gypsum_board,704.3187849550852,0.5
-F06,material resources: metals/minerals,baseline_clt,0.0001135419018518281,0.0
-F06,material resources: metals/minerals,baseline_concrete_non_structural,0.00012792016879738266,0.5
-F06,material resources: metals/minerals,baseline_gypsum_board,0.00348150915697221,1.0
-F06,ozone depletion,baseline_clt,-4.1765816052888313e-07,0.0
-F06,ozone depletion,baseline_concrete_non_structural,1.9629176128067223e-07,0.5
-F06,ozone depletion,baseline_gypsum_board,1.503989681280233e-06,1.0
-F06,particulate matter formation,baseline_clt,1.181758546161629e-05,1.0
-F06,particulate matter formation,baseline_concrete_non_structural,3.320702674422579e-06,0.0
-F06,particulate matter formation,baseline_gypsum_board,7.095486601502286e-06,0.5
-F06,photochemical oxidant formation: human health,baseline_clt,0.29296681008633,0.5
-F06,photochemical oxidant formation: human health,baseline_concrete_non_structural,0.1198074066485835,0.0
-F06,photochemical oxidant formation: human health,baseline_gypsum_board,0.38189054868813,1.0
-F06,water use,baseline_clt,7.32179757240715,0.0
-F06,water use,baseline_concrete_non_structural,14.053161579227817,1.0
-F06,water use,baseline_gypsum_board,13.90905704035838,0.5
-F19,acidification,baseline_cotton_canvas,0.020227841331952073,1.0
-F19,acidification,baseline_ptfe_coated_glass_fabric,0.0047733513433194,0.5
-F19,acidification,baseline_pvc_coated_polyester,0.0012648881482355914,0.0
-F19,climate change,baseline_cotton_canvas,1.215924716851376,0.5
-F19,climate change,baseline_ptfe_coated_glass_fabric,7.586562360968583,1.0
-F19,climate change,baseline_pvc_coated_polyester,0.4738049783853655,0.0
-F19,climate change: biogenic,baseline_cotton_canvas,0.0014621557008622757,1.0
-F19,climate change: biogenic,baseline_ptfe_coated_glass_fabric,0.0007816955367288562,0.5
-F19,climate change: biogenic,baseline_pvc_coated_polyester,0.000449567109709266,0.0
-F19,climate change: fossil,baseline_cotton_canvas,1.091428080499177,0.5
-F19,climate change: fossil,baseline_ptfe_coated_glass_fabric,7.585051127188893,1.0
-F19,climate change: fossil,baseline_pvc_coated_polyester,0.4731105089225155,0.0
-F19,climate change: land use and land use change,baseline_cotton_canvas,0.12303448065133689,1.0
-F19,climate change: land use and land use change,baseline_ptfe_coated_glass_fabric,0.0007295382429605532,0.5
-F19,climate change: land use and land use change,baseline_pvc_coated_polyester,0.0002449023531407313,0.0
-F19,ecotoxicity: freshwater,baseline_cotton_canvas,61.816829077911905,1.0
-F19,ecotoxicity: freshwater,baseline_ptfe_coated_glass_fabric,6.420280194997295,0.0
-F19,ecotoxicity: freshwater,baseline_pvc_coated_polyester,6.822689566979184,0.5
-F19,"ecotoxicity: freshwater, inorganics",baseline_cotton_canvas,3.7513368553390922,0.0
-F19,"ecotoxicity: freshwater, inorganics",baseline_ptfe_coated_glass_fabric,6.322023436833916,0.5
-F19,"ecotoxicity: freshwater, inorganics",baseline_pvc_coated_polyester,6.674044877689358,1.0
-F19,"ecotoxicity: freshwater, organics",baseline_cotton_canvas,58.065492222572885,1.0
-F19,"ecotoxicity: freshwater, organics",baseline_ptfe_coated_glass_fabric,0.09825675816337788,0.0
-F19,"ecotoxicity: freshwater, organics",baseline_pvc_coated_polyester,0.14864468928982372,0.5
-F19,energy resources: non-renewable,baseline_cotton_canvas,13.264020818346264,1.0
-F19,energy resources: non-renewable,baseline_ptfe_coated_glass_fabric,9.493462213043378,0.5
-F19,energy resources: non-renewable,baseline_pvc_coated_polyester,6.272659135984665,0.0
-F19,eutrophication: freshwater,baseline_cotton_canvas,0.0012272619996986699,1.0
-F19,eutrophication: freshwater,baseline_ptfe_coated_glass_fabric,0.00024072330864732187,0.5
-F19,eutrophication: freshwater,baseline_pvc_coated_polyester,9.570475529546655e-05,0.0
-F19,eutrophication: marine,baseline_cotton_canvas,0.03242159649618683,1.0
-F19,eutrophication: marine,baseline_ptfe_coated_glass_fabric,0.0007177204580210813,0.5
-F19,eutrophication: marine,baseline_pvc_coated_polyester,0.0002807911705202888,0.0
-F19,eutrophication: terrestrial,baseline_cotton_canvas,0.08203753807159249,1.0
-F19,eutrophication: terrestrial,baseline_ptfe_coated_glass_fabric,0.0073161770808214035,0.5
-F19,eutrophication: terrestrial,baseline_pvc_coated_polyester,0.00271114575830862,0.0
-F19,human toxicity: carcinogenic,baseline_cotton_canvas,1.5597551540329978e-10,0.0
-F19,human toxicity: carcinogenic,baseline_ptfe_coated_glass_fabric,7.847265188202117e-09,1.0
-F19,human toxicity: carcinogenic,baseline_pvc_coated_polyester,2.651465395794685e-10,0.5
-F19,"human toxicity: carcinogenic, inorganics",baseline_cotton_canvas,2.046773247988007e-11,0.0
-F19,"human toxicity: carcinogenic, inorganics",baseline_ptfe_coated_glass_fabric,1.9797451062483719e-10,1.0
-F19,"human toxicity: carcinogenic, inorganics",baseline_pvc_coated_polyester,4.304903298686413e-11,0.5
-F19,"human toxicity: carcinogenic, organics",baseline_cotton_canvas,1.355077829234193e-10,0.0
-F19,"human toxicity: carcinogenic, organics",baseline_ptfe_coated_glass_fabric,7.649290677577279e-09,1.0
-F19,"human toxicity: carcinogenic, organics",baseline_pvc_coated_polyester,2.2209750659260432e-10,0.5
-F19,human toxicity: non-carcinogenic,baseline_cotton_canvas,2.2282924266001887e-08,1.0
-F19,human toxicity: non-carcinogenic,baseline_ptfe_coated_glass_fabric,2.1131499655208737e-08,0.5
-F19,human toxicity: non-carcinogenic,baseline_pvc_coated_polyester,3.414800517468517e-09,0.0
-F19,"human toxicity: non-carcinogenic, inorganics",baseline_cotton_canvas,1.54679562756236e-08,0.5
-F19,"human toxicity: non-carcinogenic, inorganics",baseline_ptfe_coated_glass_fabric,1.765195873361024e-08,1.0
-F19,"human toxicity: non-carcinogenic, inorganics",baseline_pvc_coated_polyester,3.0209753109486583e-09,0.0
-F19,"human toxicity: non-carcinogenic, organics",baseline_cotton_canvas,6.814967990378301e-09,1.0
-F19,"human toxicity: non-carcinogenic, organics",baseline_ptfe_coated_glass_fabric,3.4795409215984944e-09,0.5
-F19,"human toxicity: non-carcinogenic, organics",baseline_pvc_coated_polyester,3.9382520651985857e-10,0.0
-F19,ionising radiation: human health,baseline_cotton_canvas,0.20142287674399778,1.0
-F19,ionising radiation: human health,baseline_ptfe_coated_glass_fabric,0.056089438691954194,0.5
-F19,ionising radiation: human health,baseline_pvc_coated_polyester,0.022908473656364222,0.0
-F19,land use,baseline_cotton_canvas,63.99972694425148,1.0
-F19,land use,baseline_ptfe_coated_glass_fabric,2.17914213194922,0.5
-F19,land use,baseline_pvc_coated_polyester,0.8904990233465251,0.0
-F19,material resources: metals/minerals,baseline_cotton_canvas,5.526356447178869e-06,0.5
-F19,material resources: metals/minerals,baseline_ptfe_coated_glass_fabric,2.714869531813125e-05,1.0
-F19,material resources: metals/minerals,baseline_pvc_coated_polyester,2.9062494414570576e-06,0.0
-F19,ozone depletion,baseline_cotton_canvas,1.4284353508507433e-08,0.0
-F19,ozone depletion,baseline_ptfe_coated_glass_fabric,0.00017865250346855624,1.0
-F19,ozone depletion,baseline_pvc_coated_polyester,5.281523508678e-07,0.5
-F19,particulate matter formation,baseline_cotton_canvas,1.3462398008384817e-07,1.0
-F19,particulate matter formation,baseline_ptfe_coated_glass_fabric,3.9525284369638405e-08,0.5
-F19,particulate matter formation,baseline_pvc_coated_polyester,1.2648918836034327e-08,0.0
-F19,photochemical oxidant formation: human health,baseline_cotton_canvas,0.004473901929715029,1.0
-F19,photochemical oxidant formation: human health,baseline_ptfe_coated_glass_fabric,0.002636394442183744,0.5
-F19,photochemical oxidant formation: human health,baseline_pvc_coated_polyester,0.0014564595633377773,0.0
-F19,water use,baseline_cotton_canvas,40.28520464925772,1.0
-F19,water use,baseline_ptfe_coated_glass_fabric,0.26206779779206496,0.5
-F19,water use,baseline_pvc_coated_polyester,0.21110762136767852,0.0
+F01-A,acidification,baseline_sawn_softwood,0.1196749402326392,0.0
+F01-A,acidification,baseline_glulam,0.2212148813238634,0.16666666666666666
+F01-A,acidification,baseline_clt,0.2620703741289786,0.3333333333333333
+F01-A,acidification,baseline_engineered_bamboo,0.8353282513099535,1.0
+F01-A,acidification,baseline_osb3,0.8133821900371409,0.8333333333333334
+F01-A,acidification,baseline_structural_steel,0.5659912445695476,0.6666666666666666
+F01-A,acidification,baseline_concrete_reinforced_structural,0.4528117769964809,0.5
+F01-A,climate change,baseline_sawn_softwood,17.556772041699013,0.0
+F01-A,climate change,baseline_glulam,34.942463810586666,0.16666666666666666
+F01-A,climate change,baseline_clt,41.67960151996101,0.3333333333333333
+F01-A,climate change,baseline_engineered_bamboo,113.56113753667644,0.5
+F01-A,climate change,baseline_osb3,127.71162627975468,0.8333333333333334
+F01-A,climate change,baseline_structural_steel,180.200399631981,1.0
+F01-A,climate change,baseline_concrete_reinforced_structural,121.73865801256034,0.6666666666666666
+F01-A,climate change: biogenic,baseline_sawn_softwood,0.2634574646925967,0.3333333333333333
+F01-A,climate change: biogenic,baseline_glulam,0.315496166753581,0.5
+F01-A,climate change: biogenic,baseline_clt,0.3643320486283719,0.6666666666666666
+F01-A,climate change: biogenic,baseline_engineered_bamboo,0.8251808275224225,1.0
+F01-A,climate change: biogenic,baseline_osb3,0.6844100180473937,0.8333333333333334
+F01-A,climate change: biogenic,baseline_structural_steel,0.0584553218826755,0.0
+F01-A,climate change: biogenic,baseline_concrete_reinforced_structural,0.082858129910175,0.16666666666666666
+F01-A,climate change: fossil,baseline_sawn_softwood,17.134939627753575,0.0
+F01-A,climate change: fossil,baseline_glulam,34.45651158998308,0.16666666666666666
+F01-A,climate change: fossil,baseline_clt,41.04490736329691,0.3333333333333333
+F01-A,climate change: fossil,baseline_engineered_bamboo,112.35635898450349,0.5
+F01-A,climate change: fossil,baseline_osb3,126.74628162021097,0.8333333333333334
+F01-A,climate change: fossil,baseline_structural_steel,180.07193592570565,1.0
+F01-A,climate change: fossil,baseline_concrete_reinforced_structural,121.6002228079106,0.6666666666666666
+F01-A,climate change: land use and land use change,baseline_sawn_softwood,0.1583749492528292,0.3333333333333333
+F01-A,climate change: land use and land use change,baseline_glulam,0.1704560538499865,0.5
+F01-A,climate change: land use and land use change,baseline_clt,0.2703621080357135,0.6666666666666666
+F01-A,climate change: land use and land use change,baseline_engineered_bamboo,0.379597724650537,1.0
+F01-A,climate change: land use and land use change,baseline_osb3,0.2809346414963151,0.8333333333333334
+F01-A,climate change: land use and land use change,baseline_structural_steel,0.0700083843925715,0.16666666666666666
+F01-A,climate change: land use and land use change,baseline_concrete_reinforced_structural,0.0555770747395445,0.0
+F01-A,ecotoxicity: freshwater,baseline_sawn_softwood,50.89246143621082,0.0
+F01-A,ecotoxicity: freshwater,baseline_glulam,128.9644416079197,0.16666666666666666
+F01-A,ecotoxicity: freshwater,baseline_clt,243.95804040914575,0.3333333333333333
+F01-A,ecotoxicity: freshwater,baseline_engineered_bamboo,557.8315284678599,0.8333333333333334
+F01-A,ecotoxicity: freshwater,baseline_osb3,1095.0252597504452,1.0
+F01-A,ecotoxicity: freshwater,baseline_structural_steel,482.3805335370656,0.6666666666666666
+F01-A,ecotoxicity: freshwater,baseline_concrete_reinforced_structural,344.4518241530793,0.5
+F01-A,"ecotoxicity: freshwater, inorganics",baseline_sawn_softwood,46.20559306788174,0.0
+F01-A,"ecotoxicity: freshwater, inorganics",baseline_glulam,118.24022048084,0.16666666666666666
+F01-A,"ecotoxicity: freshwater, inorganics",baseline_clt,225.6735644792402,0.3333333333333333
+F01-A,"ecotoxicity: freshwater, inorganics",baseline_engineered_bamboo,533.4445590219946,0.8333333333333334
+F01-A,"ecotoxicity: freshwater, inorganics",baseline_osb3,956.4725931147228,1.0
+F01-A,"ecotoxicity: freshwater, inorganics",baseline_structural_steel,454.9101256691032,0.6666666666666666
+F01-A,"ecotoxicity: freshwater, inorganics",baseline_concrete_reinforced_structural,333.23950019169723,0.5
+F01-A,"ecotoxicity: freshwater, organics",baseline_sawn_softwood,4.686868368329044,0.0
+F01-A,"ecotoxicity: freshwater, organics",baseline_glulam,10.724221127079655,0.16666666666666666
+F01-A,"ecotoxicity: freshwater, organics",baseline_clt,18.284475929905547,0.5
+F01-A,"ecotoxicity: freshwater, organics",baseline_engineered_bamboo,24.386969445865045,0.6666666666666666
+F01-A,"ecotoxicity: freshwater, organics",baseline_osb3,138.55266663572266,1.0
+F01-A,"ecotoxicity: freshwater, organics",baseline_structural_steel,27.470407867962702,0.8333333333333334
+F01-A,"ecotoxicity: freshwater, organics",baseline_concrete_reinforced_structural,11.212323961382085,0.3333333333333333
+F01-A,energy resources: non-renewable,baseline_sawn_softwood,256.2933186566356,0.0
+F01-A,energy resources: non-renewable,baseline_glulam,536.7919443248493,0.16666666666666666
+F01-A,energy resources: non-renewable,baseline_clt,665.528303200685,0.3333333333333333
+F01-A,energy resources: non-renewable,baseline_engineered_bamboo,1499.114966819173,0.6666666666666666
+F01-A,energy resources: non-renewable,baseline_osb3,2237.7573075045925,1.0
+F01-A,energy resources: non-renewable,baseline_structural_steel,1972.2777731440208,0.8333333333333334
+F01-A,energy resources: non-renewable,baseline_concrete_reinforced_structural,1034.462163608069,0.5
+F01-A,eutrophication: freshwater,baseline_sawn_softwood,0.0046030499169111,0.0
+F01-A,eutrophication: freshwater,baseline_glulam,0.0111515831865479,0.16666666666666666
+F01-A,eutrophication: freshwater,baseline_clt,0.0142931668486102,0.3333333333333333
+F01-A,eutrophication: freshwater,baseline_engineered_bamboo,0.047130422501317,0.8333333333333334
+F01-A,eutrophication: freshwater,baseline_osb3,0.0372743138801674,0.6666666666666666
+F01-A,eutrophication: freshwater,baseline_structural_steel,0.0821844958350682,1.0
+F01-A,eutrophication: freshwater,baseline_concrete_reinforced_structural,0.0271359537300401,0.5
+F01-A,eutrophication: marine,baseline_sawn_softwood,0.0512222690970674,0.0
+F01-A,eutrophication: marine,baseline_glulam,0.0806356076046646,0.16666666666666666
+F01-A,eutrophication: marine,baseline_clt,0.0989488726895046,0.3333333333333333
+F01-A,eutrophication: marine,baseline_engineered_bamboo,0.2395626846157753,0.8333333333333334
+F01-A,eutrophication: marine,baseline_osb3,0.3376518052642621,1.0
+F01-A,eutrophication: marine,baseline_structural_steel,0.1526362638359613,0.6666666666666666
+F01-A,eutrophication: marine,baseline_concrete_reinforced_structural,0.1406615426436396,0.5
+F01-A,eutrophication: terrestrial,baseline_sawn_softwood,0.5259823310104387,0.0
+F01-A,eutrophication: terrestrial,baseline_glulam,0.8534416016567988,0.16666666666666666
+F01-A,eutrophication: terrestrial,baseline_clt,1.0196407419888796,0.3333333333333333
+F01-A,eutrophication: terrestrial,baseline_engineered_bamboo,2.583061776831515,0.8333333333333334
+F01-A,eutrophication: terrestrial,baseline_osb3,3.389704375298331,1.0
+F01-A,eutrophication: terrestrial,baseline_structural_steel,1.6273252479185685,0.6666666666666666
+F01-A,eutrophication: terrestrial,baseline_concrete_reinforced_structural,1.5346999444773035,0.5
+F01-A,human toxicity: carcinogenic,baseline_sawn_softwood,1.1055462458392412e-08,0.0
+F01-A,human toxicity: carcinogenic,baseline_glulam,5.003345080972193e-08,0.3333333333333333
+F01-A,human toxicity: carcinogenic,baseline_clt,4.1590319387175064e-08,0.16666666666666666
+F01-A,human toxicity: carcinogenic,baseline_engineered_bamboo,5.2265531558871285e-08,0.5
+F01-A,human toxicity: carcinogenic,baseline_osb3,1.5497862748517065e-07,0.8333333333333334
+F01-A,human toxicity: carcinogenic,baseline_structural_steel,2.1071814031829e-07,1.0
+F01-A,human toxicity: carcinogenic,baseline_concrete_reinforced_structural,6.017270143339495e-08,0.6666666666666666
+F01-A,"human toxicity: carcinogenic, inorganics",baseline_sawn_softwood,2.8061896802993807e-09,0.0
+F01-A,"human toxicity: carcinogenic, inorganics",baseline_glulam,4.407531739031422e-09,0.16666666666666666
+F01-A,"human toxicity: carcinogenic, inorganics",baseline_clt,5.349427338587638e-09,0.3333333333333333
+F01-A,"human toxicity: carcinogenic, inorganics",baseline_engineered_bamboo,3.028370873328276e-08,1.0
+F01-A,"human toxicity: carcinogenic, inorganics",baseline_osb3,1.504373384797524e-08,0.6666666666666666
+F01-A,"human toxicity: carcinogenic, inorganics",baseline_structural_steel,2.133058745634669e-08,0.8333333333333334
+F01-A,"human toxicity: carcinogenic, inorganics",baseline_concrete_reinforced_structural,1.2329061090420011e-08,0.5
+F01-A,"human toxicity: carcinogenic, organics",baseline_sawn_softwood,8.249272778093026e-09,0.0
+F01-A,"human toxicity: carcinogenic, organics",baseline_glulam,4.56259190706905e-08,0.5
+F01-A,"human toxicity: carcinogenic, organics",baseline_clt,3.624089204858742e-08,0.3333333333333333
+F01-A,"human toxicity: carcinogenic, organics",baseline_engineered_bamboo,2.198182282558852e-08,0.16666666666666666
+F01-A,"human toxicity: carcinogenic, organics",baseline_osb3,1.3993489363719538e-07,0.8333333333333334
+F01-A,"human toxicity: carcinogenic, organics",baseline_structural_steel,1.8938755286194329e-07,1.0
+F01-A,"human toxicity: carcinogenic, organics",baseline_concrete_reinforced_structural,4.7843640342974975e-08,0.6666666666666666
+F01-A,human toxicity: non-carcinogenic,baseline_sawn_softwood,3.213249823734152e-07,0.0
+F01-A,human toxicity: non-carcinogenic,baseline_glulam,4.70900712437157e-07,0.16666666666666666
+F01-A,human toxicity: non-carcinogenic,baseline_clt,5.727332034097402e-07,0.3333333333333333
+F01-A,human toxicity: non-carcinogenic,baseline_engineered_bamboo,2.8043204144421687e-06,1.0
+F01-A,human toxicity: non-carcinogenic,baseline_osb3,1.8179884512551584e-06,0.8333333333333334
+F01-A,human toxicity: non-carcinogenic,baseline_structural_steel,7.629074798048731e-07,0.5
+F01-A,human toxicity: non-carcinogenic,baseline_concrete_reinforced_structural,9.319877304204998e-07,0.6666666666666666
+F01-A,"human toxicity: non-carcinogenic, inorganics",baseline_sawn_softwood,3.036775334232016e-07,0.0
+F01-A,"human toxicity: non-carcinogenic, inorganics",baseline_glulam,4.458324759246583e-07,0.16666666666666666
+F01-A,"human toxicity: non-carcinogenic, inorganics",baseline_clt,5.378424608234617e-07,0.3333333333333333
+F01-A,"human toxicity: non-carcinogenic, inorganics",baseline_engineered_bamboo,2.663291851560197e-06,1.0
+F01-A,"human toxicity: non-carcinogenic, inorganics",baseline_osb3,1.6723881092946546e-06,0.8333333333333334
+F01-A,"human toxicity: non-carcinogenic, inorganics",baseline_structural_steel,7.18979585217046e-07,0.5
+F01-A,"human toxicity: non-carcinogenic, inorganics",baseline_concrete_reinforced_structural,8.869690324112545e-07,0.6666666666666666
+F01-A,"human toxicity: non-carcinogenic, organics",baseline_sawn_softwood,1.7647448950213723e-08,0.0
+F01-A,"human toxicity: non-carcinogenic, organics",baseline_glulam,2.5068236512498597e-08,0.16666666666666666
+F01-A,"human toxicity: non-carcinogenic, organics",baseline_clt,3.4890742586278727e-08,0.3333333333333333
+F01-A,"human toxicity: non-carcinogenic, organics",baseline_engineered_bamboo,1.4102856288197296e-07,0.8333333333333334
+F01-A,"human toxicity: non-carcinogenic, organics",baseline_osb3,1.4560034196050336e-07,1.0
+F01-A,"human toxicity: non-carcinogenic, organics",baseline_structural_steel,4.3927894587827486e-08,0.5
+F01-A,"human toxicity: non-carcinogenic, organics",baseline_concrete_reinforced_structural,4.5018698009244846e-08,0.6666666666666666
+F01-A,ionising radiation: human health,baseline_sawn_softwood,2.044247340609493,0.0
+F01-A,ionising radiation: human health,baseline_glulam,4.779200847342941,0.3333333333333333
+F01-A,ionising radiation: human health,baseline_clt,6.700924651787388,0.5
+F01-A,ionising radiation: human health,baseline_engineered_bamboo,9.510110680075982,0.8333333333333334
+F01-A,ionising radiation: human health,baseline_osb3,10.168513068840925,1.0
+F01-A,ionising radiation: human health,baseline_structural_steel,8.094331564725346,0.6666666666666666
+F01-A,ionising radiation: human health,baseline_concrete_reinforced_structural,2.5676082349187697,0.16666666666666666
+F01-A,land use,baseline_sawn_softwood,14777.411311558968,0.5
+F01-A,land use,baseline_glulam,21237.342707785687,0.6666666666666666
+F01-A,land use,baseline_clt,21518.107404757146,0.8333333333333334
+F01-A,land use,baseline_engineered_bamboo,3580.7125881836587,0.3333333333333333
+F01-A,land use,baseline_osb3,32337.932664444543,1.0
+F01-A,land use,baseline_structural_steel,465.3394533864032,0.0
+F01-A,land use,baseline_concrete_reinforced_structural,472.1437529394297,0.16666666666666666
+F01-A,material resources: metals/minerals,baseline_sawn_softwood,5.14625748656736e-05,0.0
+F01-A,material resources: metals/minerals,baseline_glulam,0.0001290395619244,0.16666666666666666
+F01-A,material resources: metals/minerals,baseline_clt,0.0001705471414899,0.3333333333333333
+F01-A,material resources: metals/minerals,baseline_engineered_bamboo,0.0021682325124666,1.0
+F01-A,material resources: metals/minerals,baseline_osb3,0.0006607530506977,0.8333333333333334
+F01-A,material resources: metals/minerals,baseline_structural_steel,0.0002442262630868,0.5
+F01-A,material resources: metals/minerals,baseline_concrete_reinforced_structural,0.0005135624996578,0.6666666666666666
+F01-A,ozone depletion,baseline_sawn_softwood,3.358823558216117e-07,0.0
+F01-A,ozone depletion,baseline_glulam,6.285168269496546e-07,0.16666666666666666
+F01-A,ozone depletion,baseline_clt,8.707302373644143e-07,0.5
+F01-A,ozone depletion,baseline_engineered_bamboo,1.5817231287538973e-06,0.6666666666666666
+F01-A,ozone depletion,baseline_osb3,5.6802974223325255e-06,1.0
+F01-A,ozone depletion,baseline_structural_steel,1.6156539697531368e-06,0.8333333333333334
+F01-A,ozone depletion,baseline_concrete_reinforced_structural,8.503602950729049e-07,0.3333333333333333
+F01-A,particulate matter formation,baseline_sawn_softwood,6.279857836933465e-06,0.0
+F01-A,particulate matter formation,baseline_glulam,1.0957539476035316e-05,0.3333333333333333
+F01-A,particulate matter formation,baseline_clt,1.214528864416504e-05,0.6666666666666666
+F01-A,particulate matter formation,baseline_engineered_bamboo,6.769700762956978e-06,0.16666666666666666
+F01-A,particulate matter formation,baseline_osb3,1.744185780993801e-05,1.0
+F01-A,particulate matter formation,baseline_structural_steel,1.2633378820367649e-05,0.8333333333333334
+F01-A,particulate matter formation,baseline_concrete_reinforced_structural,1.1594084934897224e-05,0.5
+F01-A,photochemical oxidant formation: human health,baseline_sawn_softwood,0.1957327853081027,0.0
+F01-A,photochemical oxidant formation: human health,baseline_glulam,0.2888952380841083,0.16666666666666666
+F01-A,photochemical oxidant formation: human health,baseline_clt,0.3744159771703113,0.3333333333333333
+F01-A,photochemical oxidant formation: human health,baseline_engineered_bamboo,0.7542791670019929,0.8333333333333334
+F01-A,photochemical oxidant formation: human health,baseline_osb3,1.167188838001926,1.0
+F01-A,photochemical oxidant formation: human health,baseline_structural_steel,0.5673339648973518,0.6666666666666666
+F01-A,photochemical oxidant formation: human health,baseline_concrete_reinforced_structural,0.483048734697775,0.5
+F01-A,water use,baseline_sawn_softwood,7.85778148374748,0.0
+F01-A,water use,baseline_glulam,17.572703713643996,0.16666666666666666
+F01-A,water use,baseline_clt,19.80927821143622,0.3333333333333333
+F01-A,water use,baseline_engineered_bamboo,46.82452263805905,0.8333333333333334
+F01-A,water use,baseline_osb3,29.65446492658451,0.5
+F01-A,water use,baseline_structural_steel,49.514146039426734,1.0
+F01-A,water use,baseline_concrete_reinforced_structural,41.56141265431469,0.6666666666666666
+F03-A,acidification,baseline_sawn_softwood,0.0147191281649191,0.0
+F03-A,acidification,baseline_sawn_hardwood_oak,0.0208268631973723,0.125
+F03-A,acidification,baseline_glulam,0.0272077862237801,0.25
+F03-A,acidification,baseline_clt,0.0322327081804607,0.375
+F03-A,acidification,baseline_engineered_bamboo,0.1027391663359748,1.0
+F03-A,acidification,baseline_plywood,0.0743495999304135,0.75
+F03-A,acidification,baseline_osb3,0.1000399639134647,0.875
+F03-A,acidification,baseline_structural_steel,0.068639063977635,0.625
+F03-A,acidification,baseline_concrete_reinforced_structural,0.0374288702897014,0.5
+F03-A,climate change,baseline_sawn_softwood,2.1593524704644644,0.0
+F03-A,climate change,baseline_sawn_hardwood_oak,3.0965760058865515,0.125
+F03-A,climate change,baseline_glulam,4.297663338926832,0.25
+F03-A,climate change,baseline_clt,5.126281203420614,0.375
+F03-A,climate change,baseline_engineered_bamboo,13.967175874139024,0.75
+F03-A,climate change,baseline_plywood,8.395048907308729,0.5
+F03-A,climate change,baseline_osb3,15.70758081606527,0.875
+F03-A,climate change,baseline_structural_steel,21.85331818788428,1.0
+F03-A,climate change,baseline_concrete_reinforced_structural,10.062769281793353,0.625
+F03-A,climate change: biogenic,baseline_sawn_softwood,0.0324033100102386,0.25
+F03-A,climate change: biogenic,baseline_sawn_hardwood_oak,0.0506011182959166,0.625
+F03-A,climate change: biogenic,baseline_glulam,0.038803683586216,0.375
+F03-A,climate change: biogenic,baseline_clt,0.0448101340842448,0.5
+F03-A,climate change: biogenic,baseline_engineered_bamboo,0.1014911086308106,1.0
+F03-A,climate change: biogenic,baseline_plywood,0.061631547024871,0.75
+F03-A,climate change: biogenic,baseline_osb3,0.0841773453440732,0.875
+F03-A,climate change: biogenic,baseline_structural_steel,0.0070890117418507,0.125
+F03-A,climate change: biogenic,baseline_concrete_reinforced_structural,0.0068489521571769,0.0
+F03-A,climate change: fossil,baseline_sawn_softwood,2.1074702188175425,0.0
+F03-A,climate change: fossil,baseline_sawn_hardwood_oak,3.0171626909051774,0.125
+F03-A,climate change: fossil,baseline_glulam,4.237894827631261,0.25
+F03-A,climate change: fossil,baseline_clt,5.048218539513669,0.375
+F03-A,climate change: fossil,baseline_engineered_bamboo,13.81899706673534,0.75
+F03-A,climate change: fossil,baseline_plywood,8.296733167528568,0.5
+F03-A,climate change: fossil,baseline_osb3,15.588850597863171,0.875
+F03-A,climate change: fossil,baseline_structural_steel,21.837739097856936,1.0
+F03-A,climate change: fossil,baseline_concrete_reinforced_structural,10.051326396290834,0.625
+F03-A,climate change: land use and land use change,baseline_sawn_softwood,0.0194789416366817,0.25
+F03-A,climate change: land use and land use change,baseline_sawn_hardwood_oak,0.0288121966854533,0.5
+F03-A,climate change: land use and land use change,baseline_glulam,0.0209648277093522,0.375
+F03-A,climate change: land use and land use change,baseline_clt,0.0332525298226974,0.625
+F03-A,climate change: land use and land use change,baseline_engineered_bamboo,0.046687698772872,1.0
+F03-A,climate change: land use and land use change,baseline_plywood,0.0366841927552823,0.875
+F03-A,climate change: land use and land use change,baseline_osb3,0.0345528728580228,0.75
+F03-A,climate change: land use and land use change,baseline_structural_steel,0.0084900782854815,0.125
+F03-A,climate change: land use and land use change,baseline_concrete_reinforced_structural,0.0045939333453414,0.0
+F03-A,ecotoxicity: freshwater,baseline_sawn_softwood,6.25939449856094,0.0
+F03-A,ecotoxicity: freshwater,baseline_sawn_hardwood_oak,9.103361659352537,0.125
+F03-A,ecotoxicity: freshwater,baseline_glulam,15.86166778988276,0.25
+F03-A,ecotoxicity: freshwater,baseline_clt,30.0050257527966,0.625
+F03-A,ecotoxicity: freshwater,baseline_engineered_bamboo,68.6091319200994,0.875
+F03-A,ecotoxicity: freshwater,baseline_plywood,27.513734738869985,0.375
+F03-A,ecotoxicity: freshwater,baseline_osb3,134.6799681767863,1.0
+F03-A,ecotoxicity: freshwater,baseline_structural_steel,58.49940015979859,0.75
+F03-A,ecotoxicity: freshwater,baseline_concrete_reinforced_structural,28.47196849161648,0.5
+F03-A,"ecotoxicity: freshwater, inorganics",baseline_sawn_softwood,5.682944524393949,0.0
+F03-A,"ecotoxicity: freshwater, inorganics",baseline_sawn_hardwood_oak,8.240335352959681,0.125
+F03-A,"ecotoxicity: freshwater, inorganics",baseline_glulam,14.5426682989988,0.25
+F03-A,"ecotoxicity: freshwater, inorganics",baseline_clt,27.75617111274007,0.625
+F03-A,"ecotoxicity: freshwater, inorganics",baseline_engineered_bamboo,65.6097159343477,0.875
+F03-A,"ecotoxicity: freshwater, inorganics",baseline_plywood,25.523927908216823,0.375
+F03-A,"ecotoxicity: freshwater, inorganics",baseline_osb3,117.63901997294246,1.0
+F03-A,"ecotoxicity: freshwater, inorganics",baseline_structural_steel,55.16800042308567,0.75
+F03-A,"ecotoxicity: freshwater, inorganics",baseline_concrete_reinforced_structural,27.545171441459495,0.5
+F03-A,"ecotoxicity: freshwater, organics",baseline_sawn_softwood,0.576449974166987,0.0
+F03-A,"ecotoxicity: freshwater, organics",baseline_sawn_hardwood_oak,0.8630263063928484,0.125
+F03-A,"ecotoxicity: freshwater, organics",baseline_glulam,1.3189994908839546,0.375
+F03-A,"ecotoxicity: freshwater, organics",baseline_clt,2.2488546400565284,0.625
+F03-A,"ecotoxicity: freshwater, organics",baseline_engineered_bamboo,2.999415985751673,0.75
+F03-A,"ecotoxicity: freshwater, organics",baseline_plywood,1.989806830653147,0.5
+F03-A,"ecotoxicity: freshwater, organics",baseline_osb3,17.04094820384386,1.0
+F03-A,"ecotoxicity: freshwater, organics",baseline_structural_steel,3.331399736712944,0.875
+F03-A,"ecotoxicity: freshwater, organics",baseline_concrete_reinforced_structural,0.926797050156987,0.25
+F03-A,energy resources: non-renewable,baseline_sawn_softwood,31.522173295312985,0.0
+F03-A,energy resources: non-renewable,baseline_sawn_hardwood_oak,44.95280316611607,0.125
+F03-A,energy resources: non-renewable,baseline_glulam,66.02141944716591,0.25
+F03-A,energy resources: non-renewable,baseline_clt,81.85503475622667,0.375
+F03-A,energy resources: non-renewable,baseline_engineered_bamboo,184.37999875049744,0.75
+F03-A,energy resources: non-renewable,baseline_plywood,170.9040135851665,0.625
+F03-A,energy resources: non-renewable,baseline_osb3,275.2275166974448,1.0
+F03-A,energy resources: non-renewable,baseline_structural_steel,239.1826756179892,0.875
+F03-A,energy resources: non-renewable,baseline_concrete_reinforced_structural,85.50738321806344,0.5
+F03-A,eutrophication: freshwater,baseline_sawn_softwood,0.000566140927623,0.0
+F03-A,eutrophication: freshwater,baseline_sawn_hardwood_oak,0.0007731992369263,0.125
+F03-A,eutrophication: freshwater,baseline_glulam,0.0013715618478311,0.25
+F03-A,eutrophication: freshwater,baseline_clt,0.001757953288452,0.375
+F03-A,eutrophication: freshwater,baseline_engineered_bamboo,0.005796691670914,0.875
+F03-A,eutrophication: freshwater,baseline_plywood,0.0040712982188499,0.625
+F03-A,eutrophication: freshwater,baseline_osb3,0.0045844635660154,0.75
+F03-A,eutrophication: freshwater,baseline_structural_steel,0.0099667034105503,1.0
+F03-A,eutrophication: freshwater,baseline_concrete_reinforced_structural,0.0022430249033847,0.5
+F03-A,eutrophication: marine,baseline_sawn_softwood,0.0062999583895516,0.0
+F03-A,eutrophication: marine,baseline_sawn_hardwood_oak,0.0089501422286696,0.125
+F03-A,eutrophication: marine,baseline_glulam,0.0099175804114208,0.25
+F03-A,eutrophication: marine,baseline_clt,0.012169975903559,0.5
+F03-A,eutrophication: marine,baseline_engineered_bamboo,0.029464429658683,0.875
+F03-A,eutrophication: marine,baseline_plywood,0.0283785836724091,0.75
+F03-A,eutrophication: marine,baseline_osb3,0.0415286624513017,1.0
+F03-A,eutrophication: marine,baseline_structural_steel,0.0185105518491044,0.625
+F03-A,eutrophication: marine,baseline_concrete_reinforced_structural,0.0116269118910284,0.375
+F03-A,eutrophication: terrestrial,baseline_sawn_softwood,0.0646919173519175,0.0
+F03-A,eutrophication: terrestrial,baseline_sawn_hardwood_oak,0.0915499443418403,0.125
+F03-A,eutrophication: terrestrial,baseline_glulam,0.1049669738012054,0.25
+F03-A,eutrophication: terrestrial,baseline_clt,0.1254082327873544,0.375
+F03-A,eutrophication: terrestrial,baseline_engineered_bamboo,0.3176973999500471,0.875
+F03-A,eutrophication: terrestrial,baseline_plywood,0.3063163132857211,0.75
+F03-A,eutrophication: terrestrial,baseline_osb3,0.4169084441923595,1.0
+F03-A,eutrophication: terrestrial,baseline_structural_steel,0.1973494870742268,0.625
+F03-A,eutrophication: terrestrial,baseline_concrete_reinforced_structural,0.1268564292573589,0.5
+F03-A,human toxicity: carcinogenic,baseline_sawn_softwood,1.3597397126850536e-09,0.0
+F03-A,human toxicity: carcinogenic,baseline_sawn_hardwood_oak,2.051635854371162e-09,0.125
+F03-A,human toxicity: carcinogenic,baseline_glulam,6.153742576097146e-09,0.5
+F03-A,human toxicity: carcinogenic,baseline_clt,5.115300164677171e-09,0.375
+F03-A,human toxicity: carcinogenic,baseline_engineered_bamboo,6.428271918307902e-09,0.625
+F03-A,human toxicity: carcinogenic,baseline_plywood,7.691362247806317e-08,1.0
+F03-A,human toxicity: carcinogenic,baseline_osb3,1.9061219302412823e-08,0.75
+F03-A,human toxicity: carcinogenic,baseline_structural_steel,2.555427500571196e-08,0.875
+F03-A,human toxicity: carcinogenic,baseline_concrete_reinforced_structural,4.973802253709884e-09,0.25
+F03-A,"human toxicity: carcinogenic, inorganics",baseline_sawn_softwood,3.4514047367900746e-10,0.0
+F03-A,"human toxicity: carcinogenic, inorganics",baseline_sawn_hardwood_oak,5.064544115542131e-10,0.125
+F03-A,"human toxicity: carcinogenic, inorganics",baseline_glulam,5.420936449321814e-10,0.25
+F03-A,"human toxicity: carcinogenic, inorganics",baseline_clt,6.579398030408958e-10,0.375
+F03-A,"human toxicity: carcinogenic, inorganics",baseline_engineered_bamboo,3.7246710906039703e-09,1.0
+F03-A,"human toxicity: carcinogenic, inorganics",baseline_plywood,1.410451882873171e-09,0.625
+F03-A,"human toxicity: carcinogenic, inorganics",baseline_osb3,1.850267450786561e-09,0.75
+F03-A,"human toxicity: carcinogenic, inorganics",baseline_structural_steel,2.586809550755895e-09,0.875
+F03-A,"human toxicity: carcinogenic, inorganics",baseline_concrete_reinforced_structural,1.0191051818661567e-09,0.5
+F03-A,"human toxicity: carcinogenic, organics",baseline_sawn_softwood,1.0145992390060452e-09,0.0
+F03-A,"human toxicity: carcinogenic, organics",baseline_sawn_hardwood_oak,1.5451814428169502e-09,0.125
+F03-A,"human toxicity: carcinogenic, organics",baseline_glulam,5.611648931164965e-09,0.625
+F03-A,"human toxicity: carcinogenic, organics",baseline_clt,4.457360361636276e-09,0.5
+F03-A,"human toxicity: carcinogenic, organics",baseline_engineered_bamboo,2.703600827703931e-09,0.25
+F03-A,"human toxicity: carcinogenic, organics",baseline_plywood,7.55031705951901e-08,1.0
+F03-A,"human toxicity: carcinogenic, organics",baseline_osb3,1.7210951851626253e-08,0.75
+F03-A,"human toxicity: carcinogenic, organics",baseline_structural_steel,2.2967465454956063e-08,0.875
+F03-A,"human toxicity: carcinogenic, organics",baseline_concrete_reinforced_structural,3.954697071843731e-09,0.375
+F03-A,human toxicity: non-carcinogenic,baseline_sawn_softwood,3.952058458479811e-08,0.0
+F03-A,human toxicity: non-carcinogenic,baseline_sawn_hardwood_oak,5.7789815727854115e-08,0.125
+F03-A,human toxicity: non-carcinogenic,baseline_glulam,5.791728766139681e-08,0.25
+F03-A,human toxicity: non-carcinogenic,baseline_clt,7.044192718128877e-08,0.375
+F03-A,human toxicity: non-carcinogenic,baseline_engineered_bamboo,3.449105678718841e-07,1.0
+F03-A,human toxicity: non-carcinogenic,baseline_plywood,1.631639388736539e-07,0.75
+F03-A,human toxicity: non-carcinogenic,baseline_osb3,2.23599067309744e-07,0.875
+F03-A,human toxicity: non-carcinogenic,baseline_structural_steel,9.2519550112773e-08,0.625
+F03-A,human toxicity: non-carcinogenic,baseline_concrete_reinforced_structural,7.703697131042876e-08,0.5
+F03-A,"human toxicity: non-carcinogenic, inorganics",baseline_sawn_softwood,3.7350079528542255e-08,0.0
+F03-A,"human toxicity: non-carcinogenic, inorganics",baseline_sawn_hardwood_oak,5.4430128110052456e-08,0.125
+F03-A,"human toxicity: non-carcinogenic, inorganics",baseline_glulam,5.4834080889964996e-08,0.25
+F03-A,"human toxicity: non-carcinogenic, inorganics",baseline_clt,6.615062516853397e-08,0.375
+F03-A,"human toxicity: non-carcinogenic, inorganics",baseline_engineered_bamboo,3.2756510283184415e-07,1.0
+F03-A,"human toxicity: non-carcinogenic, inorganics",baseline_plywood,1.5666838255275654e-07,0.75
+F03-A,"human toxicity: non-carcinogenic, inorganics",baseline_osb3,2.056913074227814e-07,0.875
+F03-A,"human toxicity: non-carcinogenic, inorganics",baseline_structural_steel,8.719231299392009e-08,0.625
+F03-A,"human toxicity: non-carcinogenic, inorganics",baseline_concrete_reinforced_structural,7.331578053315712e-08,0.5
+F03-A,"human toxicity: non-carcinogenic, organics",baseline_sawn_softwood,2.1705050562558767e-09,0.0
+F03-A,"human toxicity: non-carcinogenic, organics",baseline_sawn_hardwood_oak,3.3596876178016593e-09,0.25
+F03-A,"human toxicity: non-carcinogenic, organics",baseline_glulam,3.0832067714318224e-09,0.125
+F03-A,"human toxicity: non-carcinogenic, organics",baseline_clt,4.291302012754825e-09,0.5
+F03-A,"human toxicity: non-carcinogenic, organics",baseline_engineered_bamboo,1.7345465040039962e-08,0.875
+F03-A,"human toxicity: non-carcinogenic, organics",baseline_plywood,6.495556320897442e-09,0.75
+F03-A,"human toxicity: non-carcinogenic, organics",baseline_osb3,1.790775988696257e-08,1.0
+F03-A,"human toxicity: non-carcinogenic, organics",baseline_structural_steel,5.327237118853001e-09,0.625
+F03-A,"human toxicity: non-carcinogenic, organics",baseline_concrete_reinforced_structural,3.721190777271597e-09,0.375
+F03-A,ionising radiation: human health,baseline_sawn_softwood,0.2514272290316951,0.125
+F03-A,ionising radiation: human health,baseline_sawn_hardwood_oak,0.3320903102247072,0.25
+F03-A,ionising radiation: human health,baseline_glulam,0.5878061828247755,0.375
+F03-A,ionising radiation: human health,baseline_clt,0.8241639275640475,0.5
+F03-A,ionising radiation: human health,baseline_engineered_bamboo,1.1696729297753787,0.75
+F03-A,ionising radiation: human health,baseline_plywood,2.065222522021634,1.0
+F03-A,ionising radiation: human health,baseline_osb3,1.2506515300193506,0.875
+F03-A,ionising radiation: human health,baseline_structural_steel,0.9816182625756236,0.625
+F03-A,ionising radiation: human health,baseline_concrete_reinforced_structural,0.2122353712109632,0.0
+F03-A,land use,baseline_sawn_softwood,1817.5117582489495,0.375
+F03-A,land use,baseline_sawn_hardwood_oak,2552.371425612804,0.625
+F03-A,land use,baseline_glulam,2612.0353065608065,0.75
+F03-A,land use,baseline_clt,2646.567277505384,0.875
+F03-A,land use,baseline_engineered_bamboo,440.4010347091877,0.25
+F03-A,land use,baseline_plywood,2387.589427193563,0.5
+F03-A,land use,baseline_osb3,3977.325366122613,1.0
+F03-A,land use,baseline_structural_steel,56.43278905594855,0.125
+F03-A,land use,baseline_concrete_reinforced_structural,39.02682788879874,0.0
+F03-A,material resources: metals/minerals,baseline_sawn_softwood,6.329514213018215e-06,0.0
+F03-A,material resources: metals/minerals,baseline_sawn_hardwood_oak,9.230516211748296e-06,0.125
+F03-A,material resources: metals/minerals,baseline_glulam,1.5870907030490096e-05,0.25
+F03-A,material resources: metals/minerals,baseline_clt,2.0976030812058604e-05,0.375
+F03-A,material resources: metals/minerals,baseline_engineered_bamboo,0.0002666764836506,1.0
+F03-A,material resources: metals/minerals,baseline_plywood,4.926973940277544e-05,0.75
+F03-A,material resources: metals/minerals,baseline_osb3,8.126771419042373e-05,0.875
+F03-A,material resources: metals/minerals,baseline_structural_steel,2.9617882357503565e-05,0.5
+F03-A,material resources: metals/minerals,baseline_concrete_reinforced_structural,4.245045107450037e-05,0.625
+F03-A,ozone depletion,baseline_sawn_softwood,4.1311033321284354e-08,0.0
+F03-A,ozone depletion,baseline_sawn_hardwood_oak,5.984417344773477e-08,0.125
+F03-A,ozone depletion,baseline_glulam,7.73028982650551e-08,0.375
+F03-A,ozone depletion,baseline_clt,1.0709334749550029e-07,0.5
+F03-A,ozone depletion,baseline_engineered_bamboo,1.945401886835105e-07,0.625
+F03-A,ozone depletion,baseline_plywood,2.6694725803033336e-07,0.875
+F03-A,ozone depletion,baseline_osb3,6.986343641504428e-07,1.0
+F03-A,ozone depletion,baseline_structural_steel,1.959340842453243e-07,0.75
+F03-A,ozone depletion,baseline_concrete_reinforced_structural,7.028974686769995e-08,0.25
+F03-A,particulate matter formation,baseline_sawn_softwood,7.72375838915069e-07,0.0
+F03-A,particulate matter formation,baseline_sawn_hardwood_oak,1.0759609125475609e-06,0.375
+F03-A,particulate matter formation,baseline_glulam,1.3476959136674528e-06,0.5
+F03-A,particulate matter formation,baseline_clt,1.493780233404672e-06,0.625
+F03-A,particulate matter formation,baseline_engineered_bamboo,8.326228780596317e-07,0.125
+F03-A,particulate matter formation,baseline_plywood,1.6841961396783031e-06,0.875
+F03-A,particulate matter formation,baseline_osb3,2.145218874057601e-06,1.0
+F03-A,particulate matter formation,baseline_structural_steel,1.532078994904598e-06,0.75
+F03-A,particulate matter formation,baseline_concrete_reinforced_structural,9.58352947519346e-07,0.25
+F03-A,photochemical oxidant formation: human health,baseline_sawn_softwood,0.0240736778094568,0.0
+F03-A,photochemical oxidant formation: human health,baseline_sawn_hardwood_oak,0.0351424857405804,0.125
+F03-A,photochemical oxidant formation: human health,baseline_glulam,0.035531967071207,0.25
+F03-A,photochemical oxidant formation: human health,baseline_clt,0.0460503823461295,0.5
+F03-A,photochemical oxidant formation: human health,baseline_engineered_bamboo,0.0927707313632131,0.875
+F03-A,photochemical oxidant formation: human health,baseline_plywood,0.0920428670498545,0.75
+F03-A,photochemical oxidant formation: human health,baseline_osb3,0.1435555519461026,1.0
+F03-A,photochemical oxidant formation: human health,baseline_structural_steel,0.06880189876946,0.625
+F03-A,photochemical oxidant formation: human health,baseline_concrete_reinforced_structural,0.0399282204065729,0.375
+F03-A,water use,baseline_sawn_softwood,0.9664487195596142,0.0
+F03-A,water use,baseline_sawn_hardwood_oak,1.4350063478564272,0.125
+F03-A,water use,baseline_glulam,2.161311947701584,0.25
+F03-A,water use,baseline_clt,2.436393987595637,0.375
+F03-A,water use,baseline_engineered_bamboo,5.759068261333263,0.75
+F03-A,water use,baseline_plywood,14.952110496343009,1.0
+F03-A,water use,baseline_osb3,3.6472787792331136,0.625
+F03-A,water use,baseline_structural_steel,6.004694719938493,0.875
+F03-A,water use,baseline_concrete_reinforced_structural,3.43541577830294,0.5
+F05-A,acidification,baseline_clt,0.1483384197281168,0.3333333333333333
+F05-A,acidification,baseline_hempcrete,0.3277292865892843,0.8333333333333334
+F05-A,acidification,baseline_concrete_non_structural,0.0979491836987334,0.16666666666666666
+F05-A,acidification,baseline_concrete_reinforced_structural,0.2715848845882049,0.6666666666666666
+F05-A,acidification,baseline_clay_brick_masonry,0.2648779885771287,0.5
+F05-A,acidification,baseline_aac,0.0487669887665526,0.0
+F05-A,acidification,baseline_gypsum_board,2.6396417513056973,1.0
+F05-A,climate change,baseline_clt,23.591702209444733,0.16666666666666666
+F05-A,climate change,baseline_hempcrete,40.10665296745296,0.6666666666666666
+F05-A,climate change,baseline_concrete_non_structural,35.2692258965117,0.3333333333333333
+F05-A,climate change,baseline_concrete_reinforced_structural,73.01572323398534,0.8333333333333334
+F05-A,climate change,baseline_clay_brick_masonry,74.39239028462656,1.0
+F05-A,climate change,baseline_aac,23.536444254651418,0.0
+F05-A,climate change,baseline_gypsum_board,35.90030349805184,0.5
+F05-A,climate change: biogenic,baseline_clt,0.206221098166716,0.8333333333333334
+F05-A,climate change: biogenic,baseline_hempcrete,0.1653813672877144,0.6666666666666666
+F05-A,climate change: biogenic,baseline_concrete_non_structural,0.004533399274193,0.16666666666666666
+F05-A,climate change: biogenic,baseline_concrete_reinforced_structural,0.0496961801614631,0.3333333333333333
+F05-A,climate change: biogenic,baseline_clay_brick_masonry,0.0924980605694039,0.5
+F05-A,climate change: biogenic,baseline_aac,0.004424320671305,0.0
+F05-A,climate change: biogenic,baseline_gypsum_board,0.471110517301965,1.0
+F05-A,climate change: fossil,baseline_clt,23.232449361719613,0.0
+F05-A,climate change: fossil,baseline_hempcrete,39.933059333420445,0.6666666666666666
+F05-A,climate change: fossil,baseline_concrete_non_structural,35.26102892819716,0.3333333333333333
+F05-A,climate change: fossil,baseline_concrete_reinforced_structural,72.93269335051562,0.8333333333333334
+F05-A,climate change: fossil,baseline_clay_brick_masonry,74.2490285594151,1.0
+F05-A,climate change: fossil,baseline_aac,23.529022834733105,0.16666666666666666
+F05-A,climate change: fossil,baseline_gypsum_board,35.369220032535814,0.5
+F05-A,climate change: land use and land use change,baseline_clt,0.1530317495583927,1.0
+F05-A,climate change: land use and land use change,baseline_hempcrete,0.0082122667447875,0.3333333333333333
+F05-A,climate change: land use and land use change,baseline_concrete_non_structural,0.0036635690404081,0.16666666666666666
+F05-A,climate change: land use and land use change,baseline_concrete_reinforced_structural,0.0333337033082656,0.5
+F05-A,climate change: land use and land use change,baseline_clay_brick_masonry,0.0508636646420417,0.6666666666666666
+F05-A,climate change: land use and land use change,baseline_aac,0.0029970992470073,0.0
+F05-A,climate change: land use and land use change,baseline_gypsum_board,0.0599729482140389,0.8333333333333334
+F05-A,ecotoxicity: freshwater,baseline_clt,138.08638353166376,0.5
+F05-A,ecotoxicity: freshwater,baseline_hempcrete,60.94251306488525,0.3333333333333333
+F05-A,ecotoxicity: freshwater,baseline_concrete_non_structural,31.319576192816605,0.16666666666666666
+F05-A,ecotoxicity: freshwater,baseline_concrete_reinforced_structural,206.59336541403096,1.0
+F05-A,ecotoxicity: freshwater,baseline_clay_brick_masonry,157.86211932949055,0.6666666666666666
+F05-A,ecotoxicity: freshwater,baseline_aac,20.16624596924981,0.0
+F05-A,ecotoxicity: freshwater,baseline_gypsum_board,180.65387077507148,0.8333333333333334
+F05-A,"ecotoxicity: freshwater, inorganics",baseline_clt,127.73691051696838,0.5
+F05-A,"ecotoxicity: freshwater, inorganics",baseline_hempcrete,54.46406491521174,0.3333333333333333
+F05-A,"ecotoxicity: freshwater, inorganics",baseline_concrete_non_structural,30.06482206170091,0.16666666666666666
+F05-A,"ecotoxicity: freshwater, inorganics",baseline_concrete_reinforced_structural,199.86850121280423,1.0
+F05-A,"ecotoxicity: freshwater, inorganics",baseline_clay_brick_masonry,146.71075014189003,0.6666666666666666
+F05-A,"ecotoxicity: freshwater, inorganics",baseline_aac,19.342025245314712,0.0
+F05-A,"ecotoxicity: freshwater, inorganics",baseline_gypsum_board,158.5293359851497,0.8333333333333334
+F05-A,"ecotoxicity: freshwater, organics",baseline_clt,10.349473014695349,0.6666666666666666
+F05-A,"ecotoxicity: freshwater, organics",baseline_hempcrete,6.478448149673488,0.3333333333333333
+F05-A,"ecotoxicity: freshwater, organics",baseline_concrete_non_structural,1.254754131115605,0.16666666666666666
+F05-A,"ecotoxicity: freshwater, organics",baseline_concrete_reinforced_structural,6.724864201226777,0.5
+F05-A,"ecotoxicity: freshwater, organics",baseline_clay_brick_masonry,11.151369187600398,0.8333333333333334
+F05-A,"ecotoxicity: freshwater, organics",baseline_aac,0.8242207239350784,0.0
+F05-A,"ecotoxicity: freshwater, organics",baseline_gypsum_board,22.124534789921807,1.0
+F05-A,energy resources: non-renewable,baseline_clt,376.70574977901776,0.5
+F05-A,energy resources: non-renewable,baseline_hempcrete,293.3759504873308,0.3333333333333333
+F05-A,energy resources: non-renewable,baseline_concrete_non_structural,180.17293369721224,0.16666666666666666
+F05-A,energy resources: non-renewable,baseline_concrete_reinforced_structural,620.4438611952125,0.8333333333333334
+F05-A,energy resources: non-renewable,baseline_clay_brick_masonry,759.9918592459745,1.0
+F05-A,energy resources: non-renewable,baseline_aac,130.51275114891737,0.0
+F05-A,energy resources: non-renewable,baseline_gypsum_board,426.97187040126073,0.6666666666666666
+F05-A,eutrophication: freshwater,baseline_clt,0.0080902917404531,0.3333333333333333
+F05-A,eutrophication: freshwater,baseline_hempcrete,0.0105305750066173,0.8333333333333334
+F05-A,eutrophication: freshwater,baseline_concrete_non_structural,0.0042881575330414,0.16666666666666666
+F05-A,eutrophication: freshwater,baseline_concrete_reinforced_structural,0.0162754487324676,1.0
+F05-A,eutrophication: freshwater,baseline_clay_brick_masonry,0.0104760467270861,0.6666666666666666
+F05-A,eutrophication: freshwater,baseline_aac,0.0022705547595497,0.0
+F05-A,eutrophication: freshwater,baseline_gypsum_board,0.0099940867351007,0.5
+F05-A,eutrophication: marine,baseline_clt,0.0560075493364082,0.3333333333333333
+F05-A,eutrophication: marine,baseline_hempcrete,0.1665041562033906,1.0
+F05-A,eutrophication: marine,baseline_concrete_non_structural,0.0371797405416069,0.16666666666666666
+F05-A,eutrophication: marine,baseline_concrete_reinforced_structural,0.0843651838701373,0.6666666666666666
+F05-A,eutrophication: marine,baseline_clay_brick_masonry,0.0861161054930337,0.8333333333333334
+F05-A,eutrophication: marine,baseline_aac,0.0165371325984212,0.0
+F05-A,eutrophication: marine,baseline_gypsum_board,0.0588109728526423,0.5
+F05-A,eutrophication: terrestrial,baseline_clt,0.5771422918738457,0.5
+F05-A,eutrophication: terrestrial,baseline_hempcrete,1.306969066536437,1.0
+F05-A,eutrophication: terrestrial,baseline_concrete_non_structural,0.421278198258095,0.16666666666666666
+F05-A,eutrophication: terrestrial,baseline_concrete_reinforced_structural,0.9204736459441338,0.6666666666666666
+F05-A,eutrophication: terrestrial,baseline_clay_brick_masonry,0.9414421037073566,0.8333333333333334
+F05-A,eutrophication: terrestrial,baseline_aac,0.1875996778023368,0.0
+F05-A,eutrophication: terrestrial,baseline_gypsum_board,0.5634352107967714,0.3333333333333333
+F05-A,human toxicity: carcinogenic,baseline_clt,2.3541166277897943e-08,0.6666666666666666
+F05-A,human toxicity: carcinogenic,baseline_hempcrete,2.439955821849674e-09,0.16666666666666666
+F05-A,human toxicity: carcinogenic,baseline_concrete_non_structural,3.469078177549072e-09,0.3333333333333333
+F05-A,human toxicity: carcinogenic,baseline_concrete_reinforced_structural,3.6090042274399765e-08,0.8333333333333334
+F05-A,human toxicity: carcinogenic,baseline_clay_brick_masonry,5.1007208435370456e-08,1.0
+F05-A,human toxicity: carcinogenic,baseline_aac,2.348705223504761e-09,0.0
+F05-A,human toxicity: carcinogenic,baseline_gypsum_board,1.2997198097952634e-08,0.5
+F05-A,"human toxicity: carcinogenic, inorganics",baseline_clt,3.0279103484850227e-09,0.5
+F05-A,"human toxicity: carcinogenic, inorganics",baseline_hempcrete,2.797712554731414e-10,0.0
+F05-A,"human toxicity: carcinogenic, inorganics",baseline_concrete_non_structural,1.8219101258493342e-09,0.3333333333333333
+F05-A,"human toxicity: carcinogenic, inorganics",baseline_concrete_reinforced_structural,7.394654475492295e-09,1.0
+F05-A,"human toxicity: carcinogenic, inorganics",baseline_clay_brick_masonry,4.141952487498943e-09,0.6666666666666666
+F05-A,"human toxicity: carcinogenic, inorganics",baseline_aac,1.0449815554817136e-09,0.16666666666666666
+F05-A,"human toxicity: carcinogenic, inorganics",baseline_gypsum_board,6.042951834129147e-09,0.8333333333333334
+F05-A,"human toxicity: carcinogenic, organics",baseline_clt,2.051325592941292e-08,0.6666666666666666
+F05-A,"human toxicity: carcinogenic, organics",baseline_hempcrete,2.1601845663765318e-09,0.3333333333333333
+F05-A,"human toxicity: carcinogenic, organics",baseline_concrete_non_structural,1.6471680516997366e-09,0.16666666666666666
+F05-A,"human toxicity: carcinogenic, organics",baseline_concrete_reinforced_structural,2.8695387798907497e-08,0.8333333333333334
+F05-A,"human toxicity: carcinogenic, organics",baseline_clay_brick_masonry,4.686525594787151e-08,1.0
+F05-A,"human toxicity: carcinogenic, organics",baseline_aac,1.3037236680230467e-09,0.0
+F05-A,"human toxicity: carcinogenic, organics",baseline_gypsum_board,6.954246263823485e-09,0.5
+F05-A,human toxicity: non-carcinogenic,baseline_clt,3.241813905978189e-07,0.5
+F05-A,human toxicity: non-carcinogenic,baseline_hempcrete,-1.1265701143384176e-08,0.0
+F05-A,human toxicity: non-carcinogenic,baseline_concrete_non_structural,2.0502271329623938e-07,0.3333333333333333
+F05-A,human toxicity: non-carcinogenic,baseline_concrete_reinforced_structural,5.589823256868196e-07,0.8333333333333334
+F05-A,human toxicity: non-carcinogenic,baseline_clay_brick_masonry,4.262909522082688e-07,0.6666666666666666
+F05-A,human toxicity: non-carcinogenic,baseline_aac,1.0954336785391369e-07,0.16666666666666666
+F05-A,human toxicity: non-carcinogenic,baseline_gypsum_board,5.964874475195527e-07,1.0
+F05-A,"human toxicity: non-carcinogenic, inorganics",baseline_clt,3.044323532043673e-07,0.5
+F05-A,"human toxicity: non-carcinogenic, inorganics",baseline_hempcrete,-2.1383378984015805e-08,0.0
+F05-A,"human toxicity: non-carcinogenic, inorganics",baseline_concrete_non_structural,1.922620210585935e-07,0.3333333333333333
+F05-A,"human toxicity: non-carcinogenic, inorganics",baseline_concrete_reinforced_structural,5.319812658110136e-07,0.8333333333333334
+F05-A,"human toxicity: non-carcinogenic, inorganics",baseline_clay_brick_masonry,3.841475242750772e-07,0.6666666666666666
+F05-A,"human toxicity: non-carcinogenic, inorganics",baseline_aac,1.0290934566553406e-07,0.16666666666666666
+F05-A,"human toxicity: non-carcinogenic, inorganics",baseline_gypsum_board,5.678403242419633e-07,1.0
+F05-A,"human toxicity: non-carcinogenic, organics",baseline_clt,1.9749037393451773e-08,0.5
+F05-A,"human toxicity: non-carcinogenic, organics",baseline_hempcrete,1.0117677840631871e-08,0.16666666666666666
+F05-A,"human toxicity: non-carcinogenic, organics",baseline_concrete_non_structural,1.276069223764592e-08,0.3333333333333333
+F05-A,"human toxicity: non-carcinogenic, organics",baseline_concrete_reinforced_structural,2.7001059875805813e-08,0.6666666666666666
+F05-A,"human toxicity: non-carcinogenic, organics",baseline_clay_brick_masonry,4.2143427933191255e-08,1.0
+F05-A,"human toxicity: non-carcinogenic, organics",baseline_aac,6.634022188379683e-09,0.0
+F05-A,"human toxicity: non-carcinogenic, organics",baseline_gypsum_board,2.8647123277589424e-08,0.8333333333333334
+F05-A,ionising radiation: human health,baseline_clt,3.792891801933021,1.0
+F05-A,ionising radiation: human health,baseline_hempcrete,3.1310675179363754,0.8333333333333334
+F05-A,ionising radiation: human health,baseline_concrete_non_structural,1.2261456562761908,0.0
+F05-A,ionising radiation: human health,baseline_concrete_reinforced_structural,1.539985533886761,0.3333333333333333
+F05-A,ionising radiation: human health,baseline_clay_brick_masonry,1.8713597284260677,0.6666666666666666
+F05-A,ionising radiation: human health,baseline_aac,1.350774146107528,0.16666666666666666
+F05-A,ionising radiation: human health,baseline_gypsum_board,1.5669748189360135,0.5
+F05-A,land use,baseline_clt,12179.789717057569,1.0
+F05-A,land use,baseline_hempcrete,592.9629146778527,0.8333333333333334
+F05-A,land use,baseline_concrete_non_structural,97.64873994709582,0.16666666666666666
+F05-A,land use,baseline_concrete_reinforced_structural,283.17970769583906,0.3333333333333333
+F05-A,land use,baseline_clay_brick_masonry,469.6238783239626,0.5
+F05-A,land use,baseline_aac,62.31241194280111,0.0
+F05-A,land use,baseline_gypsum_board,577.6198731146064,0.6666666666666666
+F05-A,material resources: metals/minerals,baseline_clt,9.653396932732024e-05,0.16666666666666666
+F05-A,material resources: metals/minerals,baseline_hempcrete,5.085456158900389e-05,0.0
+F05-A,material resources: metals/minerals,baseline_concrete_non_structural,0.0001356018426168,0.3333333333333333
+F05-A,material resources: metals/minerals,baseline_concrete_reinforced_structural,0.0003080216091629,0.8333333333333334
+F05-A,material resources: metals/minerals,baseline_clay_brick_masonry,0.0002565034230184,0.6666666666666666
+F05-A,material resources: metals/minerals,baseline_aac,0.0001712157701324,0.5
+F05-A,material resources: metals/minerals,baseline_gypsum_board,0.002928586173412,1.0
+F05-A,ozone depletion,baseline_clt,4.92855202917967e-07,0.5
+F05-A,ozone depletion,baseline_hempcrete,2.5980368515677173e-07,0.3333333333333333
+F05-A,ozone depletion,baseline_concrete_non_structural,2.099867112132587e-07,0.16666666666666666
+F05-A,ozone depletion,baseline_concrete_reinforced_structural,5.100242845440867e-07,0.6666666666666666
+F05-A,ozone depletion,baseline_clay_brick_masonry,9.386500670898348e-07,0.8333333333333334
+F05-A,ozone depletion,baseline_aac,1.5917209228386918e-07,0.0
+F05-A,ozone depletion,baseline_gypsum_board,1.2336097456318805e-06,1.0
+F05-A,particulate matter formation,baseline_clt,6.874538682997476e-06,0.8333333333333334
+F05-A,particulate matter formation,baseline_hempcrete,2.6696406032613493e-06,0.16666666666666666
+F05-A,particulate matter formation,baseline_concrete_non_structural,3.433996215224412e-06,0.3333333333333333
+F05-A,particulate matter formation,baseline_concrete_reinforced_structural,6.9538346370668245e-06,1.0
+F05-A,particulate matter formation,baseline_clay_brick_masonry,6.054955261231783e-06,0.6666666666666666
+F05-A,particulate matter formation,baseline_aac,1.0694298197766114e-06,0.0
+F05-A,particulate matter formation,baseline_gypsum_board,5.822021134482215e-06,0.5
+F05-A,photochemical oxidant formation: human health,baseline_clt,0.2119288552130213,0.5
+F05-A,photochemical oxidant formation: human health,baseline_hempcrete,0.1323799322851929,0.3333333333333333
+F05-A,photochemical oxidant formation: human health,baseline_concrete_non_structural,0.1256751912674356,0.16666666666666666
+F05-A,photochemical oxidant formation: human health,baseline_concrete_reinforced_structural,0.289720235930156,0.6666666666666666
+F05-A,photochemical oxidant formation: human health,baseline_clay_brick_masonry,0.3291488722127074,1.0
+F05-A,photochemical oxidant formation: human health,baseline_aac,0.0610343501733954,0.0
+F05-A,photochemical oxidant formation: human health,baseline_gypsum_board,0.3133606355866553,0.8333333333333334
+F05-A,water use,baseline_clt,11.212549436789397,0.5
+F05-A,water use,baseline_hempcrete,5.674164020708333,0.0
+F05-A,water use,baseline_concrete_non_structural,15.94444497021568,0.8333333333333334
+F05-A,water use,baseline_concrete_reinforced_structural,24.92746883465563,1.0
+F05-A,water use,baseline_clay_brick_masonry,9.11619574464351,0.3333333333333333
+F05-A,water use,baseline_aac,5.67476777184249,0.16666666666666666
+F05-A,water use,baseline_gypsum_board,11.407989154614253,0.6666666666666666
+F10-25,acidification,baseline_cotton_canvas,0.061391647452772,1.0
+F10-25,acidification,baseline_pvc_coated_polyester,0.0013994232432678,0.0
+F10-25,climate change,baseline_cotton_canvas,3.890270669191648,1.0
+F10-25,climate change,baseline_pvc_coated_polyester,0.5198764534385893,0.0
+F10-25,climate change: biogenic,baseline_cotton_canvas,0.0046378130060568,1.0
+F10-25,climate change: biogenic,baseline_pvc_coated_polyester,0.0004973198633838,0.0
+F10-25,climate change: fossil,baseline_cotton_canvas,3.5161784909886085,1.0
+F10-25,climate change: fossil,baseline_pvc_coated_polyester,0.51906755994973,0.0
+F10-25,climate change: land use and land use change,baseline_cotton_canvas,0.3694543651969839,1.0
+F10-25,climate change: land use and land use change,baseline_pvc_coated_polyester,0.0003115736254754,0.0
+F10-25,ecotoxicity: freshwater,baseline_cotton_canvas,185.83407528815067,1.0
+F10-25,ecotoxicity: freshwater,baseline_pvc_coated_polyester,6.895566767769454,0.0
+F10-25,"ecotoxicity: freshwater, inorganics",baseline_cotton_canvas,11.625384033688215,1.0
+F10-25,"ecotoxicity: freshwater, inorganics",baseline_pvc_coated_polyester,6.744601451232612,0.0
+F10-25,"ecotoxicity: freshwater, organics",baseline_cotton_canvas,174.20869125446256,1.0
+F10-25,"ecotoxicity: freshwater, organics",baseline_pvc_coated_polyester,0.1509653165368416,0.0
+F10-25,energy resources: non-renewable,baseline_cotton_canvas,44.40284061351485,1.0
+F10-25,energy resources: non-renewable,baseline_pvc_coated_polyester,7.148652540334156,0.0
+F10-25,eutrophication: freshwater,baseline_cotton_canvas,0.0038013597617145,1.0
+F10-25,eutrophication: freshwater,baseline_pvc_coated_polyester,0.0001184223582221,0.0
+F10-25,eutrophication: marine,baseline_cotton_canvas,0.097412264884667,1.0
+F10-25,eutrophication: marine,baseline_pvc_coated_polyester,0.0003088097543369,0.0
+F10-25,eutrophication: terrestrial,baseline_cotton_canvas,0.2474454492634568,1.0
+F10-25,eutrophication: terrestrial,baseline_pvc_coated_polyester,0.0029643686789521,0.0
+F10-25,human toxicity: carcinogenic,baseline_cotton_canvas,5.029123964067022e-10,1.0
+F10-25,human toxicity: carcinogenic,baseline_pvc_coated_polyester,2.717934379910992e-10,0.0
+F10-25,"human toxicity: carcinogenic, inorganics",baseline_cotton_canvas,7.566485606048138e-11,1.0
+F10-25,"human toxicity: carcinogenic, inorganics",baseline_pvc_coated_polyester,4.575857971792392e-11,0.0
+F10-25,"human toxicity: carcinogenic, organics",baseline_cotton_canvas,4.2724754034622e-10,1.0
+F10-25,"human toxicity: carcinogenic, organics",baseline_pvc_coated_polyester,2.260348582731752e-10,0.0
+F10-25,human toxicity: non-carcinogenic,baseline_cotton_canvas,6.792515857641464e-08,1.0
+F10-25,human toxicity: non-carcinogenic,baseline_pvc_coated_polyester,3.619301105007837e-09,0.0
+F10-25,"human toxicity: non-carcinogenic, inorganics",baseline_cotton_canvas,4.7435975749601934e-08,1.0
+F10-25,"human toxicity: non-carcinogenic, inorganics",baseline_pvc_coated_polyester,3.217063438770174e-09,0.0
+F10-25,"human toxicity: non-carcinogenic, organics",baseline_cotton_canvas,2.0489182826812723e-08,1.0
+F10-25,"human toxicity: non-carcinogenic, organics",baseline_pvc_coated_polyester,4.0223766623766417e-10,0.0
+F10-25,ionising radiation: human health,baseline_cotton_canvas,0.6749494190259748,1.0
+F10-25,ionising radiation: human health,baseline_pvc_coated_polyester,0.0363369889025218,0.0
+F10-25,land use,baseline_cotton_canvas,192.4255384186345,1.0
+F10-25,land use,baseline_pvc_coated_polyester,0.9715019300768925,0.0
+F10-25,material resources: metals/minerals,baseline_cotton_canvas,1.6913693285274016e-05,1.0
+F10-25,material resources: metals/minerals,baseline_pvc_coated_polyester,2.969824039404823e-06,0.0
+F10-25,ozone depletion,baseline_cotton_canvas,5.026350545016695e-08,0.0
+F10-25,ozone depletion,baseline_pvc_coated_polyester,5.295602478982282e-07,1.0
+F10-25,particulate matter formation,baseline_cotton_canvas,4.06445742116204e-07,1.0
+F10-25,particulate matter formation,baseline_pvc_coated_polyester,1.31379107979225e-08,0.0
+F10-25,photochemical oxidant formation: human health,baseline_cotton_canvas,0.0139039026434433,1.0
+F10-25,photochemical oxidant formation: human health,baseline_pvc_coated_polyester,0.0015480712716969,0.0
+F10-25,water use,baseline_cotton_canvas,120.92813198365576,1.0
+F10-25,water use,baseline_pvc_coated_polyester,0.2248851918657915,0.0
