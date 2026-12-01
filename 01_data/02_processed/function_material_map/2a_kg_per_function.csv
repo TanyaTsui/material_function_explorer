@@ -1,0 +1,302 @@
+function_id,function,service_life_yr,material_id,case_id,group,status,kg_per_fu,governing_requirement,failed_screen
+F01,Structural beam,50,aluminium,baseline_aluminium_extrusion,baseline,ok,196.93650911671978,stiff,
+F01,Structural beam,50,bamboo_eng,baseline_engineered_bamboo,baseline,ok,149.5424363345107,stiff,
+F01,Structural beam,50,biopol,raw_biopol,raw,fails screen,464.1168259751207,strength,Element length ≥ span
+F01,Structural beam,50,cfw,raw_cfw,raw,ok,158.6663529081925,stiff,
+F01,Structural beam,50,clt,baseline_clt,baseline,ok,91.07674905403813,stiff,
+F01,Structural beam,50,concrete_reinforced_structural,baseline_concrete_reinforced_structural,baseline,ok,437.2892938496583,strength,
+F01,Structural beam,50,glulam,baseline_glulam,baseline,ok,78.22356689152555,stiff,
+F01,Structural beam,50,knit,raw_knit,raw,missing property,,? sigma_f,Rigid member
+F01,Structural beam,50,osb,baseline_osb3,baseline,fails screen,172.10276616399236,stiff,Element length ≥ span
+F01,Structural beam,50,plywood,baseline_plywood,baseline,fails screen,109.99839462943173,stiff,Element length ≥ span
+F01,Structural beam,50,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,fails screen,120.82436594040702,stiff,Element length ≥ span
+F01,Structural beam,50,sawn_softwood,baseline_sawn_softwood,baseline,ok,80.08655047581433,stiff,
+F01,Structural beam,50,steel,baseline_structural_steel,baseline,ok,330.5761371969097,stiff,
+F01,Structural beam,50,timber,raw_timber,raw,ok,88.3194561315675,stiff,
+F02,Floor joists,50,aluminium,baseline_aluminium_extrusion,baseline,ok,36.080522511332816,stiff,
+F02,Floor joists,50,bamboo_eng,baseline_engineered_bamboo,baseline,ok,20.626319435924486,stiff,
+F02,Floor joists,50,biopol,raw_biopol,raw,fails screen,38.758511609996354,strength,Element length ≥ span
+F02,Floor joists,50,cfw,raw_cfw,raw,ok,24.48444016080239,stiff,
+F02,Floor joists,50,clt,baseline_clt,baseline,ok,11.960870406064476,stiff,
+F02,Floor joists,50,concrete_reinforced_structural,baseline_concrete_reinforced_structural,baseline,ok,60.17142857142857,strength,
+F02,Floor joists,50,glulam,baseline_glulam,baseline,ok,10.76807631578033,stiff,
+F02,Floor joists,50,knit,raw_knit,raw,missing property,,? sigma_f,Rigid member
+F02,Floor joists,50,osb,baseline_osb3,baseline,ok,20.40867714472322,stiff,
+F02,Floor joists,50,plywood,baseline_plywood,baseline,fails screen,14.569850198152077,stiff,Element length ≥ span
+F02,Floor joists,50,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,fails screen,16.61032628280054,stiff,Element length ≥ span
+F02,Floor joists,50,sawn_softwood,baseline_sawn_softwood,baseline,ok,10.607873389882654,stiff,
+F02,Floor joists,50,steel,baseline_structural_steel,baseline,ok,72.7368010031951,stiff,
+F02,Floor joists,50,timber,raw_timber,raw,ok,11.885714285714286,stiff,
+F03,Column,50,aluminium,baseline_aluminium_extrusion,baseline,ok,64.31597386343506,buckling,
+F03,Column,50,bamboo_eng,baseline_engineered_bamboo,baseline,ok,48.83790958772629,buckling,
+F03,Column,50,biopol,raw_biopol,raw,ok,548.5193621867882,crushing,
+F03,Column,50,cfw,raw_cfw,raw,ok,51.81761905102995,buckling,
+F03,Column,50,clt,baseline_clt,baseline,ok,29.744052222711186,buckling,
+F03,Column,50,concrete_reinforced_structural,baseline_concrete_reinforced_structural,baseline,ok,81.86087026341303,buckling,
+F03,Column,50,glulam,baseline_glulam,baseline,ok,25.546430706346317,buckling,
+F03,Column,50,knit,raw_knit,raw,missing property,,? sigma_c,Carries compression
+F03,Column,50,osb,baseline_osb3,baseline,ok,56.20571350672155,buckling,
+F03,Column,50,plywood,baseline_plywood,baseline,ok,35.9235263473334,buckling,
+F03,Column,50,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,ok,39.459096724841785,buckling,
+F03,Column,50,sawn_softwood,baseline_sawn_softwood,baseline,ok,26.154848130076072,buckling,
+F03,Column,50,steel,baseline_structural_steel,baseline,ok,107.96030809721861,buckling,
+F03,Column,50,timber,raw_timber,raw,ok,32.23950536934591,crushing,
+F04,Floor or roof deck panel,50,aluminium,baseline_aluminium_extrusion,baseline,ok,23.586580621479833,stiff,
+F04,Floor or roof deck panel,50,bamboo_eng,baseline_engineered_bamboo,baseline,ok,13.483849801427327,stiff,
+F04,Floor or roof deck panel,50,biopol,raw_biopol,raw,ok,31.500000000000004,strength,
+F04,Floor or roof deck panel,50,cfw,raw_cfw,raw,ok,16.005982774866172,stiff,
+F04,Floor or roof deck panel,50,clt,baseline_clt,baseline,ok,8.421548714970465,strength,
+F04,Floor or roof deck panel,50,concrete_reinforced_structural,baseline_concrete_reinforced_structural,baseline,ok,48.90280666792041,strength,
+F04,Floor or roof deck panel,50,glulam,baseline_glulam,baseline,ok,7.582466617137196,strength,
+F04,Floor or roof deck panel,50,knit,raw_knit,raw,missing property,,? sigma_f,Rigid panel
+F04,Floor or roof deck panel,50,osb,baseline_osb3,baseline,ok,13.341572553462035,stiff,
+F04,Floor or roof deck panel,50,plywood,baseline_plywood,baseline,ok,9.524611131495037,stiff,
+F04,Floor or roof deck panel,50,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,ok,10.858512370360016,stiff,
+F04,Floor or roof deck panel,50,sawn_softwood,baseline_sawn_softwood,baseline,ok,7.122365541664575,strength,
+F04,Floor or roof deck panel,50,steel,baseline_structural_steel,baseline,ok,47.54954478476652,stiff,
+F04,Floor or roof deck panel,50,timber,raw_timber,raw,ok,9.659813662799092,strength,
+F05,Stair tread,50,aluminium,baseline_aluminium_extrusion,baseline,ok,17.99968657055421,stiff,
+F05,Stair tread,50,bamboo_eng,baseline_engineered_bamboo,baseline,ok,10.289964199774463,stiff,
+F05,Stair tread,50,biopol,raw_biopol,raw,ok,24.248711305964285,strength,
+F05,Stair tread,50,cfw,raw_cfw,raw,ok,12.214685876888458,stiff,
+F05,Stair tread,50,clt,baseline_clt,baseline,ok,6.482911223442326,strength,
+F05,Stair tread,50,concrete_reinforced_structural,baseline_concrete_reinforced_structural,baseline,ok,37.64539812513609,strength,
+F05,Stair tread,50,glulam,baseline_glulam,baseline,ok,5.836985523367349,strength,
+F05,Stair tread,50,knit,raw_knit,raw,missing property,,? sigma_f,Rigid tread
+F05,Stair tread,50,osb,baseline_osb3,baseline,ok,10.181387805824247,stiff,
+F05,Stair tread,50,plywood,baseline_plywood,baseline,ok,7.268540439354545,stiff,
+F05,Stair tread,50,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,ok,8.28648384543598,stiff,
+F05,Stair tread,50,sawn_softwood,baseline_sawn_softwood,baseline,ok,5.482799550329276,strength,
+F05,Stair tread,50,steel,baseline_structural_steel,baseline,ok,36.28660365966306,stiff,
+F05,Stair tread,50,timber,raw_timber,raw,ok,7.43612802471824,strength,
+F06,Interior partition wall,50,aac,baseline_aac,baseline,fails screen,100.0,acoustic,Element height ≥ 2.7 m (or stackable)
+F06,Interior partition wall,50,biopol,raw_biopol,raw,ok,100.0,acoustic,
+F06,Interior partition wall,50,cfw,raw_cfw,raw,ok,130.0,slender,
+F06,Interior partition wall,50,clay_brick,baseline_clay_brick_masonry,baseline,fails screen,180.0,slender,Element height ≥ 2.7 m (or stackable)
+F06,Interior partition wall,50,clt,baseline_clt,baseline,ok,100.0,acoustic,
+F06,Interior partition wall,50,concrete_non_structural,baseline_concrete_non_structural,baseline,ok,235.0,slender,
+F06,Interior partition wall,50,cork,baseline_cork,baseline,fails screen,100.0,acoustic,Element height ≥ 2.7 m (or stackable)
+F06,Interior partition wall,50,gypsum_board,baseline_gypsum_board,baseline,ok,100.0,acoustic,
+F06,Interior partition wall,50,hempcrete,baseline_hempcrete,baseline,fails screen,100.0,acoustic,Element height ≥ 2.7 m (or stackable)
+F06,Interior partition wall,50,knit,raw_knit,raw,fails screen,100.0,acoustic,Self-supporting
+F06,Interior partition wall,50,mycelium,baseline_mycelium,baseline,fails screen,100.0,acoustic,Element height ≥ 2.7 m (or stackable)
+F06,Interior partition wall,50,timber,raw_timber,raw,ok,100.0,acoustic,
+F07,Load-bearing wall,50,aac,baseline_aac,baseline,ok,127.7027027027027,crushing,
+F07,Load-bearing wall,50,biopol,raw_biopol,raw,ok,408.3333333333333,crushing,
+F07,Load-bearing wall,50,cfw,raw_cfw,raw,ok,195.0,slender,
+F07,Load-bearing wall,50,clay_brick,baseline_clay_brick_masonry,baseline,ok,290.7692307692308,crushing,
+F07,Load-bearing wall,50,clt,baseline_clt,baseline,ok,69.0,slender,
+F07,Load-bearing wall,50,concrete_non_structural,baseline_concrete_non_structural,baseline,ok,352.5,slender,
+F07,Load-bearing wall,50,cork,baseline_cork,baseline,ok,393.75,crushing,
+F07,Load-bearing wall,50,gypsum_board,baseline_gypsum_board,baseline,ok,155.13513513513513,crushing,
+F07,Load-bearing wall,50,hempcrete,baseline_hempcrete,baseline,ok,675.0,crushing,
+F07,Load-bearing wall,50,knit,raw_knit,raw,missing property,,? sigma_c,Carries compression
+F07,Load-bearing wall,50,mycelium,baseline_mycelium,baseline,ok,249.66974900924703,crushing,
+F07,Load-bearing wall,50,timber,raw_timber,raw,ok,72.0,slender,
+F08,Exterior rainscreen cladding,40,aluminium,baseline_aluminium_extrusion,baseline,ok,29.14196048992266,stiff,
+F08,Exterior rainscreen cladding,40,bamboo_eng,baseline_engineered_bamboo,baseline,fails screen,16.659719544400545,stiff,Durable outdoors
+F08,Exterior rainscreen cladding,40,biopol,raw_biopol,raw,fails screen,31.304951684997057,strength,Durable outdoors
+F08,Exterior rainscreen cladding,40,ceramic_tile,baseline_ceramic_tile,baseline,ok,34.94331544255134,strength,
+F08,Exterior rainscreen cladding,40,cfw,raw_cfw,raw,fails screen,19.7758939760327,stiff,Durable outdoors
+F08,Exterior rainscreen cladding,40,clay_brick,baseline_clay_brick_masonry,baseline,ok,352.72652296077763,strength,
+F08,Exterior rainscreen cladding,40,fibre_cement,baseline_fibre_cement,baseline,ok,31.66674294422545,strength,
+F08,Exterior rainscreen cladding,40,glass,baseline_toughened_glass,baseline,ok,26.983296749928385,stiff,
+F08,Exterior rainscreen cladding,40,knit,raw_knit,raw,missing property,,? sigma_f,Durable outdoors
+F08,Exterior rainscreen cladding,40,plywood,baseline_plywood,baseline,fails screen,11.767955929276678,stiff,Durable outdoors
+F08,Exterior rainscreen cladding,40,pvc_u,baseline_pvc_u,baseline,ok,44.65240402088983,stiff,
+F08,Exterior rainscreen cladding,40,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,ok,13.416032766877361,stiff,
+F08,Exterior rainscreen cladding,40,sawn_softwood,baseline_sawn_softwood,baseline,fails screen,8.567897737982143,stiff,Durable outdoors
+F08,Exterior rainscreen cladding,40,steel,baseline_structural_steel,baseline,fails screen,58.74895465642681,stiff,Durable outdoors
+F08,Exterior rainscreen cladding,40,timber,raw_timber,raw,fails screen,9.6,stiff,Durable outdoors
+F09,Facade louvres,30,aluminium,baseline_aluminium_extrusion,baseline,ok,4.0,stiff,
+F09,Facade louvres,30,bamboo_eng,baseline_engineered_bamboo,baseline,fails screen,2.2866985287639117,stiff,Durable outdoors
+F09,Facade louvres,30,biopol,raw_biopol,raw,fails screen,3.1916182081804503,stiff,Durable outdoors
+F09,Facade louvres,30,ceramic_tile,baseline_ceramic_tile,baseline,fails screen,3.626039655613009,stiff,Element length ≥ 1.5 m
+F09,Facade louvres,30,cfw,raw_cfw,raw,fails screen,2.7144219048503944,stiff,Durable outdoors
+F09,Facade louvres,30,clay_brick,baseline_clay_brick_masonry,baseline,fails screen,5.8883807904438985,stiff,Element length ≥ 1.5 m
+F09,Facade louvres,30,fibre_cement,baseline_fibre_cement,baseline,ok,4.19245598573948,stiff,
+F09,Facade louvres,30,glass,baseline_toughened_glass,baseline,ok,3.7037037037037037,stiff,
+F09,Facade louvres,30,knit,raw_knit,raw,fails screen,3.3138336003561157,stiff,Durable outdoors
+F09,Facade louvres,30,plywood,baseline_plywood,baseline,fails screen,1.6152593348475723,stiff,Durable outdoors
+F09,Facade louvres,30,pvc_u,baseline_pvc_u,baseline,ok,6.128949908683145,stiff,
+F09,Facade louvres,30,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,ok,1.841472919643364,stiff,
+F09,Facade louvres,30,sawn_softwood,baseline_sawn_softwood,baseline,fails screen,1.1760221473013026,stiff,Durable outdoors
+F09,Facade louvres,30,steel,baseline_structural_steel,baseline,fails screen,8.063830115580904,stiff,Durable outdoors
+F09,Facade louvres,30,timber,raw_timber,raw,fails screen,1.3176876007802834,stiff,Durable outdoors
+F10,Window frame member,40,aluminium,baseline_aluminium_extrusion,baseline,ok,5.708339763639061,stiff,
+F10,Window frame member,40,bamboo_eng,baseline_engineered_bamboo,baseline,fails screen,4.334590064119691,stiff,Durable outdoors
+F10,Window frame member,40,biopol,raw_biopol,raw,fails screen,11.303227988630637,stiff,Durable outdoors
+F10,Window frame member,40,ceramic_tile,baseline_ceramic_tile,baseline,ok,5.309362799181586,stiff,
+F10,Window frame member,40,cfw,raw_cfw,raw,fails screen,4.599053042626155,stiff,Durable outdoors
+F10,Window frame member,40,clay_brick,baseline_clay_brick_masonry,baseline,ok,12.488517803289424,stiff,
+F10,Window frame member,40,fibre_cement,baseline_fibre_cement,baseline,ok,8.084959495774186,stiff,
+F10,Window frame member,40,glass,baseline_toughened_glass,baseline,ok,5.285499781147279,stiff,
+F10,Window frame member,40,knit,raw_knit,raw,fails screen,15.821223439137414,stiff,Durable outdoors
+F10,Window frame member,40,plywood,baseline_plywood,baseline,fails screen,3.188378898437261,stiff,Durable outdoors
+F10,Window frame member,40,pvc_u,baseline_pvc_u,baseline,ok,14.957964380646802,stiff,
+F10,Window frame member,40,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,ok,3.502177100668161,stiff,
+F10,Window frame member,40,sawn_softwood,baseline_sawn_softwood,baseline,fails screen,2.321363583949936,stiff,Durable outdoors
+F10,Window frame member,40,steel,baseline_structural_steel,baseline,fails screen,9.581976025343861,stiff,Durable outdoors
+F10,Window frame member,40,timber,raw_timber,raw,fails screen,2.56,stiff,Durable outdoors
+F11,Facade screen mesh,30,aluminium,baseline_aluminium_extrusion,baseline,fails screen,0.08059701492537313,strength,Flexible mesh
+F11,Facade screen mesh,30,bamboo_eng,baseline_engineered_bamboo,baseline,fails screen,0.04088785046728972,strength,Flexible mesh
+F11,Facade screen mesh,30,biopol,raw_biopol,raw,fails screen,3.5000000000000004,strength,Flexible mesh
+F11,Facade screen mesh,30,ceramic_tile,baseline_ceramic_tile,baseline,missing property,,? sigma_t,Flexible mesh
+F11,Facade screen mesh,30,cfw,raw_cfw,raw,fails screen,0.023214285714285715,strength,Flexible mesh
+F11,Facade screen mesh,30,clay_brick,baseline_clay_brick_masonry,baseline,missing property,,? sigma_t,Flexible mesh
+F11,Facade screen mesh,30,fibre_cement,baseline_fibre_cement,baseline,missing property,,? sigma_t,Flexible mesh
+F11,Facade screen mesh,30,glass,baseline_toughened_glass,baseline,fails screen,0.10416666666666667,strength,Flexible mesh
+F11,Facade screen mesh,30,knit,raw_knit,raw,fails screen,0.1111111111111111,strength,Durable outdoors
+F11,Facade screen mesh,30,plywood,baseline_plywood,baseline,fails screen,0.11399999999999999,strength,Flexible mesh
+F11,Facade screen mesh,30,pvc_u,baseline_pvc_u,baseline,fails screen,0.1489473684210526,strength,Flexible mesh
+F11,Facade screen mesh,30,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,fails screen,0.08139534883720931,strength,Flexible mesh
+F11,Facade screen mesh,30,sawn_softwood,baseline_sawn_softwood,baseline,fails screen,0.1064102564102564,strength,Flexible mesh
+F11,Facade screen mesh,30,steel,baseline_structural_steel,baseline,fails screen,0.13305084745762713,strength,Flexible mesh
+F11,Facade screen mesh,30,timber,raw_timber,raw,fails screen,0.16551724137931031,strength,Flexible mesh
+F12,Interior wall lining board,40,bamboo_eng,baseline_engineered_bamboo,baseline,ok,6.354551830383338,stiff,
+F12,Interior wall lining board,40,biopol,raw_biopol,raw,ok,8.86925104973984,stiff,
+F12,Interior wall lining board,40,ceramic_tile,baseline_ceramic_tile,baseline,ok,10.076473413866944,stiff,
+F12,Interior wall lining board,40,cfw,raw_cfw,raw,ok,7.543160791389372,stiff,
+F12,Interior wall lining board,40,concrete_non_structural,baseline_concrete_non_structural,baseline,ok,33.101874976866895,strength,
+F12,Interior wall lining board,40,cork,baseline_cork,baseline,ok,19.6001814096285,stiff,
+F12,Interior wall lining board,40,fibre_cement,baseline_fibre_cement,baseline,ok,11.650498971713354,stiff,
+F12,Interior wall lining board,40,glass,baseline_toughened_glass,baseline,ok,10.292295575267678,stiff,
+F12,Interior wall lining board,40,gypsum_board,baseline_gypsum_board,baseline,ok,9.076985606440747,stiff,
+F12,Interior wall lining board,40,hemp_mat,baseline_hemp_fibre_mat,baseline,missing property,,? E,Rigid panel
+F12,Interior wall lining board,40,knit,raw_knit,raw,missing property,,? sigma_f,Rigid panel
+F12,Interior wall lining board,40,mdf,baseline_mdf,baseline,ok,8.581705528504399,stiff,
+F12,Interior wall lining board,40,mycelium,baseline_mycelium,baseline,ok,10.37327952581304,stiff,
+F12,Interior wall lining board,40,osb,baseline_osb3,baseline,ok,6.2875006424960285,stiff,
+F12,Interior wall lining board,40,plywood,baseline_plywood,baseline,ok,4.488676156339601,stiff,
+F12,Interior wall lining board,40,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,ok,5.1173055673615755,stiff,
+F12,Interior wall lining board,40,sawn_softwood,baseline_sawn_softwood,baseline,ok,3.268071236633218,stiff,
+F12,Interior wall lining board,40,stone_wool,baseline_stone_wool,baseline,missing property,,? E,
+F12,Interior wall lining board,40,timber,raw_timber,raw,ok,3.661748171035918,stiff,
+F13,Ceiling panel,25,bamboo_eng,baseline_engineered_bamboo,baseline,ok,6.354551830383338,stiff,
+F13,Ceiling panel,25,biopol,raw_biopol,raw,ok,8.86925104973984,stiff,
+F13,Ceiling panel,25,ceramic_tile,baseline_ceramic_tile,baseline,ok,10.076473413866944,stiff,
+F13,Ceiling panel,25,cfw,raw_cfw,raw,ok,7.543160791389372,stiff,
+F13,Ceiling panel,25,concrete_non_structural,baseline_concrete_non_structural,baseline,ok,12.624796097934047,stiff,
+F13,Ceiling panel,25,cork,baseline_cork,baseline,ok,19.6001814096285,stiff,
+F13,Ceiling panel,25,fibre_cement,baseline_fibre_cement,baseline,ok,11.650498971713354,stiff,
+F13,Ceiling panel,25,glass,baseline_toughened_glass,baseline,ok,10.292295575267678,stiff,
+F13,Ceiling panel,25,gypsum_board,baseline_gypsum_board,baseline,ok,9.076985606440747,stiff,
+F13,Ceiling panel,25,hemp_mat,baseline_hemp_fibre_mat,baseline,missing property,,? E,Rigid panel
+F13,Ceiling panel,25,knit,raw_knit,raw,fails screen,9.208877823572026,stiff,Rigid panel
+F13,Ceiling panel,25,mdf,baseline_mdf,baseline,ok,8.581705528504399,stiff,
+F13,Ceiling panel,25,mycelium,baseline_mycelium,baseline,ok,10.37327952581304,stiff,
+F13,Ceiling panel,25,osb,baseline_osb3,baseline,ok,6.2875006424960285,stiff,
+F13,Ceiling panel,25,plywood,baseline_plywood,baseline,ok,4.488676156339601,stiff,
+F13,Ceiling panel,25,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,ok,5.1173055673615755,stiff,
+F13,Ceiling panel,25,sawn_softwood,baseline_sawn_softwood,baseline,ok,3.268071236633218,stiff,
+F13,Ceiling panel,25,stone_wool,baseline_stone_wool,baseline,missing property,,? E,
+F13,Ceiling panel,25,timber,raw_timber,raw,ok,3.661748171035918,stiff,
+F14,Acoustic absorber panel,25,bamboo_eng,baseline_engineered_bamboo,baseline,missing property,,? alpha_w,
+F14,Acoustic absorber panel,25,biopol,raw_biopol,raw,ok,16.000000000000004,absorption,
+F14,Acoustic absorber panel,25,ceramic_tile,baseline_ceramic_tile,baseline,missing property,,? alpha_w,
+F14,Acoustic absorber panel,25,cfw,raw_cfw,raw,ok,416.0,absorption,
+F14,Acoustic absorber panel,25,concrete_non_structural,baseline_concrete_non_structural,baseline,missing property,,? alpha_w,
+F14,Acoustic absorber panel,25,cork,baseline_cork,baseline,ok,38.400000000000006,absorption,
+F14,Acoustic absorber panel,25,fibre_cement,baseline_fibre_cement,baseline,missing property,,? alpha_w,
+F14,Acoustic absorber panel,25,glass,baseline_toughened_glass,baseline,missing property,,? alpha_w,
+F14,Acoustic absorber panel,25,gypsum_board,baseline_gypsum_board,baseline,missing property,,? alpha_w,
+F14,Acoustic absorber panel,25,hemp_mat,baseline_hemp_fibre_mat,baseline,fails screen,3.716129032258065,absorption,Self-supporting panel
+F14,Acoustic absorber panel,25,knit,raw_knit,raw,fails screen,16.0,absorption,Self-supporting panel
+F14,Acoustic absorber panel,25,mdf,baseline_mdf,baseline,missing property,,? alpha_w,
+F14,Acoustic absorber panel,25,mycelium,baseline_mycelium,baseline,ok,8.22857142857143,absorption,
+F14,Acoustic absorber panel,25,osb,baseline_osb3,baseline,missing property,,? alpha_w,
+F14,Acoustic absorber panel,25,plywood,baseline_plywood,baseline,missing property,,? alpha_w,
+F14,Acoustic absorber panel,25,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,missing property,,? alpha_w,
+F14,Acoustic absorber panel,25,sawn_softwood,baseline_sawn_softwood,baseline,missing property,,? alpha_w,
+F14,Acoustic absorber panel,25,stone_wool,baseline_stone_wool,baseline,ok,3.1135135135135137,absorption,
+F14,Acoustic absorber panel,25,timber,raw_timber,raw,ok,153.6,absorption,
+F15,Skirting board,25,bamboo_eng,baseline_engineered_bamboo,baseline,ok,0.9166666666666666,fixed,
+F15,Skirting board,25,biopol,raw_biopol,raw,ok,0.36666666666666664,fixed,
+F15,Skirting board,25,ceramic_tile,baseline_ceramic_tile,baseline,ok,2.4357142857142855,fixed,
+F15,Skirting board,25,cfw,raw_cfw,raw,ok,1.361904761904762,fixed,
+F15,Skirting board,25,concrete_non_structural,baseline_concrete_non_structural,baseline,ok,2.461904761904762,fixed,
+F15,Skirting board,25,cork,baseline_cork,baseline,ok,0.3142857142857143,fixed,
+F15,Skirting board,25,fibre_cement,baseline_fibre_cement,baseline,ok,1.6238095238095238,fixed,
+F15,Skirting board,25,glass,baseline_toughened_glass,baseline,ok,2.619047619047619,fixed,
+F15,Skirting board,25,gypsum_board,baseline_gypsum_board,baseline,ok,0.8590476190476191,fixed,
+F15,Skirting board,25,hemp_mat,baseline_hemp_fibre_mat,baseline,fails screen,0.09428571428571429,fixed,Rigid profile
+F15,Skirting board,25,knit,raw_knit,raw,fails screen,0.20952380952380953,fixed,Rigid profile
+F15,Skirting board,25,mdf,baseline_mdf,baseline,ok,0.7333333333333333,fixed,
+F15,Skirting board,25,mycelium,baseline_mycelium,baseline,ok,0.18857142857142858,fixed,
+F15,Skirting board,25,osb,baseline_osb3,baseline,ok,0.6704761904761906,fixed,
+F15,Skirting board,25,plywood,baseline_plywood,baseline,ok,0.5971428571428572,fixed,
+F15,Skirting board,25,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,ok,0.7333333333333333,fixed,
+F15,Skirting board,25,sawn_softwood,baseline_sawn_softwood,baseline,ok,0.43476190476190474,fixed,
+F15,Skirting board,25,stone_wool,baseline_stone_wool,baseline,ok,0.09428571428571429,fixed,
+F15,Skirting board,25,timber,raw_timber,raw,ok,0.5028571428571428,fixed,
+F16,Floor finish,25,bamboo_eng,baseline_engineered_bamboo,baseline,ok,13.125,fixed,
+F16,Floor finish,25,biopol,raw_biopol,raw,fails screen,5.25,fixed,Compressive strength ≥ 5 MPa (wear)
+F16,Floor finish,25,ceramic_tile,baseline_ceramic_tile,baseline,ok,34.875,fixed,
+F16,Floor finish,25,cfw,raw_cfw,raw,ok,19.5,fixed,
+F16,Floor finish,25,concrete_non_structural,baseline_concrete_non_structural,baseline,ok,35.25,fixed,
+F16,Floor finish,25,cork,baseline_cork,baseline,fails screen,4.5,fixed,Compressive strength ≥ 5 MPa (wear)
+F16,Floor finish,25,fibre_cement,baseline_fibre_cement,baseline,ok,23.25,fixed,
+F16,Floor finish,25,glass,baseline_toughened_glass,baseline,ok,37.5,fixed,
+F16,Floor finish,25,gypsum_board,baseline_gypsum_board,baseline,ok,12.3,fixed,
+F16,Floor finish,25,hemp_mat,baseline_hemp_fibre_mat,baseline,fails screen,1.35,fixed,Rigid finish
+F16,Floor finish,25,knit,raw_knit,raw,fails screen,3.0,fixed,Rigid finish
+F16,Floor finish,25,mdf,baseline_mdf,baseline,ok,10.5,fixed,
+F16,Floor finish,25,mycelium,baseline_mycelium,baseline,fails screen,2.7,fixed,Compressive strength ≥ 5 MPa (wear)
+F16,Floor finish,25,osb,baseline_osb3,baseline,ok,9.6,fixed,
+F16,Floor finish,25,plywood,baseline_plywood,baseline,ok,8.55,fixed,
+F16,Floor finish,25,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,ok,10.5,fixed,
+F16,Floor finish,25,sawn_softwood,baseline_sawn_softwood,baseline,ok,6.225,fixed,
+F16,Floor finish,25,stone_wool,baseline_stone_wool,baseline,fails screen,1.35,fixed,Compressive strength ≥ 5 MPa (wear)
+F16,Floor finish,25,timber,raw_timber,raw,ok,7.2,fixed,
+F17,Interior door leaf,30,bamboo_eng,baseline_engineered_bamboo,baseline,ok,24.932964617066524,stiff,
+F17,Interior door leaf,30,biopol,raw_biopol,raw,ok,34.799735450376126,stiff,
+F17,Interior door leaf,30,ceramic_tile,baseline_ceramic_tile,baseline,fails screen,39.536439673291675,stiff,Element length ≥ 2.1 m
+F17,Interior door leaf,30,cfw,raw_cfw,raw,ok,29.59663657369354,stiff,
+F17,Interior door leaf,30,concrete_non_structural,baseline_concrete_non_structural,baseline,ok,49.53513682938682,stiff,
+F17,Interior door leaf,30,cork,baseline_cork,baseline,fails screen,76.90402763539538,stiff,Element length ≥ 2.1 m
+F17,Interior door leaf,30,fibre_cement,baseline_fibre_cement,baseline,ok,45.712347052392474,stiff,
+F17,Interior door leaf,30,glass,baseline_toughened_glass,baseline,ok,40.38324782867637,stiff,
+F17,Interior door leaf,30,gypsum_board,baseline_gypsum_board,baseline,ok,35.614810768072175,stiff,
+F17,Interior door leaf,30,hemp_mat,baseline_hemp_fibre_mat,baseline,missing property,,? E,Element length ≥ 2.1 m
+F17,Interior door leaf,30,knit,raw_knit,raw,fails screen,36.13230815746749,stiff,Rigid leaf
+F17,Interior door leaf,30,mdf,baseline_mdf,baseline,ok,33.671510754421966,stiff,
+F17,Interior door leaf,30,mycelium,baseline_mycelium,baseline,fails screen,40.70099958008131,stiff,Element length ≥ 2.1 m
+F17,Interior door leaf,30,osb,baseline_osb3,baseline,ok,24.66987999052635,stiff,
+F17,Interior door leaf,30,plywood,baseline_plywood,baseline,ok,17.611942867217763,stiff,
+F17,Interior door leaf,30,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,ok,20.078457466613635,stiff,
+F17,Interior door leaf,30,sawn_softwood,baseline_sawn_softwood,baseline,ok,12.822730333149776,stiff,
+F17,Interior door leaf,30,stone_wool,baseline_stone_wool,baseline,missing property,,? E,Element length ≥ 2.1 m
+F17,Interior door leaf,30,timber,raw_timber,raw,ok,14.367376334632718,stiff,
+F18,Balustrade infill panel,40,bamboo_eng,baseline_engineered_bamboo,baseline,ok,11.23654150118944,stiff,
+F18,Balustrade infill panel,40,biopol,raw_biopol,raw,ok,26.25,strength,
+F18,Balustrade infill panel,40,ceramic_tile,baseline_ceramic_tile,baseline,ok,29.300860758286106,strength,
+F18,Balustrade infill panel,40,cfw,raw_cfw,raw,ok,13.338318979055142,stiff,
+F18,Balustrade infill panel,40,concrete_non_structural,baseline_concrete_non_structural,baseline,ok,108.7838617232748,strength,
+F18,Balustrade infill panel,40,cork,baseline_cork,baseline,ok,34.65834534342709,stiff,
+F18,Balustrade infill panel,40,fibre_cement,baseline_fibre_cement,baseline,ok,26.55337119348748,strength,
+F18,Balustrade infill panel,40,glass,baseline_toughened_glass,baseline,ok,18.75,strength,
+F18,Balustrade infill panel,40,gypsum_board,baseline_gypsum_board,baseline,ok,27.503636123247418,strength,
+F18,Balustrade infill panel,40,hemp_mat,baseline_hemp_fibre_mat,baseline,missing property,,? E,Rigid panel
+F18,Balustrade infill panel,40,knit,raw_knit,raw,missing property,,? sigma_f,Rigid panel
+F18,Balustrade infill panel,40,mdf,baseline_mdf,baseline,ok,15.17474290806272,stiff,
+F18,Balustrade infill panel,40,mycelium,baseline_mycelium,baseline,ok,30.836172998888685,strength,
+F18,Balustrade infill panel,40,osb,baseline_osb3,baseline,ok,11.117977127885029,stiff,
+F18,Balustrade infill panel,40,plywood,baseline_plywood,baseline,ok,7.937175942912533,stiff,
+F18,Balustrade infill panel,40,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,ok,9.048760308633344,stiff,
+F18,Balustrade infill panel,40,sawn_softwood,baseline_sawn_softwood,baseline,ok,5.935304618053812,strength,
+F18,Balustrade infill panel,40,stone_wool,baseline_stone_wool,baseline,missing property,,? E,
+F18,Balustrade infill panel,40,timber,raw_timber,raw,ok,8.049844718999244,strength,
+F19,Interior tensioned membrane,20,biopol,raw_biopol,raw,fails screen,7.000000000000001,strength,Flexible membrane
+F19,Interior tensioned membrane,20,cfw,raw_cfw,raw,fails screen,0.04642857142857143,strength,Flexible membrane
+F19,Interior tensioned membrane,20,cotton_canvas,baseline_cotton_canvas,baseline,ok,0.18571428571428572,strength,
+F19,Interior tensioned membrane,20,knit,raw_knit,raw,ok,0.2222222222222222,strength,
+F19,Interior tensioned membrane,20,ptfe_glass,baseline_ptfe_coated_glass_fabric,baseline,ok,0.09375,strength,
+F19,Interior tensioned membrane,20,pvc_polyester,baseline_pvc_coated_polyester,baseline,ok,0.09464285714285715,strength,
+F19,Interior tensioned membrane,20,timber,raw_timber,raw,fails screen,0.33103448275862063,strength,Flexible membrane
+F20,Outdoor shade sail,15,biopol,raw_biopol,raw,fails screen,7.000000000000001,strength,Flexible membrane
+F20,Outdoor shade sail,15,cfw,raw_cfw,raw,fails screen,0.04642857142857143,strength,Flexible membrane
+F20,Outdoor shade sail,15,cotton_canvas,baseline_cotton_canvas,baseline,fails screen,0.18571428571428572,strength,Durable outdoors
+F20,Outdoor shade sail,15,knit,raw_knit,raw,fails screen,0.2222222222222222,strength,Durable outdoors
+F20,Outdoor shade sail,15,ptfe_glass,baseline_ptfe_coated_glass_fabric,baseline,ok,0.09375,strength,
+F20,Outdoor shade sail,15,pvc_polyester,baseline_pvc_coated_polyester,baseline,ok,0.09464285714285715,strength,
+F20,Outdoor shade sail,15,timber,raw_timber,raw,fails screen,0.33103448275862063,strength,Flexible membrane

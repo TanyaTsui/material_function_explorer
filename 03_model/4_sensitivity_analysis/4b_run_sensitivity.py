@@ -1,0 +1,144 @@
+"""
+Step 4b: where can each RAW product end up among its baselines, and which lever group gets it there?
+
+Only the intrinsic levers of sensitivity_ranges.csv vary; extrinsic data and the background stay fixed (deterministic).
+Every lever (a set of rows with the same 'lever' name) gets one position u between 0 (prototype) and 1 (improved):
+  linear       prototype + u × (improved − prototype)
+  log          prototype × (improved / prototype)^u          (scale-up: equal steps per order of magnitude)
+  categorical  the options from the prototype's to the improved one, u picks one with equal probability
+  fixed        not varied
+Settings, all with the same random numbers for the groups that are not secured (paired):
+  prototype         every u = 0 (one point)
+  all paths open    every u uniform on [0, 1]   (the reference distribution)
+  <group> secured   u = 1 for that group's levers, the others as in 'all paths open'
+  all secured       every u = 1 (one point)
+Product-level levers: material_use_factor × kg; property_factor × the RAW strength and stiffness properties before
+sizing; service_life_factor waits for module B (step 2b) and has no effect yet.
+
+Output per draw: the RAW impact per functional unit and its scaled interpolated rank among the baselines
+(deterministic): 0 = the best baseline, 1 = the worst; between two neighbours linear; outside the baselines the
+nearest gap continues (below 0: better than every baseline), so one far-off baseline cannot squash the scale.
+
+Writes 01_data/02_processed/sensitivity_analysis/4b_sensitivity_draws_<scenario>.csv
+       01_data/02_processed/sensitivity_analysis/4b_baselines_<scenario>.csv  (each baseline's value and position)
+"""
+import sys
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import bw2data as bd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import settings as s
+import function_sizing as fs
+import fixed_background as fb
+
+N_DRAWS = int(sys.argv[1]) if len(sys.argv) > 1 else 500
+SEED = 44
+SCENARIOS = ["today"]
+GROUPS = ["design", "material performance", "manufacturing", "circularity", "location"]
+SIZING_PROPERTIES = {"E", "sigma_f", "sigma_c", "sigma_t", "alpha_w"}     # scaled by property_factor
+
+
+def lever_values(rows, u):
+    """Values of one lever's parameters for positions u (array). {parameter: array}"""
+    out = {}
+    for r in rows.itertuples():
+        p, i = float(r.prototype), float(r.improved)
+        if r.scale == "linear":
+            out[r.parameter] = p + u * (i - p)
+        elif r.scale == "log":
+            out[r.parameter] = p * (i / p) ** u
+        elif r.scale == "categorical":
+            options = [float(o) for o in str(r.options).split(";")]
+            lo, hi = sorted((options.index(p), options.index(i)))
+            between = options[lo:hi + 1] if options.index(p) <= options.index(i) else options[lo:hi + 1][::-1]
+            out[r.parameter] = np.array(between)[np.minimum((u * len(between)).astype(int), len(between) - 1)]
+        else:
+            out[r.parameter] = np.full(np.shape(u), p)
+    return out
+
+
+def scaled_rank(values, baselines):
+    """0 = best (lowest) baseline, 1 = worst; linear between neighbours: rank = k + (v - b_k) / (b_k+1 - b_k).
+    Outside the baselines the nearest gap continues: below the best, (v - b_1) / (b_2 - b_1); above the worst,
+    the gap between the worst two. Then scaled with (rank - 1) / (N - 1) (ranks counted from 1)."""
+    b = np.sort(np.asarray(baselines, dtype=float))
+    n = len(b)
+    rank = np.interp(values, b, np.arange(n))
+    rank = np.where(values < b[0], (values - b[0]) / (b[1] - b[0]), rank)
+    rank = np.where(values > b[-1], (n - 1) + (values - b[-1]) / (b[-1] - b[-2]), rank)
+    return rank / (n - 1)
+
+
+bd.projects.set_current(s.BRIGHTWAY_PROJECT)
+ranges = pd.read_csv(s.SENSITIVITY_RANGES)
+functions, materials = fs.load_tables()
+base_props = fs.material_properties(materials)
+kg_table = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2a_kg_per_function.csv")
+s.SENSITIVITY_FOLDER.mkdir(parents=True, exist_ok=True)
+
+for scenario in SCENARIOS:
+    unit = pd.read_csv(s.PROCESSED_DATA / f"unit_impacts_total_{scenario}.csv").set_index("case_id")
+    unit.columns = [c.split(" [")[0] for c in unit.columns]
+    foregrounds = {c: fb.Foreground(s.foreground_database(c, scenario)) for c in s.ANALYSED_FUNCTIONS.values()}
+    h, categories = fb.background_unit_impacts(list(foregrounds.values()))
+    rows_out, baseline_rows = [], []
+    for fid, case in s.ANALYSED_FUNCTIONS.items():
+        fg = foregrounds[case]
+        frows = functions[functions.function_id == fid]
+        ok = kg_table[(kg_table.function_id == fid) & (kg_table.status == "ok")].set_index("case_id")
+        baselines = [c for c in ok.index if c.startswith("baseline_")]
+        base_values = {c: ok.kg_per_fu[c] * unit.loc[c, categories].to_numpy(float) for c in baselines}
+        for k, cat in enumerate(categories):                                     # baseline positions, for 4d
+            vals = np.array([base_values[c][k] for c in baselines])
+            for c, v in zip(baselines, vals):
+                baseline_rows.append({"function_id": fid, "impact_category": cat, "case_id": c, "value": v,
+                                      "scaled_rank": float(scaled_rank(np.array([v]), vals)[0])})
+        material = materials[materials.lci_file == f"{case}.xlsx"].material_id.iloc[0]
+
+        r = ranges[(ranges.case == case) & (ranges.scale != "fixed")]
+        levers = r.groupby("lever").group.first()
+        rng = np.random.default_rng(SEED)
+        U = rng.uniform(0, 1, (N_DRAWS, len(levers)))
+        settings = {"prototype": np.zeros((1, len(levers))), "all paths open": U}
+        for g in GROUPS:
+            Ug = U.copy()
+            Ug[:, (levers == g).to_numpy()] = 1
+            settings[f"{g} secured"] = Ug
+        settings["all secured"] = np.ones((1, len(levers)))
+
+        for name, Us in settings.items():
+            n = len(Us)
+            values = {}
+            for j, lever in enumerate(levers.index):
+                values.update(lever_values(r[r.lever == lever], Us[:, j]))
+            lci_draws = {p: v for p, v in values.items() if p in {q.name for q in fg.params}}
+            per_kg = fg.impacts_per_kg(lci_draws, n, h)                           # [n, categories]
+            props = dict(base_props[material])
+            for p in SIZING_PROPERTIES & set(props):
+                props[p] = props[p] * values.get("property_factor", np.ones(n))
+            kg, _ = fs.kg_per_function(frows, props)
+            kg = np.broadcast_to(kg, (n,)) * values.get("material_use_factor", np.ones(n))
+            per_fu = kg[:, None] * per_kg
+            for k, cat in enumerate(categories):
+                rank = scaled_rank(per_fu[:, k], [base_values[c][k] for c in baselines])
+                rows_out.append(pd.DataFrame({"function_id": fid, "case_id": case, "setting": name,
+                                              "draw": range(n), "impact_category": cat, "kg_per_fu": kg,
+                                              "value": per_fu[:, k], "scaled_rank": rank}))
+        # check: the prototype point equals component 1 × the kg of step 2a
+        proto = per_kg_proto = fg.impacts_per_kg({}, 1, h)[0]
+        ref = unit.loc[case, categories].to_numpy(float)
+        worst = np.max(np.abs(proto - ref) / np.maximum(np.abs(ref), 1e-12 * np.abs(ref).max()))
+        print(f"{scenario} {fid} {case}: {len(levers)} levers, {len(baselines)} baselines; "
+              f"prototype vs component 1: largest relative difference {worst:.1e}")
+
+    table = pd.concat(rows_out)
+    pd.DataFrame(baseline_rows).to_csv(s.SENSITIVITY_FOLDER / f"4b_baselines_{scenario}.csv", index=False)
+    out = s.SENSITIVITY_FOLDER / f"4b_sensitivity_draws_{scenario}.csv"
+    table.to_csv(out, index=False)
+    print(f"Saved {out}")
+
+    # %% Look at the result: median scaled rank per setting, headline category
+    h_ = table[table.impact_category == s.HEADLINE_CATEGORY]
+    print(h_.groupby(["function_id", "setting"], sort=False).scaled_rank.median().unstack().round(2).to_string())

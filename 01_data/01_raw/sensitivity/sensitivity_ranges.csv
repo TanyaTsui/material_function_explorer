@@ -1,0 +1,144 @@
+case,parameter,lives_in,group,lever,prototype,improved,scale,options,unit,source,note
+raw_biopol,milling_weight_kg,LCI,manufacturing,milling scale-up,160.0,1500.0,log,,kg,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,milling_power_kW,LCI,manufacturing,milling scale-up,2.0,30.0,log,,kW,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,milling_rate_kg_h,LCI,manufacturing,milling scale-up,3.0,1000.0,log,,kg/hr,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,milling_life_h,LCI,manufacturing,milling scale-up,5000.0,30000.0,log,,hrs,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,milling_yield_pct,LCI,manufacturing,milling scale-up,95.0,100.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_biopol,bark_pct,LCI,design,,0.0,0.0,fixed,,% of filler mass,,not used by the prototype recipe (0 %); kept as a parameter of the recipe formulas
+raw_biopol,wood_flour_pct,LCI,design,recipe,66.66666666666667,50.0,linear,,% of filler mass,dummy,
+raw_biopol,cellulose_pct,LCI,design,,0.0,0.0,fixed,,% of filler mass,,not used by the prototype recipe (0 %); kept as a parameter of the recipe formulas
+raw_biopol,hemp_dust_pct,LCI,design,,0.0,0.0,fixed,,% of filler mass,,not used by the prototype recipe (0 %); kept as a parameter of the recipe formulas
+raw_biopol,seagrass_pct,LCI,design,recipe,33.33333333333334,50.0,linear,,% of filler mass,dummy,
+raw_biopol,cotton_pct,LCI,design,,0.0,0.0,fixed,,% of filler mass,,not used by the prototype recipe (0 %); kept as a parameter of the recipe formulas
+raw_biopol,collection_km,LCI,location,collection distance,50.0,25.0,linear,,km,dummy: half the distance,
+raw_biopol,mixing_weight_kg,LCI,manufacturing,mixing scale-up,120.0,1000.0,log,,kg,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,mixing_power_kW,LCI,manufacturing,mixing scale-up,1.5,11.0,log,,kW,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,mixing_rate_kg_h,LCI,manufacturing,mixing scale-up,10.0,1000.0,log,,kg/hr,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,mixing_life_h,LCI,manufacturing,mixing scale-up,5000.0,30000.0,log,,hrs,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,mixing_yield_pct,LCI,manufacturing,mixing scale-up,95.0,100.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_biopol,pea_protein_pct,LCI,design,recipe,11.8,9.44,linear,,% of wet paste,dummy,
+raw_biopol,glycerol_pct,LCI,design,,3.0,3.0,fixed,,% of wet paste,,not varied (dummy set-up)
+raw_biopol,water_pct,LCI,design,,65.2,65.2,fixed,,% of wet paste,,not varied (dummy set-up)
+raw_biopol,xanthan_gum_pct,LCI,design,,0.1,0.1,fixed,,% of wet paste,,not varied (dummy set-up)
+raw_biopol,x_3d_printing_weight_kg,LCI,manufacturing,x_3d_printing scale-up,650.0,700.0,log,,kg,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,x_3d_printing_power_kW,LCI,manufacturing,x_3d_printing scale-up,2.0,2.5,log,,kW,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,x_3d_printing_rate_kg_h,LCI,manufacturing,x_3d_printing scale-up,5.0,30.0,log,,kg/hr,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,x_3d_printing_life_h,LCI,manufacturing,x_3d_printing scale-up,10000.0,36000.0,log,,hrs,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,x_3d_printing_yield_pct,LCI,manufacturing,x_3d_printing scale-up,90.0,95.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_biopol,baking_weight_kg,LCI,manufacturing,baking scale-up,252.0,3000.0,log,,kg,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,baking_power_kW,LCI,manufacturing,baking scale-up,4.0,30.0,log,,kW,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,baking_rate_kg_h,LCI,manufacturing,baking scale-up,5.0,60.0,log,,kg/hr,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,baking_life_h,LCI,manufacturing,baking scale-up,10000.0,40000.0,log,,hrs,scaled-up sheet (v19 scale-up assumptions),
+raw_biopol,baking_yield_pct,LCI,manufacturing,baking scale-up,100.0,100.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_biopol,a4_km,LCI,location,A4 transport distance,150.0,50.0,linear,,km,dummy: a third of the distance,
+raw_biopol,c2_km_landfill,LCI,location,C2 and collection distances,50.0,25.0,linear,,km,dummy: half the distance,
+raw_biopol,c2_km_incineration,LCI,location,C2 and collection distances,100.0,50.0,linear,,km,dummy: half the distance,
+raw_biopol,c2_km_recycling,LCI,location,C2 and collection distances,50.0,25.0,linear,,km,dummy: half the distance,
+raw_biopol,c2_km_reuse,LCI,location,C2 and collection distances,50.0,25.0,linear,,km,dummy: half the distance,
+raw_biopol,eol_pct_landfill,LCI,circularity,end-of-life routes,5.0,0.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_biopol,eol_pct_incineration,LCI,circularity,end-of-life routes,95.0,80.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_biopol,eol_pct_recycling,LCI,circularity,end-of-life routes,0.0,15.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_biopol,eol_pct_reuse,LCI,circularity,end-of-life routes,0.0,5.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_biopol,grid,LCI,location,electricity grid,3.0,1.0,categorical,1;2;3;4;5,-,"dummy shortlist: 1 NO, 2 FR, 3 NL, 4 DE, 5 PL; improved = NO",to replace by a shortlist from the ecoinvent ranking (rank_electricity_grids.py)
+raw_biopol,material_use_factor,function-material map,design,material savings,1.0,0.8,linear,,x kg per function,dummy,
+raw_biopol,property_factor,function-material map,material performance,material performance,1.0,1.3,linear,,x strength and stiffness,dummy,
+raw_biopol,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,
+raw_cfw,offline_impregnation_weight_kg,LCI,manufacturing,offline_impregnation scale-up,100.0,150.0,log,,kg,dummy: x1.5 (no scale-up data for this step),
+raw_cfw,offline_impregnation_power_kW,LCI,manufacturing,offline_impregnation scale-up,0.0003,0.00045,log,,kW,dummy: x1.5 (no scale-up data for this step),
+raw_cfw,offline_impregnation_rate_kg_h,LCI,manufacturing,offline_impregnation scale-up,2.5,5.0,log,,kg/hr,dummy: x2.0 (no scale-up data for this step),
+raw_cfw,offline_impregnation_life_h,LCI,manufacturing,offline_impregnation scale-up,20000.0,30000.0,log,,hrs,dummy: x1.5 (no scale-up data for this step),
+raw_cfw,offline_impregnation_yield_pct,LCI,manufacturing,offline_impregnation scale-up,100.0,100.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_cfw,flax_fiber_share_pct,LCI,design,fibre share,40.0,50.0,linear,,% of input mass,dummy,
+raw_cfw,fiber_glue_epoxy_resin_share_pct,LCI,design,fibre share,60.0,50.0,linear,,% of input mass,dummy,
+raw_cfw,in_line_sensing_weight_kg,LCI,manufacturing,in_line_sensing scale-up,1.0,5.0,log,,kg,scaled-up sheet (v19 scale-up assumptions),
+raw_cfw,in_line_sensing_power_kW,LCI,manufacturing,in_line_sensing scale-up,0.005,0.03,log,,kW,scaled-up sheet (v19 scale-up assumptions),
+raw_cfw,in_line_sensing_rate_kg_h,LCI,manufacturing,in_line_sensing scale-up,4.32,10.3,log,,kg/hr,scaled-up sheet (v19 scale-up assumptions),
+raw_cfw,in_line_sensing_life_h,LCI,manufacturing,in_line_sensing scale-up,10000.0,25000.0,log,,hrs,scaled-up sheet (v19 scale-up assumptions),
+raw_cfw,in_line_sensing_yield_pct,LCI,manufacturing,in_line_sensing scale-up,100.0,100.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_cfw,coreless_filament_winding_weight_kg,LCI,manufacturing,coreless_filament_winding scale-up,1150.0,1725.0,log,,kg,dummy: x1.5 (no scale-up data for this step),
+raw_cfw,coreless_filament_winding_power_kW,LCI,manufacturing,coreless_filament_winding scale-up,0.67,1.005,log,,kW,dummy: x1.5 (no scale-up data for this step),
+raw_cfw,coreless_filament_winding_rate_kg_h,LCI,manufacturing,coreless_filament_winding scale-up,4.32,8.64,log,,kg/hr,dummy: x2.0 (no scale-up data for this step),
+raw_cfw,coreless_filament_winding_life_h,LCI,manufacturing,coreless_filament_winding scale-up,36000.0,54000.0,log,,hrs,dummy: x1.5 (no scale-up data for this step),
+raw_cfw,coreless_filament_winding_yield_pct,LCI,manufacturing,coreless_filament_winding scale-up,95.0,100.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_cfw,curing_weight_kg,LCI,manufacturing,curing scale-up,3000.0,4500.0,log,,kg,dummy: x1.5 (no scale-up data for this step),
+raw_cfw,curing_power_kW,LCI,manufacturing,curing scale-up,0.61,0.915,log,,kW,dummy: x1.5 (no scale-up data for this step),
+raw_cfw,curing_rate_kg_h,LCI,manufacturing,curing scale-up,1.4,2.8,log,,kg/hr,dummy: x2.0 (no scale-up data for this step),
+raw_cfw,curing_life_h,LCI,manufacturing,curing scale-up,30000.0,45000.0,log,,hrs,dummy: x1.5 (no scale-up data for this step),
+raw_cfw,curing_yield_pct,LCI,manufacturing,curing scale-up,100.0,100.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_cfw,a4_km,LCI,location,A4 transport distance,150.0,50.0,linear,,km,dummy: a third of the distance,
+raw_cfw,c2_km_landfill,LCI,location,C2 and collection distances,50.0,25.0,linear,,km,dummy: half the distance,
+raw_cfw,c2_km_incineration,LCI,location,C2 and collection distances,100.0,50.0,linear,,km,dummy: half the distance,
+raw_cfw,c2_km_recycling,LCI,location,C2 and collection distances,50.0,25.0,linear,,km,dummy: half the distance,
+raw_cfw,c2_km_reuse,LCI,location,C2 and collection distances,50.0,25.0,linear,,km,dummy: half the distance,
+raw_cfw,eol_pct_landfill,LCI,circularity,end-of-life routes,0.0,0.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_cfw,eol_pct_incineration,LCI,circularity,end-of-life routes,100.0,85.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_cfw,eol_pct_recycling,LCI,circularity,end-of-life routes,0.0,15.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_cfw,eol_pct_reuse,LCI,circularity,end-of-life routes,0.0,5.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_cfw,grid,LCI,location,electricity grid,3.0,1.0,categorical,1;2;3;4;5,-,"dummy shortlist: 1 NO, 2 FR, 3 NL, 4 DE, 5 PL; improved = NO",to replace by a shortlist from the ecoinvent ranking (rank_electricity_grids.py)
+raw_cfw,material_use_factor,function-material map,design,material savings,1.0,0.8,linear,,x kg per function,dummy,
+raw_cfw,property_factor,function-material map,material performance,material performance,1.0,1.3,linear,,x strength and stiffness,dummy,
+raw_cfw,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,
+raw_knit,carding_roving_weight_kg,LCI,manufacturing,carding_roving scale-up,3000.0,4500.0,log,,kg,dummy: x1.5 (no scale-up data for this step),
+raw_knit,carding_roving_power_kW,LCI,manufacturing,carding_roving scale-up,12.0,18.0,log,,kW,dummy: x1.5 (no scale-up data for this step),
+raw_knit,carding_roving_rate_kg_h,LCI,manufacturing,carding_roving scale-up,15.0,30.0,log,,kg/hr,dummy: x2.0 (no scale-up data for this step),
+raw_knit,carding_roving_life_h,LCI,manufacturing,carding_roving scale-up,50000.0,75000.0,log,,hrs,dummy: x1.5 (no scale-up data for this step),
+raw_knit,carding_roving_yield_pct,LCI,manufacturing,carding_roving scale-up,85.0,90.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_knit,hemp_fiber_share_pct,LCI,design,,100.0,100.0,fixed,,% of input mass,,not varied (dummy set-up)
+raw_knit,spinning_weight_kg,LCI,manufacturing,spinning scale-up,1500.0,2250.0,log,,kg,dummy: x1.5 (no scale-up data for this step),
+raw_knit,spinning_power_kW,LCI,manufacturing,spinning scale-up,5.0,7.5,log,,kW,dummy: x1.5 (no scale-up data for this step),
+raw_knit,spinning_rate_kg_h,LCI,manufacturing,spinning scale-up,6.0,12.0,log,,kg/hr,dummy: x2.0 (no scale-up data for this step),
+raw_knit,spinning_life_h,LCI,manufacturing,spinning scale-up,50000.0,75000.0,log,,hrs,dummy: x1.5 (no scale-up data for this step),
+raw_knit,spinning_yield_pct,LCI,manufacturing,spinning scale-up,95.0,100.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_knit,cnc_knitting_weight_kg,LCI,manufacturing,cnc_knitting scale-up,1200.0,1900.0,log,,kg,scaled-up sheet (v19 scale-up assumptions),
+raw_knit,cnc_knitting_power_kW,LCI,manufacturing,cnc_knitting scale-up,2.0,3.0,log,,kW,scaled-up sheet (v19 scale-up assumptions),
+raw_knit,cnc_knitting_rate_kg_h,LCI,manufacturing,cnc_knitting scale-up,1.5,5.0,log,,kg/hr,scaled-up sheet (v19 scale-up assumptions),
+raw_knit,cnc_knitting_life_h,LCI,manufacturing,cnc_knitting scale-up,15000.0,50000.0,log,,hrs,scaled-up sheet (v19 scale-up assumptions),
+raw_knit,cnc_knitting_yield_pct,LCI,manufacturing,cnc_knitting scale-up,95.0,100.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_knit,a4_km,LCI,location,A4 transport distance,150.0,50.0,linear,,km,dummy: a third of the distance,
+raw_knit,c2_km_landfill,LCI,location,C2 and collection distances,50.0,25.0,linear,,km,dummy: half the distance,
+raw_knit,c2_km_incineration,LCI,location,C2 and collection distances,100.0,50.0,linear,,km,dummy: half the distance,
+raw_knit,c2_km_recycling,LCI,location,C2 and collection distances,50.0,25.0,linear,,km,dummy: half the distance,
+raw_knit,c2_km_reuse,LCI,location,C2 and collection distances,50.0,25.0,linear,,km,dummy: half the distance,
+raw_knit,eol_pct_landfill,LCI,circularity,end-of-life routes,5.0,0.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_knit,eol_pct_incineration,LCI,circularity,end-of-life routes,95.0,80.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_knit,eol_pct_recycling,LCI,circularity,end-of-life routes,0.0,15.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_knit,eol_pct_reuse,LCI,circularity,end-of-life routes,0.0,5.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_knit,grid,LCI,location,electricity grid,3.0,1.0,categorical,1;2;3;4;5,-,"dummy shortlist: 1 NO, 2 FR, 3 NL, 4 DE, 5 PL; improved = NO",to replace by a shortlist from the ecoinvent ranking (rank_electricity_grids.py)
+raw_knit,material_use_factor,function-material map,design,material savings,1.0,0.8,linear,,x kg per function,dummy,
+raw_knit,property_factor,function-material map,material performance,material performance,1.0,1.3,linear,,x strength and stiffness,dummy,
+raw_knit,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,
+raw_timber,ct_scanning_weight_kg,LCI,manufacturing,ct_scanning scale-up,2500.0,10000.0,log,,kg,scaled-up sheet (v19 scale-up assumptions),
+raw_timber,ct_scanning_power_kW,LCI,manufacturing,ct_scanning scale-up,10.0,50.0,log,,kW,scaled-up sheet (v19 scale-up assumptions),
+raw_timber,ct_scanning_rate_kg_h,LCI,manufacturing,ct_scanning scale-up,940.0,10000.0,log,,kg/hr,scaled-up sheet (v19 scale-up assumptions),
+raw_timber,ct_scanning_life_h,LCI,manufacturing,ct_scanning scale-up,20000.0,60000.0,log,,hrs,scaled-up sheet (v19 scale-up assumptions),
+raw_timber,ct_scanning_yield_pct,LCI,manufacturing,ct_scanning scale-up,100.0,100.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_timber,soft_wood_recycled_share_pct,LCI,design,reuse rate,99.0,100.0,linear,,% of input mass,dummy,
+raw_timber,soft_wood_virgin_share_pct,LCI,design,reuse rate,1.0,0.0,linear,,% of input mass,dummy,
+raw_timber,x_3d_scanning_weight_kg,LCI,manufacturing,x_3d_scanning scale-up,1050.0,1575.0,log,,kg,dummy: x1.5 (no scale-up data for this step),
+raw_timber,x_3d_scanning_power_kW,LCI,manufacturing,x_3d_scanning scale-up,1.5,2.25,log,,kW,dummy: x1.5 (no scale-up data for this step),
+raw_timber,x_3d_scanning_rate_kg_h,LCI,manufacturing,x_3d_scanning scale-up,360.0,1450.0,log,,kg/hr,scaled-up sheet (v19 scale-up assumptions),
+raw_timber,x_3d_scanning_life_h,LCI,manufacturing,x_3d_scanning scale-up,36000.0,54000.0,log,,hrs,dummy: x1.5 (no scale-up data for this step),
+raw_timber,x_3d_scanning_yield_pct,LCI,manufacturing,x_3d_scanning scale-up,100.0,100.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_timber,planing_weight_kg,LCI,manufacturing,planing scale-up,1200.0,4100.0,log,,kg,scaled-up sheet (v19 scale-up assumptions),
+raw_timber,planing_power_kW,LCI,manufacturing,planing scale-up,4.0,30.0,log,,kW,scaled-up sheet (v19 scale-up assumptions),
+raw_timber,planing_rate_kg_h,LCI,manufacturing,planing scale-up,170.0,2680.0,log,,kg/hr,scaled-up sheet (v19 scale-up assumptions),
+raw_timber,planing_life_h,LCI,manufacturing,planing scale-up,30000.0,60000.0,log,,hrs,scaled-up sheet (v19 scale-up assumptions),
+raw_timber,planing_yield_pct,LCI,manufacturing,planing scale-up,80.0,85.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_timber,dowel_milling_weight_kg,LCI,manufacturing,dowel_milling scale-up,1100.0,24000.0,log,,kg,scaled-up sheet (v19 scale-up assumptions),
+raw_timber,dowel_milling_power_kW,LCI,manufacturing,dowel_milling scale-up,1.5,15.0,log,,kW,scaled-up sheet (v19 scale-up assumptions),
+raw_timber,dowel_milling_rate_kg_h,LCI,manufacturing,dowel_milling scale-up,410.0,2050.0,log,,kg/hr,scaled-up sheet (v19 scale-up assumptions),
+raw_timber,dowel_milling_life_h,LCI,manufacturing,dowel_milling scale-up,36000.0,60000.0,log,,hrs,scaled-up sheet (v19 scale-up assumptions),
+raw_timber,dowel_milling_yield_pct,LCI,manufacturing,dowel_milling scale-up,99.0,100.0,linear,,%,"dummy: +5 percentage points, at most 100",
+raw_timber,a4_km,LCI,location,A4 transport distance,150.0,50.0,linear,,km,dummy: a third of the distance,
+raw_timber,c2_km_landfill,LCI,location,C2 and collection distances,50.0,25.0,linear,,km,dummy: half the distance,
+raw_timber,c2_km_incineration,LCI,location,C2 and collection distances,100.0,50.0,linear,,km,dummy: half the distance,
+raw_timber,c2_km_recycling,LCI,location,C2 and collection distances,50.0,25.0,linear,,km,dummy: half the distance,
+raw_timber,c2_km_reuse,LCI,location,C2 and collection distances,50.0,25.0,linear,,km,dummy: half the distance,
+raw_timber,eol_pct_landfill,LCI,circularity,end-of-life routes,5.0,0.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_timber,eol_pct_incineration,LCI,circularity,end-of-life routes,80.0,65.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_timber,eol_pct_recycling,LCI,circularity,end-of-life routes,10.0,25.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_timber,eol_pct_reuse,LCI,circularity,end-of-life routes,5.0,10.0,linear,,%,"dummy: more recycling and reuse, less incineration and landfill",normalised to 100 % in the formulas
+raw_timber,grid,LCI,location,electricity grid,3.0,1.0,categorical,1;2;3;4;5,-,"dummy shortlist: 1 NO, 2 FR, 3 NL, 4 DE, 5 PL; improved = NO",to replace by a shortlist from the ecoinvent ranking (rank_electricity_grids.py)
+raw_timber,material_use_factor,function-material map,design,material savings,1.0,0.8,linear,,x kg per function,dummy,
+raw_timber,property_factor,function-material map,material performance,material performance,1.0,1.3,linear,,x strength and stiffness,dummy,
+raw_timber,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,

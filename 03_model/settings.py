@@ -53,3 +53,26 @@ MODULE_D = "D"
 
 # All rows of the unit impact tables, in the order they are shown.
 ALL_MODULES = ["A1–A3", CFF_RECYCLED_CONTENT, "A4", "A5", "C1", "C2", "C3–C4", MODULE_D]
+
+# ── Component 2: function–material map ─────────────────────────────────────────────────────────────────────────────
+FUNCTION_MAP_INPUTS = RAW_DATA / "function_material_map"     # functions.csv, archetypes.csv, materials.csv
+FUNCTION_MAP_FOLDER = PROCESSED_DATA / "function_material_map"
+
+# ── Components 3 and 4: uncertainty and sensitivity analysis ───────────────────────────────────────────────────────
+SENSITIVITY_RANGES = RAW_DATA / "sensitivity" / "sensitivity_ranges.csv"   # one row per lever parameter and RAW case
+UNCERTAINTY_FOLDER = PROCESSED_DATA / "uncertainty_analysis"
+SENSITIVITY_FOLDER = PROCESSED_DATA / "sensitivity_analysis"
+RAW_CASES = ["raw_biopol", "raw_cfw", "raw_knit", "raw_timber"]
+
+# The functions analysed in components 3 and 4, each with the RAW case it is analysed for. Test run (27 Nov 2026):
+# one stand-in function per RAW case; replace with the functions each RAW product is meant for.
+ANALYSED_FUNCTIONS = {"F01": "raw_timber", "F03": "raw_cfw", "F06": "raw_biopol", "F19": "raw_knit"}
+HEADLINE_CATEGORY = "climate change"     # the impact category shown in the figures
+
+# Figures: RAW in the first categorical colour, baselines in grey; text in the text inks.
+COLOUR_RAW = "#257de0"
+COLOUR_BASELINE = "#8c8c8c"
+COLOUR_TEXT = "#191919"
+COLOUR_TEXT_SECONDARY = "#666666"
+FIGURES_FOLDER = RESULTS_FOLDER / "figures"
+TABLES_FOLDER = RESULTS_FOLDER / "tables"
