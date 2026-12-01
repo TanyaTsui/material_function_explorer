@@ -8,8 +8,9 @@ Per draw:  impact per function = kg per function × life-cycle factor × impact 
                       that have one is triangular(low, typical, high) from materials.csv. A scaled-up RAW variant is
                       repaired, its repaired share triangular(5 %, 10 %, 25 %); everything else is replaced.
   impact per kg       the draw of step 3b: modules A–C, and module D separately
-Compared per function (settings.ANALYSED_FUNCTIONS): the baselines and both RAW variants (prototype and scaled-up) that
-pass the function's screens (step 2a). All draws are paired: the same background, property and service-life draws.
+Compared per function (settings.analysed_pairs(): every function in which a RAW product passes the screens of step 2a):
+the baselines and every RAW product (prototype and scaled-up) that pass. All draws are paired: the same background,
+property and service-life draws.
 
 Per function, case and impact category:
   value, value_lower_95, value_upper_95                          modules A–C (the headline, as in step 2b):
@@ -23,7 +24,7 @@ The stored-carbon indicator of step 2b is not sampled.
 Check: the deterministic values (kg of step 2a × life-cycle factor × unit impacts of component 1) must equal the tables
 of step 2b; the script stops if they don't.
 
-Writes 01_data/02_processed/uncertainty_analysis/3c_function_draws_<scenario>.csv   (A–C, draw by draw, for 3d)
+Writes 01_data/02_processed/uncertainty_analysis/3c_function_draws_<scenario>.csv   (headline category, A–C, draw by draw)
        04_results/tables/uncertainty_<scenario>.csv
 Usage: python 3c_function_uncertainty.py [scenario ...]     (default: settings.ANALYSIS_SCENARIOS)
 """
@@ -101,14 +102,12 @@ for scenario in SCENARIOS:
     repair = sl.repair_share_draws(n, rng)
 
     draw_frames, summary, worst = [], [], 0.0
-    for fid, raw_case in s.ANALYSED_FUNCTIONS.items():
+    pairs = s.analysed_pairs()
+    for fid in dict.fromkeys(f for f, _ in pairs):                              # each function once, in order
         frows = functions[functions.function_id == fid]
         T = float(frows.required_service_life_yr.iloc[0])
         ok = kg_table[(kg_table.function_id == fid) & (kg_table.status == "ok")].set_index("case_id")
-        if raw_case not in ok.index:
-            print(f"{fid}: {raw_case} does not pass the screens of this function; skipped")
-            continue
-        raws = [raw_case, raw_case + s.SCALED_UP]
+        raws = [v for c in (r for f, r in pairs if f == fid) for v in (c, c + s.SCALED_UP)]
         cases = [c for c in ok.index if c.startswith("baseline_")] + raws
 
         ac_draws, incl_draws, rows = {}, {}, []
@@ -140,7 +139,7 @@ for scenario in SCENARIOS:
                              "value": v_ac[k], "value_lower_95": lo[k], "value_upper_95": hi[k],
                              "value_incl_D": v_incl[k], "value_incl_D_lower_95": lo_d[k],
                              "value_incl_D_upper_95": hi_d[k]})
-            frame = pd.DataFrame(ac_draws[case], columns=categories)
+            frame = pd.DataFrame({s.HEADLINE_CATEGORY: ac_draws[case][:, categories.index(s.HEADLINE_CATEGORY)]})
             frame.insert(0, "life_cycle_factor", factor)
             frame.insert(0, "kg_per_fu", kg)
             frame.insert(0, "draw", range(n))
@@ -152,6 +151,8 @@ for scenario in SCENARIOS:
         rows = pd.DataFrame(rows)
         for k, cat in enumerate(categories):
             b = rows[(rows.impact_category == cat) & (rows.group == "baseline")]
+            if b.empty:                                                      # no baseline passes this function
+                continue
             best = b.loc[b.value.idxmin(), "case_id"]
             for case in raws:
                 i = (rows.impact_category == cat) & (rows.case_id == case)

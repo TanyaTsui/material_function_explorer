@@ -261,7 +261,7 @@ F04-A,Load-bearing wall · residential (A),Structural,residential,wall,50,steel,
 F04-A,Load-bearing wall · residential (A),Structural,residential,wall,50,aluminium,baseline_aluminium_extrusion,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F04-A,Load-bearing wall · residential (A),Structural,residential,wall,50,concrete_non_structural,baseline_concrete_non_structural,baseline,ok,261.1111111111111,255.55555555555554,266.66666666666663,slenderness,,
 F04-A,Load-bearing wall · residential (A),Structural,residential,wall,50,concrete_reinforced_structural,baseline_concrete_reinforced_structural,baseline,ok,270.0,264.44444444444446,275.55555555555554,slenderness,,
-F04-A,Load-bearing wall · residential (A),Structural,residential,wall,50,clay_brick,baseline_clay_brick_masonry,baseline,ok,200.0,177.77777777777777,222.2222222222222,slenderness,,
+F04-A,Load-bearing wall · residential (A),Structural,residential,wall,50,clay_brick,baseline_clay_brick_masonry,baseline,ok,197.2222222222222,182.2222222222222,212.2222222222222,slenderness,,
 F04-A,Load-bearing wall · residential (A),Structural,residential,wall,50,aac,baseline_aac,baseline,ok,50.0,33.33333333333333,66.66666666666666,slenderness,,
 F04-A,Load-bearing wall · residential (A),Structural,residential,wall,50,gypsum_board,baseline_gypsum_board,baseline,ok,91.1111111111111,80.0,102.22222222222221,slenderness,,
 F04-A,Load-bearing wall · residential (A),Structural,residential,wall,50,fibre_cement,baseline_fibre_cement,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
@@ -288,7 +288,7 @@ F04-B,Load-bearing wall · office (B),Structural,office,wall,50,steel,baseline_s
 F04-B,Load-bearing wall · office (B),Structural,office,wall,50,aluminium,baseline_aluminium_extrusion,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F04-B,Load-bearing wall · office (B),Structural,office,wall,50,concrete_non_structural,baseline_concrete_non_structural,baseline,ok,348.14814814814815,340.7407407407407,355.55555555555554,slenderness,,
 F04-B,Load-bearing wall · office (B),Structural,office,wall,50,concrete_reinforced_structural,baseline_concrete_reinforced_structural,baseline,ok,360.0,352.59259259259255,367.4074074074074,slenderness,,
-F04-B,Load-bearing wall · office (B),Structural,office,wall,50,clay_brick,baseline_clay_brick_masonry,baseline,ok,266.66666666666663,237.037037037037,296.2962962962963,slenderness,,
+F04-B,Load-bearing wall · office (B),Structural,office,wall,50,clay_brick,baseline_clay_brick_masonry,baseline,ok,262.96296296296293,242.96296296296296,282.96296296296293,slenderness,,
 F04-B,Load-bearing wall · office (B),Structural,office,wall,50,aac,baseline_aac,baseline,ok,66.66666666666666,44.44444444444444,88.88888888888889,slenderness,,
 F04-B,Load-bearing wall · office (B),Structural,office,wall,50,gypsum_board,baseline_gypsum_board,baseline,ok,121.48148148148148,106.66666666666666,136.29629629629628,slenderness,,
 F04-B,Load-bearing wall · office (B),Structural,office,wall,50,fibre_cement,baseline_fibre_cement,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
@@ -315,7 +315,7 @@ F04-C,Load-bearing wall · public (C3),Structural,public,wall,50,steel,baseline_
 F04-C,Load-bearing wall · public (C3),Structural,public,wall,50,aluminium,baseline_aluminium_extrusion,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F04-C,Load-bearing wall · public (C3),Structural,public,wall,50,concrete_non_structural,baseline_concrete_non_structural,baseline,ok,348.14814814814815,340.7407407407407,355.55555555555554,slenderness,,
 F04-C,Load-bearing wall · public (C3),Structural,public,wall,50,concrete_reinforced_structural,baseline_concrete_reinforced_structural,baseline,ok,360.0,352.59259259259255,367.4074074074074,slenderness,,
-F04-C,Load-bearing wall · public (C3),Structural,public,wall,50,clay_brick,baseline_clay_brick_masonry,baseline,ok,266.66666666666663,237.037037037037,296.2962962962963,slenderness,,
+F04-C,Load-bearing wall · public (C3),Structural,public,wall,50,clay_brick,baseline_clay_brick_masonry,baseline,ok,262.96296296296293,242.96296296296296,282.96296296296293,slenderness,,
 F04-C,Load-bearing wall · public (C3),Structural,public,wall,50,aac,baseline_aac,baseline,ok,66.66666666666666,44.44444444444444,88.88888888888889,slenderness,,
 F04-C,Load-bearing wall · public (C3),Structural,public,wall,50,gypsum_board,baseline_gypsum_board,baseline,ok,121.48148148148148,106.66666666666666,136.29629629629628,slenderness,,
 F04-C,Load-bearing wall · public (C3),Structural,public,wall,50,fibre_cement,baseline_fibre_cement,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
@@ -326,7 +326,7 @@ F04-C,Load-bearing wall · public (C3),Structural,public,wall,50,knit,raw_knit,r
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,sawn_softwood,baseline_sawn_softwood,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,glulam,baseline_glulam,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
-F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,clt,baseline_clt,baseline,ok,56.0,56.0,56.0,sound insulation (mass law),,
+F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,clt,baseline_clt,baseline,ok,71.0,71.0,71.0,sound insulation (mass law),,
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,bamboo_eng,baseline_engineered_bamboo,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,plywood,baseline_plywood,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,osb,baseline_osb3,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
@@ -335,25 +335,25 @@ F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wa
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,hemp_mat,baseline_hemp_fibre_mat,baseline,fails screen,,,,,"not used for walls (element-type columns of materials.csv); rigid member required (material is flexible); pieces ≤ 1.2 m, need ≥ 2.7 m",
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,mycelium,baseline_mycelium,baseline,fails screen,,,,,"pieces ≤ 1 m, need ≥ 2.7 m",
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,stone_wool,baseline_stone_wool,baseline,fails screen,,,,,"not used for walls (element-type columns of materials.csv); pieces ≤ 1.2 m, need ≥ 2.7 m",
-F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,hempcrete,baseline_hempcrete,baseline,ok,56.0,56.0,112.58330249197704,sound insulation (mass law),,stackable units
+F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,hempcrete,baseline_hempcrete,baseline,ok,71.0,71.0,112.58330249197704,sound insulation (mass law),,stackable units
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,cotton_canvas,baseline_cotton_canvas,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv); rigid member required (material is flexible),
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,pvc_polyester,baseline_pvc_coated_polyester,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv); rigid member required (material is flexible),
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,steel,baseline_structural_steel,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,aluminium,baseline_aluminium_extrusion,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,concrete_non_structural,baseline_concrete_non_structural,baseline,ok,235.0,230.0,240.0,slenderness,,
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,concrete_reinforced_structural,baseline_concrete_reinforced_structural,baseline,ok,243.0,238.0,248.0,slenderness,,
-F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,clay_brick,baseline_clay_brick_masonry,baseline,ok,197.1801207018598,160.0,346.4101615137755,horizontal line load,,stackable units
-F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,aac,baseline_aac,baseline,ok,56.0,56.0,60.0,sound insulation (mass law),,stackable units
+F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,clay_brick,baseline_clay_brick_masonry,baseline,ok,194.44150791433398,164.0,330.8217042456556,horizontal line load,,stackable units
+F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,aac,baseline_aac,baseline,ok,71.0,71.0,71.0,sound insulation (mass law),,stackable units
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,gypsum_board,baseline_gypsum_board,baseline,ok,82.0,72.0,92.0,slenderness,,
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,fibre_cement,baseline_fibre_cement,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
-F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,biopol,raw_biopol,raw,ok,56.0,56.0,56.0,sound insulation (mass law),,
-F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,timber,raw_timber,raw,ok,56.0,56.0,56.0,sound insulation (mass law),,
+F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,biopol,raw_biopol,raw,ok,71.0,71.0,71.0,sound insulation (mass law),,
+F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,timber,raw_timber,raw,ok,71.0,71.0,71.0,sound insulation (mass law),,
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,cfw,raw_cfw,raw,ok,130.0,130.0,130.0,slenderness,,
 F05-A,Interior partition wall · residential (A),Non-load-bearing,residential,wall,50,knit,raw_knit,raw,fails screen,,,,,rigid member required (material is flexible); does not carry compression; sigma_f = 0,
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,sawn_softwood,baseline_sawn_softwood,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,glulam,baseline_glulam,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
-F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,clt,baseline_clt,baseline,ok,100.0,100.0,100.0,sound insulation (mass law),,
+F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,clt,baseline_clt,baseline,ok,103.0,103.0,103.0,sound insulation (mass law),,
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,bamboo_eng,baseline_engineered_bamboo,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,plywood,baseline_plywood,baseline,fails screen,,,,,"not used for walls (element-type columns of materials.csv); pieces ≤ 3 m, need ≥ 3.7 m",
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,osb,baseline_osb3,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
@@ -362,25 +362,25 @@ F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,cork
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,hemp_mat,baseline_hemp_fibre_mat,baseline,fails screen,,,,,"not used for walls (element-type columns of materials.csv); rigid member required (material is flexible); pieces ≤ 1.2 m, need ≥ 3.7 m",
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,mycelium,baseline_mycelium,baseline,fails screen,,,,,"pieces ≤ 1 m, need ≥ 3.7 m",
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,stone_wool,baseline_stone_wool,baseline,fails screen,,,,,"not used for walls (element-type columns of materials.csv); pieces ≤ 1.2 m, need ≥ 3.7 m",
-F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,hempcrete,baseline_hempcrete,baseline,ok,100.0,100.0,124.1593352935676,sound insulation (mass law),,stackable units
+F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,hempcrete,baseline_hempcrete,baseline,ok,103.0,103.0,124.1593352935676,sound insulation (mass law),,stackable units
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,cotton_canvas,baseline_cotton_canvas,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv); rigid member required (material is flexible),
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,pvc_polyester,baseline_pvc_coated_polyester,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv); rigid member required (material is flexible),
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,steel,baseline_structural_steel,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,aluminium,baseline_aluminium_extrusion,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,concrete_non_structural,baseline_concrete_non_structural,baseline,ok,322.03703703703707,315.1851851851852,328.8888888888889,slenderness,,
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,concrete_reinforced_structural,baseline_concrete_reinforced_structural,baseline,ok,333.0,326.14814814814815,339.85185185185185,slenderness,,
-F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,clay_brick,baseline_clay_brick_masonry,baseline,ok,246.66666666666669,219.25925925925927,382.028723980208,slenderness,,stackable units
-F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,aac,baseline_aac,baseline,ok,100.0,100.0,100.0,sound insulation (mass law),,stackable units
+F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,clay_brick,baseline_clay_brick_masonry,baseline,ok,243.24074074074073,224.74074074074073,364.8374314010986,slenderness,,stackable units
+F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,aac,baseline_aac,baseline,ok,103.0,103.0,103.0,sound insulation (mass law),,stackable units
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,gypsum_board,baseline_gypsum_board,baseline,fails screen,,,,,"pieces ≤ 3 m, need ≥ 3.7 m",
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,fibre_cement,baseline_fibre_cement,baseline,fails screen,,,,,"not used for walls (element-type columns of materials.csv); pieces ≤ 3 m, need ≥ 3.7 m",
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,biopol,raw_biopol,raw,fails screen,,,,,"pieces ≤ 3 m, need ≥ 3.7 m",
-F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,timber,raw_timber,raw,ok,100.0,100.0,100.0,sound insulation (mass law),,
+F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,timber,raw_timber,raw,ok,103.0,103.0,103.0,sound insulation (mass law),,
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,cfw,raw_cfw,raw,ok,178.14814814814815,178.14814814814815,178.14814814814815,slenderness,,
 F05-B,Interior partition wall · office (B),Non-load-bearing,office,wall,15,knit,raw_knit,raw,fails screen,,,,,rigid member required (material is flexible); does not carry compression; sigma_f = 0,
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,sawn_softwood,baseline_sawn_softwood,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,sawn_hardwood,baseline_sawn_hardwood_oak,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,glulam,baseline_glulam,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
-F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,clt,baseline_clt,baseline,ok,178.0,178.0,178.0,sound insulation (mass law),,
+F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,clt,baseline_clt,baseline,ok,150.0,150.0,150.0,sound insulation (mass law),,
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,bamboo_eng,baseline_engineered_bamboo,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,plywood,baseline_plywood,baseline,fails screen,,,,,"not used for walls (element-type columns of materials.csv); pieces ≤ 3 m, need ≥ 3.7 m",
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,osb,baseline_osb3,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
@@ -389,19 +389,19 @@ F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,cor
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,hemp_mat,baseline_hemp_fibre_mat,baseline,fails screen,,,,,"not used for walls (element-type columns of materials.csv); rigid member required (material is flexible); pieces ≤ 1.2 m, need ≥ 3.7 m",
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,mycelium,baseline_mycelium,baseline,fails screen,,,,,"pieces ≤ 1 m, need ≥ 3.7 m",
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,stone_wool,baseline_stone_wool,baseline,fails screen,,,,,"not used for walls (element-type columns of materials.csv); pieces ≤ 1.2 m, need ≥ 3.7 m",
-F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,hempcrete,baseline_hempcrete,baseline,ok,178.0,178.0,178.0,sound insulation (mass law),,stackable units
+F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,hempcrete,baseline_hempcrete,baseline,ok,150.0,150.0,175.58781586739178,sound insulation (mass law),,stackable units
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,cotton_canvas,baseline_cotton_canvas,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv); rigid member required (material is flexible),
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,pvc_polyester,baseline_pvc_coated_polyester,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv); rigid member required (material is flexible),
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,steel,baseline_structural_steel,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,aluminium,baseline_aluminium_extrusion,baseline,fails screen,,,,,not used for walls (element-type columns of materials.csv),
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,concrete_non_structural,baseline_concrete_non_structural,baseline,ok,322.03703703703707,315.1851851851852,328.8888888888889,slenderness,,
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,concrete_reinforced_structural,baseline_concrete_reinforced_structural,baseline,ok,333.0,326.14814814814815,339.85185185185185,slenderness,,
-F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,clay_brick,baseline_clay_brick_masonry,baseline,ok,307.52719062380964,219.25925925925927,540.2702026688978,horizontal line load,,stackable units
-F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,aac,baseline_aac,baseline,ok,178.0,178.0,178.0,sound insulation (mass law),,stackable units
+F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,clay_brick,baseline_clay_brick_masonry,baseline,ok,303.2559796429234,224.74074074074073,515.9580435487974,horizontal line load,,stackable units
+F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,aac,baseline_aac,baseline,ok,150.0,150.0,150.0,sound insulation (mass law),,stackable units
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,gypsum_board,baseline_gypsum_board,baseline,fails screen,,,,,"pieces ≤ 3 m, need ≥ 3.7 m",
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,fibre_cement,baseline_fibre_cement,baseline,fails screen,,,,,"not used for walls (element-type columns of materials.csv); pieces ≤ 3 m, need ≥ 3.7 m",
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,biopol,raw_biopol,raw,fails screen,,,,,"pieces ≤ 3 m, need ≥ 3.7 m",
-F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,timber,raw_timber,raw,ok,178.0,178.0,178.0,sound insulation (mass law),,
+F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,timber,raw_timber,raw,ok,150.0,150.0,150.0,sound insulation (mass law),,
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,cfw,raw_cfw,raw,ok,178.14814814814815,178.14814814814815,178.14814814814815,slenderness,,
 F05-C,Interior partition wall · public (C3),Non-load-bearing,public,wall,30,knit,raw_knit,raw,fails screen,,,,,rigid member required (material is flexible); does not carry compression; sigma_f = 0,
 F06-25,Interior wall lining board · residential (25 yr),Decorative,residential,panel,25,sawn_softwood,baseline_sawn_softwood,baseline,ok,2.8893890489239555,2.42418578964323,3.4500000000000006,sag,,

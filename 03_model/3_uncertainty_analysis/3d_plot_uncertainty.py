@@ -1,5 +1,5 @@
 """
-Step 3d: one figure per analysed function: every candidate's impact per functional unit (headline category, modules
+Step 3d: one figure per analysed function (in 04_results/figures/uncertainty/): every candidate's impact per functional unit (headline category, modules
 A–C) with its 95 % interval, sorted from best to worst; the two RAW variants in colour (prototype dark, scaled-up
 light), with the share of paired draws in which each beats the best baseline.
 
@@ -26,7 +26,8 @@ name_of = functions.groupby("function_id")["name"].first()
 fu_of = functions.groupby("function_id")["functional_unit"].first()
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": s.COLOUR_TEXT_SECONDARY, "axes.labelcolor": s.COLOUR_TEXT,
                      "xtick.color": s.COLOUR_TEXT_SECONDARY, "ytick.color": s.COLOUR_TEXT, "font.family": "sans-serif"})
-s.FIGURES_FOLDER.mkdir(parents=True, exist_ok=True)
+FOLDER = s.FIGURES_FOLDER / "uncertainty"
+FOLDER.mkdir(parents=True, exist_ok=True)
 
 
 def label(case_id):
@@ -59,13 +60,15 @@ for scenario in SCENARIOS:
         raws = t[t.group == "RAW"].sort_values("variant")
         ax.set_title(f"{fid} {name_of[fid]}\n", loc="left", fontsize=10, color=s.COLOUR_TEXT, fontweight="bold")
         ax.text(0, 1.02, fu_of[fid], transform=ax.transAxes, fontsize=8, color=s.COLOUR_TEXT_SECONDARY, va="bottom")
-        beats = "; ".join(f"{label(r.case_id)} in {r.share_beats_best_baseline:.0%}" for r in raws.itertuples())
-        note = (f"Dot: deterministic value. Line: 95 % interval of {n_draws} paired draws ({scenario}), incl. material "
-                f"properties and service life. Share of draws that beat the best baseline "
-                f"({label(raws.best_baseline.iloc[0])}): {beats}.")
+        note = f"Dot: deterministic value. Line: 95 % interval of {n_draws} paired draws ({scenario}), incl. material properties and service life."
+        if raws.best_baseline.notna().any():
+            beats = "; ".join(f"{label(r.case_id)} in {r.share_beats_best_baseline:.0%}" for r in raws.itertuples())
+            note += f" Share of draws that beat the best baseline ({label(raws.best_baseline.dropna().iloc[0])}): {beats}."
+        else:
+            note += " No baseline passes this function."
         fig.text(0.01, 0.01, textwrap.fill(note, 110), fontsize=7, color=s.COLOUR_TEXT_SECONDARY, va="bottom")
         fig.tight_layout(rect=(0, 0.07, 1, 1))
-        for ext in ("png", "pdf"):
-            fig.savefig(s.FIGURES_FOLDER / f"uncertainty_{fid}_{scenario}.{ext}", dpi=300)
+        for ext in s.FIGURE_FORMATS:
+            fig.savefig(FOLDER / f"uncertainty_{fid}_{scenario}.{ext}", dpi=200)
         plt.close(fig)
-    print(f"{scenario}: {table.function_id.nunique()} figures saved in {s.FIGURES_FOLDER}")
+    print(f"{scenario}: {table.function_id.nunique()} figures saved in {FOLDER}")

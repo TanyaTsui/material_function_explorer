@@ -1,11 +1,12 @@
 """
-Step 4d: one figure per analysed function (headline category): where the RAW product can end up among its baselines.
+Step 4d: one figure per analysed function and RAW product (headline category): where the product can end up among
+its baselines.
 
 x: scaled interpolated rank (0 = best baseline, 1 = worst; the grey band is the range of the baselines).
 Rows: 'all paths open' (every lever free), then each lever group secured at its improved end, always in the same
 order (design, material performance, manufacturing, circularity, location), with the area measure (step 4c) on the right. Dashed line: the prototype as measured; diamond: everything secured.
 
-Writes 04_results/figures/sensitivity_<function>_<scenario>.png and .pdf
+Writes 04_results/figures/sensitivity/sensitivity_<function>_<RAW product>_<scenario>.png (and .pdf if in FIGURE_FORMATS)
 """
 import sys
 import textwrap
@@ -48,9 +49,11 @@ for scenario in SCENARIOS:
     baselines = pd.read_csv(s.SENSITIVITY_FOLDER / f"4b_baselines_{scenario}.csv")
     draws = draws[draws.impact_category == s.HEADLINE_CATEGORY]
     measures = measures[measures.impact_category == s.HEADLINE_CATEGORY]
-    for fid, d in draws.groupby("function_id"):
-        m = measures[measures.function_id == fid].set_index("group").loc[list(GROUP_COLOURS)].reset_index()   # fixed order
-        case = d.case_id.iloc[0]
+    FOLDER = s.FIGURES_FOLDER / "sensitivity"
+    FOLDER.mkdir(parents=True, exist_ok=True)
+    for (fid, case), d in draws.groupby(["function_id", "case_id"]):
+        m = measures[(measures.function_id == fid) & (measures.case_id == case)]
+        m = m.set_index("group").loc[list(GROUP_COLOURS)].reset_index()                          # fixed order
         by = {k: v.scaled_rank.to_numpy() for k, v in d.groupby("setting")}
         rows = [("all paths open", by["all paths open"], REFERENCE_COLOUR, None)]
         rows += [(f"{g} secured", by[f"{g} secured"], GROUP_COLOURS[g], a) for g, a in zip(m.group, m.area)]
@@ -117,7 +120,7 @@ for scenario in SCENARIOS:
                 f"with 'all paths open'.")
         fig.text(0.01, 0.01, textwrap.fill(note, 115), fontsize=7, color=s.COLOUR_TEXT_SECONDARY, va="bottom")
         fig.tight_layout(rect=(0, 0.13, 0.93, 0.92))
-        for ext in ("png", "pdf"):
-            fig.savefig(s.FIGURES_FOLDER / f"sensitivity_{fid}_{scenario}.{ext}", dpi=300)
+        for ext in s.FIGURE_FORMATS:
+            fig.savefig(FOLDER / f"sensitivity_{fid}_{case.replace('raw_', '')}_{scenario}.{ext}", dpi=200)
         plt.close(fig)
-    print(f"{scenario}: figures saved in {s.FIGURES_FOLDER}")
+    print(f"{scenario}: figures saved in {FOLDER}")

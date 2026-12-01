@@ -66,11 +66,11 @@ hand = 200 * 5 * 2000 / 9e6
 check("RAW knit membrane F10-25, by hand", round(hand, 4), round(kg_of("F10-25", "knit"), 4),
       abs(hand / kg_of("F10-25", "knit") - 1) < 1e-6)
 
-# Clay brick partition, public, 3.7 m high: the largest of the mass law (178 kg/m²), slenderness (t = 3.7/27) and
+# Clay brick partition, public, 3.7 m high: the largest of the mass law (150 kg/m²), slenderness (t = 3.7/27) and
 # bending under 1.0 kN/m at 1.2 m height (M = q·a·(H − a)/H, t = √(6·M·γ/σf)).
 rho_b, sf_b = prop("clay_brick", "rho"), prop("clay_brick", "sigma_f") * 1e6
 M = 1000 * 1.2 * (3.7 - 1.2) / 3.7
-hand = max(178, rho_b * 3.7 / 27, rho_b * np.sqrt(6 * M * 1.5 / sf_b))
+hand = max(150, rho_b * 3.7 / 27, rho_b * np.sqrt(6 * M * 1.5 / sf_b))
 check("clay brick partition F05-C, by hand (largest of three checks)", round(hand, 2), round(kg_of("F05-C", "clay_brick"), 2),
       abs(hand / kg_of("F05-C", "clay_brick") - 1) < 1e-6)
 

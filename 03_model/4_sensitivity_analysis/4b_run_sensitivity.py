@@ -25,7 +25,13 @@ scale.
 
 Usage: python 4b_run_sensitivity.py [draws] [scenario ...]      (default: 500 draws, settings.ANALYSIS_SCENARIOS)
 
-Writes 01_data/02_processed/sensitivity_analysis/4b_sensitivity_draws_<scenario>.csv
+One analysis per (function, RAW product) pair of settings.analysed_pairs(): every function the product passes.
+For every impact category the measures of sensitivity_measures.py compare each '<group> secured' with 'all paths
+open'. The draws themselves are kept for the headline category only (for the figures of 4d); keeping them for all
+categories and all pairs would take about 1 GB per scenario.
+
+Writes 01_data/02_processed/sensitivity_analysis/4b_sensitivity_draws_<scenario>.csv     (headline category)
+       01_data/02_processed/sensitivity_analysis/4b_sensitivity_measures_<scenario>.csv  (every category)
        01_data/02_processed/sensitivity_analysis/4b_baselines_<scenario>.csv  (each baseline's value and position)
 """
 import sys
@@ -39,6 +45,7 @@ import settings as s
 import function_sizing as fs
 import fixed_background as fb
 import service_life as sl
+import sensitivity_measures as sm
 
 N_DRAWS = int(sys.argv[1]) if len(sys.argv) > 1 else 500
 SEED = 44
@@ -92,21 +99,27 @@ for scenario in SCENARIOS:
     per_function = pd.read_csv(s.FUNCTION_MAP_FOLDER / f"2b_function_impacts_total_excl_D_{scenario}.csv")
     per_function.columns = [c.split(" [")[0] for c in per_function.columns]
     per_function = per_function.set_index(["function_id", "case_id"])            # step 2b, modules A–C
-    foregrounds = {c: fb.Foreground(s.foreground_database(c, scenario)) for c in s.ANALYSED_FUNCTIONS.values()}
+    pairs = s.analysed_pairs()
+    foregrounds = {c: fb.Foreground(s.foreground_database(c, scenario)) for c in dict.fromkeys(c for _, c in pairs)}
     h, categories = fb.background_unit_impacts(list(foregrounds.values()))
-    rows_out, baseline_rows = [], []
-    for fid, case in s.ANALYSED_FUNCTIONS.items():
+    headline = categories.index(s.HEADLINE_CATEGORY)
+    rows_out, baseline_rows, measure_rows, done_baselines = [], [], [], set()
+    for fid, case in pairs:
         fg = foregrounds[case]
         frows = functions[functions.function_id == fid]
         T = float(frows.required_service_life_yr.iloc[0])
         ok = kg_table[(kg_table.function_id == fid) & (kg_table.status == "ok")].set_index("case_id")
         baselines = [c for c in ok.index if c.startswith("baseline_")]
         base_values = {c: per_function.loc[(fid, c), categories].to_numpy(float) for c in baselines}
-        for k, cat in enumerate(categories):                                     # baseline positions, for 4d
+        if len(baselines) < 2:
+            print(f"{scenario} {fid} {case}: fewer than two baselines pass this function, so no scaled rank; skipped")
+            continue
+        for k, cat in enumerate(categories if fid not in done_baselines else []):   # baseline positions, for 4d
             vals = np.array([base_values[c][k] for c in baselines])
             for c, v in zip(baselines, vals):
                 baseline_rows.append({"function_id": fid, "impact_category": cat, "case_id": c, "value": v,
                                       "scaled_rank": float(scaled_rank(np.array([v]), vals)[0])})
+        done_baselines.add(fid)
         material = materials[materials.lci_file == f"{case}.xlsx"].material_id.iloc[0]
 
         r = ranges[(ranges.case == case) & (ranges.scale != "fixed")]
@@ -120,6 +133,7 @@ for scenario in SCENARIOS:
             settings[f"{g} secured"] = Ug
         settings["all secured"] = np.ones((1, len(levers)))
 
+        ranks = {}                                                               # setting -> [n, categories]
         for name, Us in settings.items():
             n = len(Us)
             values = {}
@@ -137,12 +151,18 @@ for scenario in SCENARIOS:
             per_fu = (kg * factor)[:, None] * per_kg
             if name == "prototype":
                 prototype_point = per_fu[0]
-            for k, cat in enumerate(categories):
-                rank = scaled_rank(per_fu[:, k], [base_values[c][k] for c in baselines])
-                rows_out.append(pd.DataFrame({"function_id": fid, "case_id": case, "setting": name,
-                                              "draw": range(n), "impact_category": cat, "kg_per_fu": kg,
-                                              "life_cycle_factor": factor,
-                                              "value": per_fu[:, k], "scaled_rank": rank}))
+            ranks[name] = np.column_stack([scaled_rank(per_fu[:, k], [base_values[c][k] for c in baselines])
+                                           for k in range(len(categories))])
+            rows_out.append(pd.DataFrame({"function_id": fid, "case_id": case, "setting": name, "draw": range(n),
+                                          "impact_category": s.HEADLINE_CATEGORY, "kg_per_fu": kg,
+                                          "life_cycle_factor": factor, "value": per_fu[:, headline],
+                                          "scaled_rank": ranks[name][:, headline]}))
+        for k, cat in enumerate(categories):                                     # the measures, every category
+            ref = ranks["all paths open"][:, k]
+            for g in GROUPS:
+                measure_rows.append({"function_id": fid, "case_id": case, "impact_category": cat, "group": g,
+                                     **sm.measures(ref, ranks[f"{g} secured"][:, k]),
+                                     "prototype": ranks["prototype"][0, k], "all_secured": ranks["all secured"][0, k]})
         # checks: the prototype per kg equals component 1 (A–C + D), and per function step 2b (A–C)
         proto = fg.impacts_per_kg({}, 1, h)[0]
         ref = unit.loc[case, categories].to_numpy(float)
@@ -154,10 +174,11 @@ for scenario in SCENARIOS:
 
     table = pd.concat(rows_out)
     pd.DataFrame(baseline_rows).to_csv(s.SENSITIVITY_FOLDER / f"4b_baselines_{scenario}.csv", index=False)
+    pd.DataFrame(measure_rows).to_csv(s.SENSITIVITY_FOLDER / f"4b_sensitivity_measures_{scenario}.csv", index=False)
     out = s.SENSITIVITY_FOLDER / f"4b_sensitivity_draws_{scenario}.csv"
     table.to_csv(out, index=False)
     print(f"Saved {out}")
 
     # %% Look at the result: median scaled rank per setting, headline category
     h_ = table[table.impact_category == s.HEADLINE_CATEGORY]
-    print(h_.groupby(["function_id", "setting"], sort=False).scaled_rank.median().unstack().round(2).to_string())
+    print(h_.groupby(["function_id", "case_id", "setting"], sort=False).scaled_rank.median().unstack().round(2).to_string())

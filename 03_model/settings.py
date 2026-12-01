@@ -105,10 +105,21 @@ UNCERTAINTY_FOLDER = PROCESSED_DATA / "uncertainty_analysis"
 SENSITIVITY_FOLDER = PROCESSED_DATA / "sensitivity_analysis"
 RAW_CASES = ["raw_biopol", "raw_cfw", "raw_knit", "raw_timber"]
 
-# The functions analysed in components 3 and 4, each with the RAW case it is analysed for. Test run (27 Nov 2026; IDs
-# updated to the 1 Dec 2026 function library):
-# one stand-in function per RAW case; replace with the functions each RAW product is meant for.
-ANALYSED_FUNCTIONS = {"F01-A": "raw_timber", "F03-A": "raw_cfw", "F05-A": "raw_biopol", "F10-25": "raw_knit"}
+# The functions analysed in components 3 and 4: "all" = every function variant in which a RAW product passes the screens
+# of step 2a (one analysis per function and RAW product), or a list of function ids to analyse only those.
+ANALYSED_FUNCTIONS = "all"
+
+
+def analysed_pairs():
+    """[(function id, RAW case)] analysed in components 3 and 4, from step 2a (prototype case ids, e.g. raw_timber)."""
+    import pandas as pd
+    k = pd.read_csv(FUNCTION_MAP_FOLDER / "2a_kg_per_function.csv")
+    k = k[(k.group == "raw") & (k.status == "ok")]
+    if ANALYSED_FUNCTIONS != "all":
+        k = k[k.function_id.isin(ANALYSED_FUNCTIONS)]
+    return list(zip(k.function_id, k.case_id))
+
+
 HEADLINE_CATEGORY = "climate change"     # the impact category shown in the figures
 # Scenarios analysed in components 3 and 4 (each script also takes them as arguments, e.g. "python 3c_... today")
 ANALYSIS_SCENARIOS = ["today", "2050"]
@@ -120,4 +131,5 @@ COLOUR_BASELINE = "#8c8c8c"
 COLOUR_TEXT = "#191919"
 COLOUR_TEXT_SECONDARY = "#666666"
 FIGURES_FOLDER = RESULTS_FOLDER / "figures"
+FIGURE_FORMATS = ("png",)                 # add "pdf" for the paper
 TABLES_FOLDER = RESULTS_FOLDER / "tables"

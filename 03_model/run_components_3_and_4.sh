@@ -10,6 +10,7 @@
 #   - nohup: keeps it running when you close Terminal; caffeinate -i: keeps the Mac awake until it is done
 #   - & : gives Terminal back to you straight away
 #   - a third word starts the run at that step and skips the ones before it, e.g. ... 1000 1000 3b
+#   - 0 draws for 3b keeps the Monte Carlo draws already saved (3b is the slow step; 3c and 3d still run)
 # How to follow it:   tail -f ~/mfe_logs/latest.log      (stop following with ctrl-C; the run goes on)
 # How to stop it:     pkill -f run_components_3_and_4
 # The log is written outside OneDrive (~/mfe_logs), because OneDrive can swap a file that is being written, after which
@@ -38,6 +39,7 @@ started=no
 step() {                                      # step <folder> <script> [arguments]: run one script
     [ "${2:0:2}" = "$FROM" ] && started=yes
     if [ $started = no ]; then echo "(skipped $2)"; return; fi
+    if [ "${2:0:2}" = "3b" ] && [ "$DRAWS_3B" = "0" ]; then echo "(skipped $2: 0 draws asked, the existing draws are used)"; return; fi
     echo "" ; echo "=== $(date +%H:%M:%S)  $2 ${*:3} ==="
     if ! (cd "03_model/$1" && python -u "$2" "${@:3}"); then
         echo ""; echo "=== $(date +%H:%M:%S)  FAILED in $2 (see the lines above); the run stops here ==="
