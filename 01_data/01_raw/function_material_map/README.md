@@ -7,7 +7,7 @@ and ² correctly; pandas reads them with `encoding="utf-8-sig"`.
 | File | One row per | Rows |
 |---|---|---|
 | `functions.csv` | function variant | 30 (10 functions) |
-| `materials.csv` | material × property | 150 (23 baseline + 4 RAW materials) |
+| `materials.csv` | material × property | 148 (22 baseline + 4 RAW materials) |
 
 ## functions.csv
 
@@ -64,6 +64,6 @@ panels ÷ 0.8). Reinforced concrete σf and σt are derived for the whole sectio
 - Function library narrowed from 20 functions to the 10 the RAW products are meant for, in 30 variants; sizing changed
   from reference-product scaling (Ashby) to first principles, so `archetypes.csv` was removed (the old files are in git
   history, commit 59e382d).
-- Dropped materials with no function left: PVC-U, ceramic tile, toughened glass, PTFE-coated glass fabric (their LCIs
+- Dropped materials with no function left: PVC-U, ceramic tile, toughened glass, PTFE-coated glass fabric, and (1 Dec 2026) hemp fibre mat, which is flexible and so cannot be a rigid absorber panel (their LCIs
   stay in component 1). Aluminium is used for decorative interior functions only.
-- Added: element-type yes/no columns, `stackable`, shape factors for steel and aluminium, technical service life.
+- Added: used-for yes/no columns per function family (F01–F10) with their basis, `stackable`, shape factors for steel and aluminium, technical service life.
