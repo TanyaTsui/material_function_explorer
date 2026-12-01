@@ -10,8 +10,13 @@ Fixed: the CFF constants and the grid choice. The material properties (kg per fu
 
 First a check: with nothing sampled, the same calculation must give the unit impacts of component 1.
 
+Every case of component 1 is sampled, so also the scaled-up RAW variants (their own databases since 1 Dec 2026).
+
 Writes 01_data/02_processed/uncertainty_analysis/3b_unit_impact_draws_<scenario>.csv
-       long table: draw, case_id, impact_category, value (per kg)
+       long table: draw, case_id, impact_category, value (modules A–C per kg), value_D (module D per kg)
+
+Usage: python 3b_sample_unit_impacts.py [draws] [scenario ...]      e.g.  python 3b_sample_unit_impacts.py 1000 today
+       (default: 200 draws, the scenarios of settings.ANALYSIS_SCENARIOS)
 """
 import sys
 import time
@@ -26,7 +31,7 @@ import monte_carlo as mc
 
 N_DRAWS = int(sys.argv[1]) if len(sys.argv) > 1 else 200   # test run: 200; more for the paper
 SEED = 42
-SCENARIOS = ["today"]  # test run; add "2050"
+SCENARIOS = sys.argv[2:] or s.ANALYSIS_SCENARIOS
 
 bd.projects.set_current(s.BRIGHTWAY_PROJECT)
 cases = sorted(pd.read_csv(s.PROCESSED_DATA / "unit_impacts_total_today.csv").case_id)
@@ -38,13 +43,15 @@ for scenario in SCENARIOS:
 
     # %% Check: nothing sampled -> the unit impacts of component 1
     fixed = {db: mc.evaluate_parameters(params[db], {}, 1) for db in dbs}
-    check, names = mc.run(cases, scenario, mc.foreground_datapackage(dbs, fixed, 1), 1, use_distributions=False,
-                          progress=0)
+    check_ac, check_d, names = mc.run(cases, scenario, mc.foreground_datapackage(dbs, fixed, 1), 1,
+                                      use_distributions=False, progress=0, split_D=True)
+    check = check_ac + check_d
     reference = pd.read_csv(s.PROCESSED_DATA / f"unit_impacts_total_{scenario}.csv").set_index("case_id")
     reference.columns = [c.split(" [")[0] for c in reference.columns]
     ref = reference.loc[cases, names].to_numpy()
     worst = np.max(np.abs(check[0] - ref) / np.maximum(np.abs(ref).max(axis=0), 1e-30))
-    print(f"{scenario}: check against component 1, largest difference {worst:.1e} (relative to the largest case)")
+    print(f"{scenario}: check against component 1, largest difference {worst:.1e} (relative to the largest case)",
+          flush=True)
     if worst > 1e-4:
         raise ValueError("the Monte Carlo set-up does not reproduce component 1; stopping")
 
@@ -54,18 +61,19 @@ for scenario in SCENARIOS:
               for db in dbs}
     dp = mc.foreground_datapackage(dbs, values, N_DRAWS, rng=rng)
     start = time.time()
-    print(f"{scenario}: {N_DRAWS} paired draws of {len(cases)} cases ...")
-    draws, names = mc.run(cases, scenario, dp, N_DRAWS, use_distributions=True, seed=SEED)
+    print(f"{scenario}: {N_DRAWS} paired draws of {len(cases)} cases ...", flush=True)
+    draws, draws_d, names = mc.run(cases, scenario, dp, N_DRAWS, use_distributions=True, seed=SEED, split_D=True)
     print(f"{scenario}: done in {(time.time() - start) / 60:.1f} min")
 
     idx = pd.MultiIndex.from_product([range(N_DRAWS), cases, names], names=["draw", "case_id", "impact_category"])
-    table = pd.DataFrame({"value": draws.ravel()}, index=idx).reset_index()
+    table = pd.DataFrame({"value": draws.ravel(), "value_D": draws_d.ravel()}, index=idx).reset_index()
     out = s.UNCERTAINTY_FOLDER / f"3b_unit_impact_draws_{scenario}.csv"
     table.to_csv(out, index=False)
     print(f"Saved {out}")
 
-    # %% Look at the result: climate change per kg, median and 95 % interval
-    cc = table[table.impact_category == "climate change"].groupby("case_id").value
+    # %% Look at the result: climate change per kg (A–C + D, as component 1's total), median and 95 % interval
+    cc_rows = table[table.impact_category == "climate change"]
+    cc = (cc_rows.value + cc_rows.value_D).groupby(cc_rows.case_id)
     summary = pd.DataFrame({"deterministic": reference.loc[cases, "climate change"], "median": cc.median(),
                             "lower_95": cc.quantile(0.025), "upper_95": cc.quantile(0.975)})
     print(summary.round(3).to_string())

@@ -13,11 +13,17 @@ Settings, all with the same random numbers for the groups that are not secured (
   <group> secured   u = 1 for that group's levers, the others as in 'all paths open'
   all secured       every u = 1 (one point)
 Product-level levers: material_use_factor × kg; property_factor × the RAW strength and stiffness properties before
-sizing; service_life_factor waits for module B (step 2b) and has no effect yet.
+sizing; service_life_factor × the RAW technical life, which sets the replacements within the function's required
+service life (service_life.py, the rules of step 2b). The lever space runs from the prototype, so the product is
+replaced when it wears out (not repaired, as the scaled-up variant of steps 2b and 3c is).
 
+Impacts are modules A–C (the headline of step 2b): impact per function = kg × life-cycle factor × impact per kg.
 Output per draw: the RAW impact per functional unit and its scaled interpolated rank among the baselines
-(deterministic): 0 = the best baseline, 1 = the worst; between two neighbours linear; outside the baselines the
-nearest gap continues (below 0: better than every baseline), so one far-off baseline cannot squash the scale.
+(deterministic, from step 2b): 0 = the best baseline, 1 = the worst; between two neighbours linear; outside the
+baselines the nearest gap continues (below 0: better than every baseline), so one far-off baseline cannot squash the
+scale.
+
+Usage: python 4b_run_sensitivity.py [draws] [scenario ...]      (default: 500 draws, settings.ANALYSIS_SCENARIOS)
 
 Writes 01_data/02_processed/sensitivity_analysis/4b_sensitivity_draws_<scenario>.csv
        01_data/02_processed/sensitivity_analysis/4b_baselines_<scenario>.csv  (each baseline's value and position)
@@ -32,10 +38,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import settings as s
 import function_sizing as fs
 import fixed_background as fb
+import service_life as sl
 
 N_DRAWS = int(sys.argv[1]) if len(sys.argv) > 1 else 500
 SEED = 44
-SCENARIOS = ["today"]
+SCENARIOS = sys.argv[2:] or s.ANALYSIS_SCENARIOS
 GROUPS = ["design", "material performance", "manufacturing", "circularity", "location"]
 SIZING_PROPERTIES = {"E", "sigma_f", "sigma_c", "sigma_t", "alpha_w"}     # scaled by property_factor
 
@@ -75,21 +82,26 @@ bd.projects.set_current(s.BRIGHTWAY_PROJECT)
 ranges = pd.read_csv(s.SENSITIVITY_RANGES)
 functions, materials = fs.load_tables()
 base_props = fs.material_properties(materials)
+lives = sl.technical_lives(materials)
 kg_table = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2a_kg_per_function.csv")
 s.SENSITIVITY_FOLDER.mkdir(parents=True, exist_ok=True)
 
 for scenario in SCENARIOS:
     unit = pd.read_csv(s.PROCESSED_DATA / f"unit_impacts_total_{scenario}.csv").set_index("case_id")
     unit.columns = [c.split(" [")[0] for c in unit.columns]
+    per_function = pd.read_csv(s.FUNCTION_MAP_FOLDER / f"2b_function_impacts_total_excl_D_{scenario}.csv")
+    per_function.columns = [c.split(" [")[0] for c in per_function.columns]
+    per_function = per_function.set_index(["function_id", "case_id"])            # step 2b, modules A–C
     foregrounds = {c: fb.Foreground(s.foreground_database(c, scenario)) for c in s.ANALYSED_FUNCTIONS.values()}
     h, categories = fb.background_unit_impacts(list(foregrounds.values()))
     rows_out, baseline_rows = [], []
     for fid, case in s.ANALYSED_FUNCTIONS.items():
         fg = foregrounds[case]
         frows = functions[functions.function_id == fid]
+        T = float(frows.required_service_life_yr.iloc[0])
         ok = kg_table[(kg_table.function_id == fid) & (kg_table.status == "ok")].set_index("case_id")
         baselines = [c for c in ok.index if c.startswith("baseline_")]
-        base_values = {c: ok.kg_per_fu[c] * unit.loc[c, categories].to_numpy(float) for c in baselines}
+        base_values = {c: per_function.loc[(fid, c), categories].to_numpy(float) for c in baselines}
         for k, cat in enumerate(categories):                                     # baseline positions, for 4d
             vals = np.array([base_values[c][k] for c in baselines])
             for c, v in zip(baselines, vals):
@@ -114,24 +126,31 @@ for scenario in SCENARIOS:
             for j, lever in enumerate(levers.index):
                 values.update(lever_values(r[r.lever == lever], Us[:, j]))
             lci_draws = {p: v for p, v in values.items() if p in {q.name for q in fg.params}}
-            per_kg = fg.impacts_per_kg(lci_draws, n, h)                           # [n, categories]
+            per_kg = fg.impacts_per_kg(lci_draws, n, h, include_D=False)          # [n, categories], A–C
             props = dict(base_props[material])
             for p in SIZING_PROPERTIES & set(props):
                 props[p] = props[p] * values.get("property_factor", np.ones(n))
             kg, _ = fs.kg_per_function(frows, props)
             kg = np.broadcast_to(kg, (n,)) * values.get("material_use_factor", np.ones(n))
-            per_fu = kg[:, None] * per_kg
+            t = lives.get(material, (np.nan,) * 3)[1] * values.get("service_life_factor", np.ones(n))
+            factor = np.broadcast_to(sl.life_cycle_factor(T, t, case), (n,))
+            per_fu = (kg * factor)[:, None] * per_kg
+            if name == "prototype":
+                prototype_point = per_fu[0]
             for k, cat in enumerate(categories):
                 rank = scaled_rank(per_fu[:, k], [base_values[c][k] for c in baselines])
                 rows_out.append(pd.DataFrame({"function_id": fid, "case_id": case, "setting": name,
                                               "draw": range(n), "impact_category": cat, "kg_per_fu": kg,
+                                              "life_cycle_factor": factor,
                                               "value": per_fu[:, k], "scaled_rank": rank}))
-        # check: the prototype point equals component 1 × the kg of step 2a
-        proto = per_kg_proto = fg.impacts_per_kg({}, 1, h)[0]
+        # checks: the prototype per kg equals component 1 (A–C + D), and per function step 2b (A–C)
+        proto = fg.impacts_per_kg({}, 1, h)[0]
         ref = unit.loc[case, categories].to_numpy(float)
         worst = np.max(np.abs(proto - ref) / np.maximum(np.abs(ref), 1e-12 * np.abs(ref).max()))
-        print(f"{scenario} {fid} {case}: {len(levers)} levers, {len(baselines)} baselines; "
-              f"prototype vs component 1: largest relative difference {worst:.1e}")
+        ref_fu = per_function.loc[(fid, case), categories].to_numpy(float)
+        worst_fu = np.max(np.abs(prototype_point - ref_fu) / np.maximum(np.abs(ref_fu), 1e-12 * np.abs(ref_fu).max()))
+        print(f"{scenario} {fid} {case}: {len(levers)} levers, {len(baselines)} baselines; prototype vs component 1: "
+              f"largest relative difference {worst:.1e}; vs step 2b: {worst_fu:.1e}", flush=True)
 
     table = pd.concat(rows_out)
     pd.DataFrame(baseline_rows).to_csv(s.SENSITIVITY_FOLDER / f"4b_baselines_{scenario}.csv", index=False)

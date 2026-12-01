@@ -1,7 +1,9 @@
 """
-Step 3d: one figure per analysed function: every candidate's impact per functional unit (headline category) with
-its 95 % interval, sorted from best to worst; the RAW case in colour, with the share of paired draws in which it
-beats the best baseline.
+Step 3d: one figure per analysed function: every candidate's impact per functional unit (headline category, modules
+A–C) with its 95 % interval, sorted from best to worst; the two RAW variants in colour (prototype dark, scaled-up
+light), with the share of paired draws in which each beats the best baseline.
+
+Usage: python 3d_plot_uncertainty.py [scenario ...]     (default: settings.ANALYSIS_SCENARIOS)
 
 Writes 04_results/figures/uncertainty_<function>_<scenario>.png and .pdf
 """
@@ -17,7 +19,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import settings as s
 import function_sizing as fs
 
-SCENARIOS = ["today"]
+SCENARIOS = sys.argv[1:] or s.ANALYSIS_SCENARIOS
+COLOURS = {"prototype": s.COLOUR_RAW, "scaled-up": s.COLOUR_RAW_SCALED_UP}
 functions, _ = fs.load_tables()
 name_of = functions.groupby("function_id")["name"].first()
 fu_of = functions.groupby("function_id")["functional_unit"].first()
@@ -27,7 +30,8 @@ s.FIGURES_FOLDER.mkdir(parents=True, exist_ok=True)
 
 
 def label(case_id):
-    return case_id.replace("baseline_", "").replace("raw_", "RAW ").replace("_", " ")
+    return (case_id.replace(s.SCALED_UP, " (scaled-up)").replace("baseline_", "").replace("raw_", "RAW ")
+            .replace("_", " "))
 
 
 for scenario in SCENARIOS:
@@ -39,7 +43,7 @@ for scenario in SCENARIOS:
         t = t.sort_values("value", ascending=False).reset_index(drop=True)    # best at the top
         fig, ax = plt.subplots(figsize=(6.3, 0.3 * len(t) + 1.6))
         for y, r in t.iterrows():
-            colour = s.COLOUR_RAW if r.group == "RAW" else s.COLOUR_BASELINE
+            colour = COLOURS.get(r.variant, s.COLOUR_BASELINE) if r.group == "RAW" else s.COLOUR_BASELINE
             ax.plot([r.value_lower_95, r.value_upper_95], [y, y], color=colour, lw=2, solid_capstyle="round")
             ax.plot(r.value, y, "o", ms=6, color=colour, mec="white", mew=1.5, zorder=3)
         ax.set_yticks(range(len(t)), [label(c) for c in t.case_id])
@@ -51,13 +55,14 @@ for scenario in SCENARIOS:
         for side in ("top", "right", "left"):
             ax.spines[side].set_visible(False)
         ax.tick_params(axis="y", length=0)
-        ax.set_xlabel(f"{s.HEADLINE_CATEGORY} [{unit[s.HEADLINE_CATEGORY]}] per functional unit")
-        raw = t[t.group == "RAW"].iloc[0]
+        ax.set_xlabel(f"{s.HEADLINE_CATEGORY} [{unit[s.HEADLINE_CATEGORY]}] per functional unit, modules A–C")
+        raws = t[t.group == "RAW"].sort_values("variant")
         ax.set_title(f"{fid} {name_of[fid]}\n", loc="left", fontsize=10, color=s.COLOUR_TEXT, fontweight="bold")
         ax.text(0, 1.02, fu_of[fid], transform=ax.transAxes, fontsize=8, color=s.COLOUR_TEXT_SECONDARY, va="bottom")
-        note = (f"Dot: deterministic value. Line: 95 % interval of {n_draws} paired draws ({scenario}). "
-                f"{label(raw.case_id)} beats the best baseline ({label(raw.best_baseline)}) in "
-                f"{raw.share_beats_best_baseline:.0%} of the draws.")
+        beats = "; ".join(f"{label(r.case_id)} in {r.share_beats_best_baseline:.0%}" for r in raws.itertuples())
+        note = (f"Dot: deterministic value. Line: 95 % interval of {n_draws} paired draws ({scenario}), incl. material "
+                f"properties and service life. Share of draws that beat the best baseline "
+                f"({label(raws.best_baseline.iloc[0])}): {beats}.")
         fig.text(0.01, 0.01, textwrap.fill(note, 110), fontsize=7, color=s.COLOUR_TEXT_SECONDARY, va="bottom")
         fig.tight_layout(rect=(0, 0.07, 1, 1))
         for ext in ("png", "pdf"):

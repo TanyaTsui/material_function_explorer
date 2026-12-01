@@ -21,3 +21,4 @@ __pycache__/
 
 # Step 2b results by module: large, rebuilt in seconds by 2b (the totals tables are kept)
 01_data/02_processed/function_material_map/2b_function_impacts_by_module_*.csv
+04_results/logs/

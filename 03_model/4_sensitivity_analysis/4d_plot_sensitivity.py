@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import settings as s
 import function_sizing as fs
 
-SCENARIOS = ["today"]
+SCENARIOS = sys.argv[1:] or s.ANALYSIS_SCENARIOS
 GROUP_COLOURS = {"design": "#257de0", "material performance": "#f47230", "manufacturing": "#00b894",
                  "circularity": "#f2a600", "location": "#6a4ce2"}        # fixed order, one colour per group
 REFERENCE_COLOUR = "#8c8c8c"

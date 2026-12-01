@@ -110,9 +110,12 @@ RAW_CASES = ["raw_biopol", "raw_cfw", "raw_knit", "raw_timber"]
 # one stand-in function per RAW case; replace with the functions each RAW product is meant for.
 ANALYSED_FUNCTIONS = {"F01-A": "raw_timber", "F03-A": "raw_cfw", "F05-A": "raw_biopol", "F10-25": "raw_knit"}
 HEADLINE_CATEGORY = "climate change"     # the impact category shown in the figures
+# Scenarios analysed in components 3 and 4 (each script also takes them as arguments, e.g. "python 3c_... today")
+ANALYSIS_SCENARIOS = ["today", "2050"]
 
 # Figures: RAW in the first categorical colour, baselines in grey; text in the text inks.
 COLOUR_RAW = "#257de0"
+COLOUR_RAW_SCALED_UP = "#9cc3f0"    # the scaled-up RAW variant: a lighter tint of the same blue
 COLOUR_BASELINE = "#8c8c8c"
 COLOUR_TEXT = "#191919"
 COLOUR_TEXT_SECONDARY = "#666666"

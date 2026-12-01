@@ -20,7 +20,7 @@ from scipy.stats import ks_2samp
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import settings as s
 
-SCENARIOS = ["today"]
+SCENARIOS = sys.argv[1:] or s.ANALYSIS_SCENARIOS
 N_BINS = 40
 
 

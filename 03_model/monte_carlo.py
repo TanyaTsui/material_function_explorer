@@ -9,7 +9,7 @@ How it works
   2. These arrays replace the values in the databases; Brightway samples the background (ecoinvent) itself when
      use_distributions=True, with the broken distributions found in step 3a replaced (background_corrections). Every case is in the same LCA, so all cases share the same background draw (paired).
   3. Per draw and case: impact per kg = cumulative impact at the end of C3–C4 + module D (the same sum as the
-     unit_impacts_total table of component 1).
+     unit_impacts_total table of component 1). With split_D=True, the two parts are returned separately.
 """
 import numpy as np
 import pandas as pd
@@ -146,8 +146,9 @@ def case_demands(case_ids, scenario):
     return out
 
 
-def run(case_ids, scenario, dp, n, use_distributions, seed=None, progress=50):
+def run(case_ids, scenario, dp, n, use_distributions, seed=None, progress=50, split_D=False):
     """Paired Monte Carlo. Returns an array [draw, case, impact category] of impacts per kg, and the category names.
+    With split_D=True: two arrays, modules A–C and module D, and the names.
     seed=None keeps the array columns in order (draw i = column i); a seed makes Brightway pick columns at random."""
     methods, names = impact_methods()
     demands = case_demands(case_ids, scenario)
@@ -159,7 +160,7 @@ def run(case_ids, scenario, dp, n, use_distributions, seed=None, progress=50):
     lca = bc.LCA(fu_ids, data_objs=objs + [dp], use_distributions=use_distributions, use_arrays=True,
                  **({"seed_override": seed} if seed is not None else {}))
     lca.lci()
-    out = np.zeros((n, len(case_ids), len(methods)))
+    out = np.zeros((2, n, len(case_ids), len(methods)))       # [A–C or D, draw, case, category]
     for i in range(n):
         if i:
             next(lca)
@@ -170,14 +171,14 @@ def run(case_ids, scenario, dp, n, use_distributions, seed=None, progress=50):
             cb.append(lca.characterization_matrix.diagonal() @ lca.biosphere_matrix)
         cb = np.vstack(cb)
         for j, case in enumerate(case_ids):
-            total = 0
-            for act in demands[case]:
+            for part, act in enumerate(demands[case]):            # (end of C3–C4, module D)
                 lca.build_demand_array({act.id: 1})
-                total = total + cb @ lca.solve_linear_system()
-            out[i, j] = total
+                out[part, i, j] = cb @ lca.solve_linear_system()
         if progress and (i + 1) % progress == 0:
-            print(f"  {i + 1} of {n} draws done")
-    return out, names
+            print(f"  {i + 1} of {n} draws done", flush=True)
+    if split_D:
+        return out[0], out[1], names
+    return out[0] + out[1], names
 
 
 def background_corrections(scenario):

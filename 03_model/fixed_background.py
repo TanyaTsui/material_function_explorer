@@ -34,10 +34,11 @@ class Foreground:
                 self.exchanges.append((kind, e.input.id, self.pos[a.id], e.get("formula"), float(e["amount"])))
         self.params = mc.database_parameters(db_name)
         ends = mc.case_demands([db_name.split("__")[0]], db_name.split("__")[1] if "__" in db_name else "today")
-        self.demand = [self.pos[a.id] for a in ends[db_name.split("__")[0]]]
+        self.demand = [self.pos[a.id] for a in ends[db_name.split("__")[0]]]     # [end of C3–C4, module D]
 
-    def impacts_per_kg(self, draws, n, h):
-        """[n, categories] impacts per kg for n draws of (some of) the database parameters."""
+    def impacts_per_kg(self, draws, n, h, include_D=True):
+        """[n, categories] impacts per kg for n draws of (some of) the database parameters: modules A–C, plus
+        module D if include_D."""
         values, ae = mc.evaluate_parameters(self.params, draws, n)
         k, nb = len(self.acts), len(self.background)
         bpos = {b: j for j, b in enumerate(self.background)}
@@ -52,7 +53,7 @@ class Foreground:
             else:
                 B[:, bpos[inp], out] += v
         d = np.zeros(k)
-        d[self.demand] = 1
+        d[self.demand if include_D else self.demand[:1]] = 1
         x = np.linalg.solve(A, np.broadcast_to(d, (n, k))[..., None])[..., 0]      # [n, k]
         background_demand = np.einsum("nbk,nk->nb", B, x)                          # [n, nb]
         return background_demand @ h[self.background_index]                       # [n, categories]
