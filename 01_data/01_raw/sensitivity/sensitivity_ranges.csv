@@ -116,8 +116,8 @@ raw_knit,eol_pct_reuse,LCI,circularity,end-of-life routes,0.0,5.0,linear,,%,"dum
 raw_knit,grid,LCI,location,electricity grid,3.0,1.0,categorical,1;2;3;4;5,-,"dummy shortlist: 1 NO, 2 FR, 3 NL, 4 DE, 5 PL; improved = NO",to replace by a shortlist from the ecoinvent ranking (rank_electricity_grids.py)
 raw_knit,material_use_factor,function-material map,design,material savings,1.0,0.8,linear,,x kg per function,dummy,
 raw_knit,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,
-raw_knit,property_factor_rho,function-material map,material performance,density ρ,1.0,0.8,linear,,x rho,materials.csv band (favourable end),"rho 200 kg/m3 × 0.8; band ×0.8–1.2, status derived"
-raw_knit,property_factor_sigma_t,function-material map,material performance,tensile strength σt,1.0,1.2,linear,,x sigma_t,materials.csv band (favourable end),"sigma_t 9 MPa × 1.2; band ×0.6–1.2, status partner estimate"
+raw_knit,property_factor_rho,function-material map,material performance,density ρ,1.0,1,linear,,x rho,materials.csv band (favourable end),"rho 72.9 kg/m3 × 1; band ×1–1, status partner data"
+raw_knit,property_factor_sigma_t,function-material map,material performance,tensile strength σt,1.0,1.51,linear,,x sigma_t,materials.csv band (favourable end),"sigma_t 0.588 MPa × 1.51; band ×0.77–1.51, status partner data"
 raw_timber,ct_scanning_weight_kg,LCI,manufacturing,ct_scanning scale-up,2500.0,10000.0,log,,kg,scaled-up sheet (v19 scale-up assumptions),
 raw_timber,ct_scanning_power_kW,LCI,manufacturing,ct_scanning scale-up,10.0,50.0,log,,kW,scaled-up sheet (v19 scale-up assumptions),
 raw_timber,ct_scanning_rate_kg_h,LCI,manufacturing,ct_scanning scale-up,940.0,10000.0,log,,kg/hr,scaled-up sheet (v19 scale-up assumptions),

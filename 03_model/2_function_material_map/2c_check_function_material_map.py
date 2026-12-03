@@ -61,8 +61,8 @@ hand = rho_t * max(a_buckle, a_crush) ** 2 * 4
 check("RAW timber column F03-B, by hand (buckling)", round(hand, 2), round(kg_of("F03-B", "timber"), 2),
       abs(hand / kg_of("F03-B", "timber") - 1) < 1e-6)
 
-# Knit membrane: t = γ·T/σt = 5 × 2000 / 9e6 m; kg = 200 × t.
-hand = 200 * 5 * 2000 / 9e6
+# Knit membrane: t = γ·T/σt = 5 × 2000 / σt; kg = density × t.
+hand = prop("knit", "rho") * 5 * 2000 / (prop("knit", "sigma_t") * 1e6)
 check("RAW knit membrane F10-25, by hand", round(hand, 4), round(kg_of("F10-25", "knit"), 4),
       abs(hand / kg_of("F10-25", "knit") - 1) < 1e-6)
 

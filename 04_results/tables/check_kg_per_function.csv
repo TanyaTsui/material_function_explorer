@@ -2,7 +2,7 @@ check,expected,found,pass
 "glulam beam F01-A, by hand (sag governs)",84.97,84.97,True
 "steel beam F01-A, by hand (I-section, φe = 35)",105.13,105.13,True
 "RAW timber column F03-B, by hand (buckling)",23.69,23.69,True
-"RAW knit membrane F10-25, by hand",0.2222,0.2222,True
+"RAW knit membrane F10-25, by hand",1.2398,1.2398,True
 "clay brick partition F05-C, by hand (largest of three checks)",303.26,303.26,True
 every RAW material is listed in every function,120,120,True
 every sized pair has kg > 0,all > 0,min 0.0946,True
