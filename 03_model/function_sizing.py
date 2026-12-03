@@ -68,7 +68,7 @@ def material_property_ends(materials, end):
                 continue
             if r.property.startswith("phi"):
                 p[r.property] = (r.low + r.high) / 2
-            elif r.property == "rho":
+            elif r.property in ("rho", "solid_fraction"):
                 p[r.property] = r.low if end == "light" else r.high
             else:
                 p[r.property] = r.high if end == "light" else r.low
@@ -149,8 +149,8 @@ def kg_per_function(function_rows, props):
     """(kg per functional unit, governing check) for one material in one function. Values may be arrays of draws; the
     governing check is then the one that governs in most draws. Assumes the material passed `screen`."""
     f = as_row(function_rows)
-    v = {k: np.asarray(props[k], dtype=float) for k in ["rho", "E", "sigma_f", "sigma_c", "sigma_t", "phi_e", "phi_f", "phi_c"]
-         if given(props.get(k))}
+    v = {k: np.asarray(props[k], dtype=float) for k in ["rho", "E", "sigma_f", "sigma_c", "sigma_t", "phi_e", "phi_f", "phi_c",
+                                                         "solid_fraction"] if given(props.get(k))}
     size = {"beam": beam, "beam_depth": beam_depth, "column": column, "panel": panel, "wall": wall,
             "membrane": membrane, "fixed": fixed}[f.archetype]
     checks = size(f, v)                          # {name of check: kg per FU if that check alone decided the size}
@@ -244,9 +244,11 @@ def wall(f, v):
       horizontal load: a line load q (N/m) at a = 1.2 m height on a wall spanning floor to ceiling gives
                       M = q·a·(H − a)/H, which must not exceed σf·t²/6 ÷ γ (partitions);
       sound:          mass ≥ the minimum mass per m² of the single-leaf mass law, so t ≥ m_min ÷ density (partitions).
-    kg per FU = density × t × m² of wall per FU."""
+    kg per FU = density × t × m² of wall per FU. Slenderness sets the outer thickness, not the amount of material, so
+    that check is multiplied by the solid fraction (solid_fraction; 1 if not given).
+    The load checks size the material itself (as a solid section), so the solid fraction does not apply to them."""
     H, g = f.span_m, f.safety_factor
-    checks = {"slenderness": v["rho"] * (H / f.slenderness_limit) * f.per_fu}
+    checks = {"slenderness": v["rho"] * v.get("solid_fraction", 1.0) * (H / f.slenderness_limit) * f.per_fu}
     if given(f.load):
         checks["crushing"] = v["rho"] * (g * f.load * 1e3 / (v["sigma_c"] * 1e6)) * f.per_fu
     if given(f.horizontal_load_kN_m):
@@ -268,5 +270,7 @@ def membrane(f, v):
 
 
 def fixed(f, v):
-    """The product sets the geometry (a 40 mm absorber, a 15 × 70 mm skirting): kg per FU = density × fixed volume."""
-    return {"fixed geometry": v["rho"] * f.volume_per_fu_m3}
+    """The product sets the geometry (a 40 mm absorber, a 15 × 70 mm skirting): kg per FU = density × solid fraction ×
+    fixed volume. The solid fraction (solid_fraction, 1 if not given) is the share of the outer volume that is material,
+    e.g. a 3D-printed panel with an open print pattern."""
+    return {"fixed geometry": v["rho"] * v.get("solid_fraction", 1.0) * f.volume_per_fu_m3}

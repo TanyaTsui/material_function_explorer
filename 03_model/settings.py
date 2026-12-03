@@ -51,8 +51,9 @@ SCALED_UP = "_scaled_up"
 PROPERTY_LEVERS = {"rho": "density ρ", "E": "stiffness E", "sigma_f": "bending strength σf",
                    "sigma_c": "compression strength σc", "sigma_t": "tensile strength σt",
                    "alpha_w": "sound absorption αw", "phi_e": "shape factor φe (stiffness)",
-                   "phi_f": "shape factor φf (bending)", "phi_c": "shape factor φc (columns)"}
-LOWER_IS_BETTER = {"rho"}
+                   "phi_f": "shape factor φf (bending)", "phi_c": "shape factor φc (columns)",
+                   "solid_fraction": "solid fraction"}
+LOWER_IS_BETTER = {"rho", "solid_fraction"}
 PROPERTY_GROUP = "material performance"
 
 

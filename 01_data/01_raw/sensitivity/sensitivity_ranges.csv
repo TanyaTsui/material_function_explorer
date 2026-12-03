@@ -43,9 +43,10 @@ raw_biopol,grid,LCI,location,electricity grid,3.0,1.0,categorical,1;2;3;4;5,-,"d
 raw_biopol,material_use_factor,function-material map,design,material savings,1.0,0.8,linear,,x kg per function,dummy,
 raw_biopol,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,
 raw_biopol,property_factor_rho,function-material map,material performance,density ρ,1.0,0.89,linear,,x rho,materials.csv band (favourable end),"rho 720 kg/m3 × 0.89; band ×0.89–1.11, status partner data"
-raw_biopol,property_factor_E,function-material map,material performance,stiffness E,1.0,1.18,linear,,x E,materials.csv band (favourable end),"E 0.65 GPa × 1.18; band ×0.81–1.18, status partner data (proxy)"
-raw_biopol,property_factor_sigma_f,function-material map,material performance,bending strength σf,1.0,1.5,linear,,x sigma_f,materials.csv band (favourable end),"sigma_f 18.3 MPa × 1.5; band ×0.5–1.5, status estimate"
-raw_biopol,property_factor_sigma_c,function-material map,material performance,compression strength σc,1.0,1.5,linear,,x sigma_c,materials.csv band (favourable end),"sigma_c 18.3 MPa × 1.5; band ×0.5–1.5, status estimate"
+raw_biopol,property_factor_solid_fraction,function-material map,material performance,solid fraction,1.0,0.8,linear,,x solid_fraction,materials.csv band (favourable end),"solid_fraction 0.2 - × 0.8; band ×0.8–1.2, status partner data"
+raw_biopol,property_factor_E,function-material map,material performance,stiffness E,1.0,2.66,linear,,x E,materials.csv band (favourable end),"E 0.65 GPa × 2.66; band ×0.26–2.66, status partner data (proxy)"
+raw_biopol,property_factor_sigma_f,function-material map,material performance,bending strength σf,1.0,1.68,linear,,x sigma_f,materials.csv band (favourable end),"sigma_f 18.3 MPa × 1.68; band ×0.09–1.68, status estimate"
+raw_biopol,property_factor_sigma_c,function-material map,material performance,compression strength σc,1.0,1.68,linear,,x sigma_c,materials.csv band (favourable end),"sigma_c 18.3 MPa × 1.68; band ×0.09–1.68, status estimate"
 raw_biopol,property_factor_phi_e,function-material map,material performance,shape factor φe (stiffness),1.0,2.5,linear,,x phi_e,materials.csv band (favourable end),"phi_e 1 - × 2.5; band ×1–2.5, status assumed"
 raw_biopol,property_factor_phi_f,function-material map,material performance,shape factor φf (bending),1.0,2.5,linear,,x phi_f,materials.csv band (favourable end),"phi_f 1 - × 2.5; band ×1–2.5, status assumed"
 raw_biopol,property_factor_phi_c,function-material map,material performance,shape factor φc (columns),1.0,2.5,linear,,x phi_c,materials.csv band (favourable end),"phi_c 1 - × 2.5; band ×1–2.5, status assumed"
