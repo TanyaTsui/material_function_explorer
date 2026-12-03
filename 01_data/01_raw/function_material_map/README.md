@@ -44,7 +44,7 @@ One row per material and property, with the material fields repeated on every ro
   `used_for_F01` … `used_for_F10` (yes or no, one per function family: a baseline is only sized for the function
   families it is used for according to its product standard; RAW materials are tried everywhere), `used_for_basis`
   (the standard or documented use behind the ticks), `flexible` (1 or 0), `max_length_m`,
-  `stackable`, `outdoor` (not used since all functions are indoors), `lci_file` (the LCI sheet of component 1),
+  `stackable`, `lci_file` (the LCI sheet of component 1),
   `material_note`.
 - Technical service life (used in step 2b): `technical_life_yr` with `technical_life_low_yr` and
   `technical_life_high_yr` (range for the uncertainty analysis), and `technical_life_basis`. Blank means the material

@@ -46,7 +46,7 @@ raw_biopol,property_factor_rho,function-material map,material performance,densit
 raw_biopol,property_factor_solid_fraction,function-material map,material performance,solid fraction,1.0,0.8,linear,,x solid_fraction,materials.csv band (favourable end),"solid_fraction 0.2 - × 0.8; band ×0.8–1.2, status partner data"
 raw_biopol,property_factor_E,function-material map,material performance,stiffness E,1.0,2.66,linear,,x E,materials.csv band (favourable end),"E 0.65 GPa × 2.66; band ×0.26–2.66, status partner data (proxy)"
 raw_biopol,property_factor_sigma_f,function-material map,material performance,bending strength σf,1.0,1.68,linear,,x sigma_f,materials.csv band (favourable end),"sigma_f 32.9 MPa × 1.68; band ×0.09–1.68, status derived (literature ratio)"
-raw_biopol,property_factor_sigma_c,function-material map,material performance,compression strength σc,1.0,1.68,linear,,x sigma_c,materials.csv band (favourable end),"sigma_c 22.0 MPa × 1.68; band ×0.09–1.68, status derived (literature ratio)"
+raw_biopol,property_factor_sigma_c,function-material map,material performance,compression strength σc,1.0,1.68,linear,,x sigma_c,materials.csv band (favourable end),"sigma_c 22 MPa × 1.68; band ×0.09–1.68, status derived (literature ratio)"
 raw_biopol,property_factor_alpha_w,function-material map,material performance,sound absorption αw,1.0,1.3,linear,,x alpha_w,materials.csv band (favourable end),"alpha_w 0.7 - × 1.3; band ×0.7–1.3, status literature (accepted)"
 raw_cfw,offline_impregnation_weight_kg,LCI,manufacturing,offline_impregnation scale-up,100.0,150.0,log,,kg,dummy: x1.5 (no scale-up data for this step),
 raw_cfw,offline_impregnation_power_kW,LCI,manufacturing,offline_impregnation scale-up,0.0003,0.00045,log,,kW,dummy: x1.5 (no scale-up data for this step),
@@ -83,10 +83,11 @@ raw_cfw,grid,LCI,location,electricity grid,3.0,1.0,categorical,1;2;3;4;5,-,"dumm
 raw_cfw,material_use_factor,function-material map,design,material savings,1.0,0.8,linear,,x kg per function,dummy,
 raw_cfw,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,
 raw_cfw,property_factor_rho,function-material map,material performance,density ρ,1.0,0.992,linear,,x rho,materials.csv band (favourable end),"rho 1320 kg/m3 × 0.992; band ×0.992–1.008, status partner data"
+raw_cfw,property_factor_solid_fraction,function-material map,material performance,solid fraction,1.0,0.5,linear,,x solid_fraction,materials.csv band (favourable end),"solid_fraction 0.3 - × 0.5; band ×0.5–1.67, status estimate"
 raw_cfw,property_factor_E,function-material map,material performance,stiffness E,1.0,1.5,linear,,x E,materials.csv band (favourable end),"E 19.3 GPa × 1.5; band ×0.715–1.5, status partner data"
 raw_cfw,property_factor_sigma_f,function-material map,material performance,bending strength σf,1.0,1.5,linear,,x sigma_f,materials.csv band (favourable end),"sigma_f 216 MPa × 1.5; band ×0.715–1.5, status partner data"
 raw_cfw,property_factor_sigma_c,function-material map,material performance,compression strength σc,1.0,1.39,linear,,x sigma_c,materials.csv band (favourable end),"sigma_c 70 MPa × 1.39; band ×0.65–1.39, status derived (literature ratio)"
-raw_cfw,property_factor_alpha_w,function-material map,material performance,sound absorption αw,1.0,2,linear,,x alpha_w,materials.csv band (favourable end),"alpha_w 0.1 - × 2; band ×0.5–2, status literature-assumed"
+raw_cfw,property_factor_alpha_w,function-material map,material performance,sound absorption αw,1.0,1.5,linear,,x alpha_w,materials.csv band (favourable end),"alpha_w 0.1 - × 1.5; band ×0.5–1.5, status literature"
 raw_knit,carding_roving_weight_kg,LCI,manufacturing,carding_roving scale-up,3000.0,4500.0,log,,kg,dummy: x1.5 (no scale-up data for this step),
 raw_knit,carding_roving_power_kW,LCI,manufacturing,carding_roving scale-up,12.0,18.0,log,,kW,dummy: x1.5 (no scale-up data for this step),
 raw_knit,carding_roving_rate_kg_h,LCI,manufacturing,carding_roving scale-up,15.0,30.0,log,,kg/hr,dummy: x2.0 (no scale-up data for this step),
