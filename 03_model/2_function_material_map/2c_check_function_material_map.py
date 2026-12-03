@@ -54,7 +54,7 @@ check("steel beam F01-A, by hand (I-section, φe = 35)", round(hand, 2), round(k
       abs(hand / kg_of("F01-A", "steel") - 1) < 1e-6)
 
 # Reclaimed timber column, office: 90 kN, 4 m, Euler buckling with γ = 1.5 on a solid square.
-E_t, rho_t, sc_t = 11e9, 480, 21e6
+E_t, rho_t, sc_t = prop("timber", "E") * 1e9, prop("timber", "rho"), prop("timber", "sigma_c") * 1e6
 a_buckle = (12 * 1.5 * 90e3 * 4**2 / (np.pi**2 * E_t)) ** 0.25
 a_crush = np.sqrt(1.5 * 90e3 / sc_t)
 hand = rho_t * max(a_buckle, a_crush) ** 2 * 4

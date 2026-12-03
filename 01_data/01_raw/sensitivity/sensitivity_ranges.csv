@@ -151,8 +151,8 @@ raw_timber,eol_pct_reuse,LCI,circularity,end-of-life routes,5.0,10.0,linear,,%,"
 raw_timber,grid,LCI,location,electricity grid,3.0,1.0,categorical,1;2;3;4;5,-,"dummy shortlist: 1 NO, 2 FR, 3 NL, 4 DE, 5 PL; improved = NO",to replace by a shortlist from the ecoinvent ranking (rank_electricity_grids.py)
 raw_timber,material_use_factor,function-material map,design,material savings,1.0,0.8,linear,,x kg per function,dummy,
 raw_timber,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,
-raw_timber,property_factor_rho,function-material map,material performance,density ρ,1.0,0.9,linear,,x rho,materials.csv band (favourable end),"rho 480 kg/m3 × 0.9; band ×0.9–1.1, status measured"
-raw_timber,property_factor_E,function-material map,material performance,stiffness E,1.0,1,linear,,x E,materials.csv band (favourable end),"E 11 GPa × 1; band ×0.8–1, status literature"
+raw_timber,property_factor_rho,function-material map,material performance,density ρ,1.0,0.89,linear,,x rho,materials.csv band (favourable end),"rho 415 kg/m3 × 0.89; band ×0.89–1.11, status literature"
+raw_timber,property_factor_E,function-material map,material performance,stiffness E,1.0,1.38,linear,,x E,materials.csv band (favourable end),"E 12.9 GPa × 1.38; band ×0.6–1.38, status partner data"
 raw_timber,property_factor_sigma_f,function-material map,material performance,bending strength σf,1.0,1,linear,,x sigma_f,materials.csv band (favourable end),"sigma_f 24 MPa × 1; band ×0.8–1, status literature"
 raw_timber,property_factor_sigma_c,function-material map,material performance,compression strength σc,1.0,1,linear,,x sigma_c,materials.csv band (favourable end),"sigma_c 21 MPa × 1; band ×0.8–1, status literature"
-raw_timber,property_factor_alpha_w,function-material map,material performance,sound absorption αw,1.0,1.5,linear,,x alpha_w,materials.csv band (favourable end),"alpha_w 0.1 - × 1.5; band ×0.5–1.5, status literature-assumed"
+raw_timber,property_factor_alpha_w,function-material map,material performance,sound absorption αw,1.0,1.5,linear,,x alpha_w,materials.csv band (favourable end),"alpha_w 0.1 - × 1.5; band ×0.5–1.5, status literature"

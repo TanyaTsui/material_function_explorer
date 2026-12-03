@@ -1,7 +1,7 @@
 check,expected,found,pass
 "glulam beam F01-A, by hand (sag governs)",84.97,84.97,True
 "steel beam F01-A, by hand (I-section, φe = 35)",105.13,105.13,True
-"RAW timber column F03-B, by hand (buckling)",29.67,29.67,True
+"RAW timber column F03-B, by hand (buckling)",23.69,23.69,True
 "RAW knit membrane F10-25, by hand",0.2222,0.2222,True
 "clay brick partition F05-C, by hand (largest of three checks)",303.26,303.26,True
 every RAW material is listed in every function,120,120,True
@@ -16,7 +16,7 @@ draws (arrays) give the same kg as single values,84.9733,84.9733,True
 cotton canvas F10-25: ceil(25/10) − 1 = 2 replacements,2,2,True
 "stored carbon, virgin softwood F06-25 (Guest, rotation 80, 25 yr), by hand",0.622,0.637,True
 GWP_bio formula reproduces Guest et al. Table 1 (121 values),≤ 0.015,max difference 0.010,True
-"stored carbon, reclaimed timber F06-25 (delay of 25 yr), by hand",-0.981,-0.981,True
+"stored carbon, reclaimed timber F06-25 (delay of 25 yr), by hand",-0.804,-0.804,True
 total = sum of the modules (climate change),equal,max difference 1.8e-12,True
 total incl. D − total excl. D = module D (climate change),equal,max difference 2e-12,True
 every RAW prototype row has a scaled-up row,78,78,True
