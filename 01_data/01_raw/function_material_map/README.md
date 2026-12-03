@@ -71,4 +71,4 @@ panels ÷ 0.8). Reinforced concrete σf and σt are derived for the whole sectio
 
 ## Partner-data coverage (RAW rows)
 
-`partner_data` says whether the partner files in `02_docs/partner_data` cover a RAW property: `data`, `partial`, `none` or `not applicable`. `partner_data_note` says what the files give and where. Checked 1 Dec 2026 against: all_RAW_cases_partner_info.xlsx, biopol_fromElifteria.docx, knit_fromYuliya_261201.xlsx (+ explanation pdf), timber_fromAmin.xlsx. Empty for baseline materials.
+`partner_data` says whether the partner files in `02_docs/partner_data` cover a RAW property: `data`, `partial`, `none` or `not applicable`. `partner_data_note` says what the files give and where. Checked 1 Dec 2026 against: all_RAW_cases_partner_info.xlsx, biopol_fromElifteria.docx, knit_fromYuliya_261201.xlsx (+ explanation pdf), timber_fromAmin.xlsx; 3 Dec 2026 also biopol_fromCarl_May2026.xlsx and biopol_strengthTesting_fromGabriella_Feb2026.xlsx. The biopolymer's density, stiffness and strengths are material-level (the printed bead); its print pattern belongs in the shape factors. Empty for baseline materials.
