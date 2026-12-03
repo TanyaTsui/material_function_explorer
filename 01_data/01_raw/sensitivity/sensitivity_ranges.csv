@@ -153,6 +153,6 @@ raw_timber,material_use_factor,function-material map,design,material savings,1.0
 raw_timber,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,
 raw_timber,property_factor_rho,function-material map,material performance,density ρ,1.0,0.89,linear,,x rho,materials.csv band (favourable end),"rho 415 kg/m3 × 0.89; band ×0.89–1.11, status literature"
 raw_timber,property_factor_E,function-material map,material performance,stiffness E,1.0,1.38,linear,,x E,materials.csv band (favourable end),"E 12.9 GPa × 1.38; band ×0.6–1.38, status partner data"
-raw_timber,property_factor_sigma_f,function-material map,material performance,bending strength σf,1.0,1,linear,,x sigma_f,materials.csv band (favourable end),"sigma_f 24 MPa × 1; band ×0.8–1, status literature"
-raw_timber,property_factor_sigma_c,function-material map,material performance,compression strength σc,1.0,1,linear,,x sigma_c,materials.csv band (favourable end),"sigma_c 21 MPa × 1; band ×0.8–1, status literature"
+raw_timber,property_factor_sigma_f,function-material map,material performance,bending strength σf,1.0,1.67,linear,,x sigma_f,materials.csv band (favourable end),"sigma_f 27 MPa × 1.67; band ×0.519–1.67, status derived (strength class from partner stiffness)"
+raw_timber,property_factor_sigma_c,function-material map,material performance,compression strength σc,1.0,1.32,linear,,x sigma_c,materials.csv band (favourable end),"sigma_c 22 MPa × 1.32; band ×0.727–1.32, status derived (strength class from partner stiffness)"
 raw_timber,property_factor_alpha_w,function-material map,material performance,sound absorption αw,1.0,1.5,linear,,x alpha_w,materials.csv band (favourable end),"alpha_w 0.1 - × 1.5; band ×0.5–1.5, status literature"
