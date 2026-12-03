@@ -52,9 +52,9 @@ One row per material and property, with the material fields repeated on every ro
   from literature only (cotton canvas 10 yr, and knit hemp by proxy); where there is none, a blanket 15 yr (biopol,
   mycelium).
 - Property fields: `property` (`rho` kg/m³, `E` GPa, `sigma_f` / `sigma_c` / `sigma_t` MPa, `alpha_w`, the shape
-  factors `phi_e`, `phi_f`, `phi_c` for steel and aluminium sections and for the 3D-printed biopolymer, CFW and knit; RAW timber
-  is sized as a solid section like the timber baselines). `solid_fraction` (the 3D-printed biopolymer): share of the outer volume that is material, used where geometry, not load,
-  sets the size (fixed-geometry products, the slenderness check of walls). A status ending in "(not used)" marks a value no function of that
+  factors `phi_e`, `phi_f`, `phi_c` for steel and aluminium sections, which are sold as standard profiles; every other
+  material, RAW included, is sized as a solid section). `solid_fraction` (the 3D-printed biopolymer): share of the outer volume that is material, the member is sized as solid, then its mass ×
+  solid fraction for sag, bending, buckling and geometry-set sizes, not for crushing, tension or the mass law (function_sizing.py). A status ending in "(not used)" marks a value no function of that
   material uses (shown grey in the artifact), `low`, `high`, `unit`, `basis`, `status`, `sources`, `source_urls`, `property_note`.
   RAW rows have one value (low = high) and keep their uncertainty bands as `low_factor` / `high_factor`.
 

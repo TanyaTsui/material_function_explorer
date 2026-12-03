@@ -11,13 +11,13 @@ decorative variants (25 / 5 / 1 yr) give the same kg,0 difference,max 0,True
 structural kg does not fall from residential to office to public,all,0 exceptions,True
 every function has at least 2 baselines that pass,≥ 2,all ≥ 2,True
 draws (arrays) give the same kg as single values,84.9733,84.9733,True
-"prototype biopol F06-25, 1 replacement, by hand",61.804,61.804,True
-"scaled-up biopol F06-25, 1 repair of 10 %, by hand",16.605,16.605,True
+"prototype biopol F06-25, 1 replacement, by hand",12.361,12.361,True
+"scaled-up biopol F06-25, 1 repair of 10 %, by hand",3.321,3.321,True
 cotton canvas F10-25: ceil(25/10) − 1 = 2 replacements,2,2,True
 "stored carbon, virgin softwood F06-25 (Guest, rotation 80, 25 yr), by hand",0.622,0.637,True
 GWP_bio formula reproduces Guest et al. Table 1 (121 values),≤ 0.015,max difference 0.010,True
 "stored carbon, reclaimed timber F06-25 (delay of 25 yr), by hand",-0.981,-0.981,True
-total = sum of the modules (climate change),equal,max difference 9.1e-13,True
-total incl. D − total excl. D = module D (climate change),equal,max difference 1.8e-12,True
+total = sum of the modules (climate change),equal,max difference 1.8e-12,True
+total incl. D − total excl. D = module D (climate change),equal,max difference 2e-12,True
 every RAW prototype row has a scaled-up row,74,74,True
 no replacement or repair in the 5-yr and 1-yr variants,0,0,True
