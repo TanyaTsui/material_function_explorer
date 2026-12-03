@@ -82,10 +82,10 @@ raw_cfw,eol_pct_reuse,LCI,circularity,end-of-life routes,0.0,5.0,linear,,%,"dumm
 raw_cfw,grid,LCI,location,electricity grid,3.0,1.0,categorical,1;2;3;4;5,-,"dummy shortlist: 1 NO, 2 FR, 3 NL, 4 DE, 5 PL; improved = NO",to replace by a shortlist from the ecoinvent ranking (rank_electricity_grids.py)
 raw_cfw,material_use_factor,function-material map,design,material savings,1.0,0.8,linear,,x kg per function,dummy,
 raw_cfw,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,
-raw_cfw,property_factor_rho,function-material map,material performance,density ρ,1.0,0.95,linear,,x rho,materials.csv band (favourable end),"rho 1300 kg/m3 × 0.95; band ×0.95–1.05, status literature"
-raw_cfw,property_factor_E,function-material map,material performance,stiffness E,1.0,1.2,linear,,x E,materials.csv band (favourable end),"E 25 GPa × 1.2; band ×0.6–1.2, status estimate"
-raw_cfw,property_factor_sigma_f,function-material map,material performance,bending strength σf,1.0,1.2,linear,,x sigma_f,materials.csv band (favourable end),"sigma_f 200 MPa × 1.2; band ×0.6–1.2, status estimate"
-raw_cfw,property_factor_sigma_c,function-material map,material performance,compression strength σc,1.0,1.2,linear,,x sigma_c,materials.csv band (favourable end),"sigma_c 120 MPa × 1.2; band ×0.6–1.2, status estimate"
+raw_cfw,property_factor_rho,function-material map,material performance,density ρ,1.0,0.992,linear,,x rho,materials.csv band (favourable end),"rho 1320 kg/m3 × 0.992; band ×0.992–1.008, status partner data"
+raw_cfw,property_factor_E,function-material map,material performance,stiffness E,1.0,1.5,linear,,x E,materials.csv band (favourable end),"E 19.3 GPa × 1.5; band ×0.715–1.5, status partner data"
+raw_cfw,property_factor_sigma_f,function-material map,material performance,bending strength σf,1.0,1.5,linear,,x sigma_f,materials.csv band (favourable end),"sigma_f 216 MPa × 1.5; band ×0.715–1.5, status partner data"
+raw_cfw,property_factor_sigma_c,function-material map,material performance,compression strength σc,1.0,1.39,linear,,x sigma_c,materials.csv band (favourable end),"sigma_c 70 MPa × 1.39; band ×0.65–1.39, status derived (literature ratio)"
 raw_cfw,property_factor_alpha_w,function-material map,material performance,sound absorption αw,1.0,2,linear,,x alpha_w,materials.csv band (favourable end),"alpha_w 0.1 - × 2; band ×0.5–2, status literature-assumed"
 raw_knit,carding_roving_weight_kg,LCI,manufacturing,carding_roving scale-up,3000.0,4500.0,log,,kg,dummy: x1.5 (no scale-up data for this step),
 raw_knit,carding_roving_power_kW,LCI,manufacturing,carding_roving scale-up,12.0,18.0,log,,kW,dummy: x1.5 (no scale-up data for this step),
