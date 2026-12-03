@@ -1,4 +1,4 @@
-case,parameter,lives_in,group,lever,prototype,improved,scale,options,unit,source,note
+﻿case,parameter,lives_in,group,lever,prototype,improved,scale,options,unit,source,note
 raw_biopol,milling_weight_kg,LCI,manufacturing,milling scale-up,160.0,1500.0,log,,kg,scaled-up sheet (v19 scale-up assumptions),
 raw_biopol,milling_power_kW,LCI,manufacturing,milling scale-up,2.0,30.0,log,,kW,scaled-up sheet (v19 scale-up assumptions),
 raw_biopol,milling_rate_kg_h,LCI,manufacturing,milling scale-up,3.0,1000.0,log,,kg/hr,scaled-up sheet (v19 scale-up assumptions),
@@ -118,6 +118,7 @@ raw_knit,material_use_factor,function-material map,design,material savings,1.0,0
 raw_knit,service_life_factor,function-material map,circularity,service life,1.0,1.5,linear,,x service life,dummy,
 raw_knit,property_factor_rho,function-material map,material performance,density ρ,1.0,1,linear,,x rho,materials.csv band (favourable end),"rho 72.9 kg/m3 × 1; band ×1–1, status partner data"
 raw_knit,property_factor_sigma_t,function-material map,material performance,tensile strength σt,1.0,1.51,linear,,x sigma_t,materials.csv band (favourable end),"sigma_t 0.588 MPa × 1.51; band ×0.77–1.51, status partner data"
+raw_knit,property_factor_m_layer,function-material map,material performance,areal mass of one layer,1.0,0.571,linear,,x m_layer,materials.csv band (favourable end),"m_layer 0.219 kg/m2 × 0.571; band ×0.571–2.0, status partner data"
 raw_timber,ct_scanning_weight_kg,LCI,manufacturing,ct_scanning scale-up,2500.0,10000.0,log,,kg,scaled-up sheet (v19 scale-up assumptions),
 raw_timber,ct_scanning_power_kW,LCI,manufacturing,ct_scanning scale-up,10.0,50.0,log,,kW,scaled-up sheet (v19 scale-up assumptions),
 raw_timber,ct_scanning_rate_kg_h,LCI,manufacturing,ct_scanning scale-up,940.0,10000.0,log,,kg/hr,scaled-up sheet (v19 scale-up assumptions),

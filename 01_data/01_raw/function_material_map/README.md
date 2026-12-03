@@ -17,7 +17,8 @@ The 10 functions the RAW products are meant for, each in variants:
 |---|---|---|
 | Structural | F01 beam, F02 joists, F03 column, F04 load-bearing wall | residential A (-A), office B (-B), public C3 (-C): loads from EN 1991-1-1 Table 6.2, spans and storey heights per use |
 | Non-load-bearing | F05 interior partition | residential, office, public (-A, -B, -C): height, horizontal line load, sound class, service life |
-| Decorative | F06 wall lining board, F07 ceiling panel, F08 acoustic absorber, F09 skirting, F10 interior tensioned membrane | residential 25 yr, commercial 5 yr, temporary 1 yr (-25, -5, -1): same size, different required service life |
+| Decorative | F06 wall lining board, F07 ceiling panel, F08 acoustic absorber, F09 skirting | residential 25 yr, commercial 5 yr, temporary 1 yr (-25, -5, -1): same size, different required service life |
+| Decorative | F10 interior membrane | commercial 5 yr, tensioned at 2 kN/m (-5); temporary 1 yr, decorative, holding only its own weight (-1) |
 
 Columns:
 
@@ -54,7 +55,7 @@ One row per material and property, with the material fields repeated on every ro
 - Property fields: `property` (`rho` kg/m³, `E` GPa, `sigma_f` / `sigma_c` / `sigma_t` MPa, `alpha_w`, the shape
   factors `phi_e`, `phi_f`, `phi_c` for steel and aluminium sections, which are sold as standard profiles; every other
   material, RAW included, is sized as a solid section). `solid_fraction` (the 3D-printed biopolymer): share of the outer volume that is material, the member is sized as solid, then its mass ×
-  solid fraction for sag, bending, buckling and geometry-set sizes, not for crushing, tension or the mass law (function_sizing.py). A status ending in "(not used)" marks a value no function of that
+  solid fraction for sag, bending, buckling and geometry-set sizes, not for crushing, tension or the mass law (function_sizing.py). `m_layer` (fabrics, kg/m²): areal mass of one layer; a membrane weighs at least one layer, whatever its load needs. A status ending in "(not used)" marks a value no function of that
   material uses (shown grey in the artifact), `low`, `high`, `unit`, `basis`, `status`, `sources`, `source_urls`, `property_note`.
   RAW rows have one value (low = high) and keep their uncertainty bands as `low_factor` / `high_factor`.
 

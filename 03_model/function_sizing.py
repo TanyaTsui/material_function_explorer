@@ -14,7 +14,7 @@ material the archetype finds the smallest section that passes all its checks, an
 There are two kinds of checks:
   - stiffness: the sag under the load stays within span ÷ n (e.g. L/300). Uses Young's modulus E, no safety factor.
   - strength: the stress stays below strength ÷ γ (γ = safety factor, 1.5; 5 for membranes). Uses σf, σc or σt.
-The check that needs the biggest section governs.
+The check that needs the biggest section governs. A fabric membrane also weighs at least one layer of the fabric.
 
 Simplifications (stated in functions.csv for each function): simply supported members, characteristic loads without
 load factors, self-weight of the member ignored, mean property values, solid rectangular or square sections unless the
@@ -68,7 +68,7 @@ def material_property_ends(materials, end):
                 continue
             if r.property.startswith("phi"):
                 p[r.property] = (r.low + r.high) / 2
-            elif r.property in ("rho", "solid_fraction"):
+            elif r.property in ("rho", "solid_fraction", "m_layer"):
                 p[r.property] = r.low if end == "light" else r.high
             else:
                 p[r.property] = r.high if end == "light" else r.low
@@ -158,7 +158,7 @@ def kg_per_function(function_rows, props):
     governing check is then the one that governs in most draws. Assumes the material passed `screen`."""
     f = as_row(function_rows)
     v = {k: np.asarray(props[k], dtype=float) for k in ["rho", "E", "sigma_f", "sigma_c", "sigma_t", "phi_e", "phi_f", "phi_c",
-                                                         "solid_fraction"] if given(props.get(k))}
+                                                         "solid_fraction", "m_layer"] if given(props.get(k))}
     size = {"beam": beam, "beam_depth": beam_depth, "column": column, "panel": panel, "wall": wall,
             "membrane": membrane, "fixed": fixed}[f.archetype]
     checks = size(f, v)                          # {name of check: kg per FU if that check alone decided the size}
@@ -272,9 +272,13 @@ def wall(f, v):
 def membrane(f, v):
     """1 m² of membrane carrying a tension T (N/m) in its plane; thickness t = γ·T / σt.
     Fabrics are entered as bulk values (areal mass ÷ thickness, strip strength ÷ thickness), so this works for them too.
-    kg per FU = density × t × m² per FU."""
+    kg per FU = density × t × m² per FU, but at least one layer of the fabric (m_layer, kg/m²): a lighter load than one
+    layer can carry does not make the fabric thinner."""
     t = f.safety_factor * f.load * 1e3 / (v["sigma_t"] * 1e6)
-    return {"tensile strength": v["rho"] * t * f.per_fu}
+    checks = {"tensile strength": v["rho"] * t * f.per_fu}
+    if "m_layer" in v:                           # a fabric comes in whole layers: never lighter than one layer
+        checks["one layer"] = np.broadcast_to(v["m_layer"] * f.per_fu, np.shape(checks["tensile strength"]))
+    return checks
 
 
 def fixed(f, v):

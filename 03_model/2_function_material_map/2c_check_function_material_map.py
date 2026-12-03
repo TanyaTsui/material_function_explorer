@@ -61,10 +61,15 @@ hand = rho_t * max(a_buckle, a_crush) ** 2 * 4
 check("RAW timber column F03-B, by hand (buckling)", round(hand, 2), round(kg_of("F03-B", "timber"), 2),
       abs(hand / kg_of("F03-B", "timber") - 1) < 1e-6)
 
-# Knit membrane: t = γ·T/σt = 5 × 2000 / σt; kg = density × t.
-hand = prop("knit", "rho") * 5 * 2000 / (prop("knit", "sigma_t") * 1e6)
-check("RAW knit membrane F10-25, by hand", round(hand, 4), round(kg_of("F10-25", "knit"), 4),
-      abs(hand / kg_of("F10-25", "knit") - 1) < 1e-6)
+# Knit membrane, commercial: t = γ·T/σt = 5 × 2000 / σt; kg = density × t, or one layer if that is heavier.
+hand = max(prop("knit", "rho") * 5 * 2000 / (prop("knit", "sigma_t") * 1e6), prop("knit", "m_layer"))
+check("RAW knit membrane F10-5, by hand", round(hand, 4), round(kg_of("F10-5", "knit"), 4),
+      abs(hand / kg_of("F10-5", "knit") - 1) < 1e-6)
+
+# Temporary decorative membrane: no load, so every fabric weighs exactly one layer.
+for mat in ["knit", "cotton_canvas", "pvc_polyester"]:
+    check(f"{mat} membrane F10-1 = one layer", round(prop(mat, "m_layer"), 4), round(kg_of("F10-1", mat), 4),
+          np.isclose(prop(mat, "m_layer"), kg_of("F10-1", mat)))
 
 # Clay brick partition, public, 3.7 m high: the largest of the mass law (150 kg/m²), slenderness (t = 3.7/27) and
 # bending under 1.0 kN/m at 1.2 m height (M = q·a·(H − a)/H, t = √(6·M·γ/σf)).
@@ -83,8 +88,9 @@ inside = (ok.kg_low <= ok.kg_per_fu * (1 + 1e-9)) & (ok.kg_per_fu <= ok.kg_high 
 check("light ≤ mid ≤ heavy mass for every sized pair", "all", f"{(~inside).sum()} exceptions", inside.all())
 
 deco = ok[ok.role == "Decorative"].assign(base=lambda t: t.function_id.str.split("-").str[0])
+deco = deco[deco.base != "F10"]                 # F10 variants differ in load too (tensioned vs decorative only)
 spread = deco.groupby(["base", "material_id"]).kg_per_fu.agg(lambda x: x.max() - x.min())
-check("decorative variants (25 / 5 / 1 yr) give the same kg", "0 difference", f"max {spread.max():.3g}",
+check("decorative variants F06–F09 (25 / 5 / 1 yr) give the same kg", "0 difference", f"max {spread.max():.3g}",
       spread.max() < 1e-9)
 
 st = ok[ok.role == "Structural"].assign(base=lambda t: t.function_id.str.split("-").str[0],
@@ -141,9 +147,9 @@ hand = k * per_kg(case, ALL) + 1 * s.REPAIR_SHARE * k * (per_kg(case, MADE) + pe
 check("scaled-up biopol F06-25, 1 repair of 10 %, by hand", round(hand, 3), round(result("F06-25", case), 3),
       np.isclose(hand, result("F06-25", case)))
 
-# cotton canvas, residential membrane: 25 yr required, 10 yr technical life → 2 replacements
-n = total[(total.function_id == "F10-25") & (total.case_id == "baseline_cotton_canvas")].replacements_or_repairs.iloc[0]
-check("cotton canvas F10-25: ceil(25/10) − 1 = 2 replacements", 2, int(n), n == 2)
+# cotton canvas, commercial membrane: 5 yr required, 10 yr technical life → no replacement
+n = total[(total.function_id == "F10-5") & (total.case_id == "baseline_cotton_canvas")].replacements_or_repairs.iloc[0]
+check("cotton canvas F10-5: ceil(5/10) − 1 = 0 replacements", 0, int(n), n == 0)
 
 # stored carbon, virgin softwood lining for 25 years: Guest et al. at 80-yr rotation, between 20 yr (0.18) and 30 yr (0.10)
 co2 = unit[(unit.case_id == "baseline_sawn_softwood") & (unit.module == "in product")].value.iloc[0]
