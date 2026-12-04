@@ -325,10 +325,10 @@ raw_biopol_scaled_up,cff_other_plant_based_Qsin_Qp,1.0,,archetype 'Other plant-b
 raw_biopol_scaled_up,cff_other_plant_based_Qsout_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
 raw_biopol_scaled_up,cff_other_plant_based_X_el,0.15,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
 raw_biopol_scaled_up,cff_other_plant_based_X_heat,0.26,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
-raw_biopol_scaled_up,cff_other_plant_based_incineration,0.95,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_biopol_scaled_up,cff_other_plant_based_incineration,0.8,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
 raw_biopol_scaled_up,cff_other_plant_based_mass_share,1.0,,cff_inputs.csv
-raw_biopol_scaled_up,cff_other_plant_based_recycling,0.0,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
-raw_biopol_scaled_up,cff_other_plant_based_reuse,0.0,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_biopol_scaled_up,cff_other_plant_based_recycling,0.15,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_biopol_scaled_up,cff_other_plant_based_reuse,0.05,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
 raw_cfw,cff_coated_fabrics_and_composites_A,0.5,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
 raw_cfw,cff_coated_fabrics_and_composites_B,0.0,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
 raw_cfw,cff_coated_fabrics_and_composites_LHV,20.0,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
@@ -347,10 +347,10 @@ raw_cfw_scaled_up,cff_coated_fabrics_and_composites_Qsin_Qp,0.5,,archetype 'Coat
 raw_cfw_scaled_up,cff_coated_fabrics_and_composites_Qsout_Qp,0.5,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
 raw_cfw_scaled_up,cff_coated_fabrics_and_composites_X_el,0.15,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
 raw_cfw_scaled_up,cff_coated_fabrics_and_composites_X_heat,0.26,,archetype 'Coated fabrics and composites' (assumption): A: plastics 0.5; mostly incinerated (NMD); Q and LHV assumptions
-raw_cfw_scaled_up,cff_coated_fabrics_and_composites_incineration,1.0,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_cfw_scaled_up,cff_coated_fabrics_and_composites_incineration,0.8095238095238095,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
 raw_cfw_scaled_up,cff_coated_fabrics_and_composites_mass_share,1.0,,cff_inputs.csv
-raw_cfw_scaled_up,cff_coated_fabrics_and_composites_recycling,0.0,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
-raw_cfw_scaled_up,cff_coated_fabrics_and_composites_reuse,0.0,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_cfw_scaled_up,cff_coated_fabrics_and_composites_recycling,0.14285714285714285,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_cfw_scaled_up,cff_coated_fabrics_and_composites_reuse,0.047619047619047616,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
 raw_knit,cff_other_plant_based_A,0.8,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
 raw_knit,cff_other_plant_based_B,0.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
 raw_knit,cff_other_plant_based_LHV,16.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
@@ -369,10 +369,10 @@ raw_knit_scaled_up,cff_other_plant_based_Qsin_Qp,1.0,,archetype 'Other plant-bas
 raw_knit_scaled_up,cff_other_plant_based_Qsout_Qp,1.0,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
 raw_knit_scaled_up,cff_other_plant_based_X_el,0.15,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
 raw_knit_scaled_up,cff_other_plant_based_X_heat,0.26,,archetype 'Other plant-based' (assumption): A: textiles default 0.8; LHV assumption
-raw_knit_scaled_up,cff_other_plant_based_incineration,0.95,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_knit_scaled_up,cff_other_plant_based_incineration,0.8,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
 raw_knit_scaled_up,cff_other_plant_based_mass_share,1.0,,cff_inputs.csv
-raw_knit_scaled_up,cff_other_plant_based_recycling,0.0,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
-raw_knit_scaled_up,cff_other_plant_based_reuse,0.0,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_knit_scaled_up,cff_other_plant_based_recycling,0.15,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_knit_scaled_up,cff_other_plant_based_reuse,0.05,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
 raw_timber,cff_solid_wood_A,0.8,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
 raw_timber,cff_solid_wood_B,0.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
 raw_timber,cff_solid_wood_LHV,18.5,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
@@ -391,7 +391,7 @@ raw_timber_scaled_up,cff_solid_wood_Qsin_Qp,1.0,,"archetype 'Solid wood' (assump
 raw_timber_scaled_up,cff_solid_wood_Qsout_Qp,1.0,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
 raw_timber_scaled_up,cff_solid_wood_X_el,0.15,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
 raw_timber_scaled_up,cff_solid_wood_X_heat,0.26,,"archetype 'Solid wood' (assumption): A: wood (pallet) 0.8 in Annex C; LHV 18.5 MJ/kg dry (EGGER MDF EPD); efficiencies 26.1 % heat, 14.5 % electricity (best wood Holzfaser EPD, MSWI)"
-raw_timber_scaled_up,cff_solid_wood_incineration,0.8,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_timber_scaled_up,cff_solid_wood_incineration,0.1,eol_pct_incineration/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
 raw_timber_scaled_up,cff_solid_wood_mass_share,1.0,,cff_inputs.csv
-raw_timber_scaled_up,cff_solid_wood_recycling,0.1,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
-raw_timber_scaled_up,cff_solid_wood_reuse,0.05,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_timber_scaled_up,cff_solid_wood_recycling,0.35,eol_pct_recycling/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
+raw_timber_scaled_up,cff_solid_wood_reuse,0.5,eol_pct_reuse/(eol_pct_recycling+eol_pct_reuse+eol_pct_incineration+eol_pct_landfill),the end-of-life parameters of the LCI sheet
