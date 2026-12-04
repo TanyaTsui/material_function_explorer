@@ -26,6 +26,33 @@ C3–C4, per kg of product. The file name is the case id used everywhere in the 
 - The exchange tables got the header `comment` on their notes column.
 - Check: component 1 gives the same results for the four RAW cases as the old `raw_<product>_prototype` rows.
 
+## Changes on 4 Dec 2026 (later: grid, timber 3D scanning)
+
+- Grid switch in all four RAW sheets: `grid` 1 = CH (the European low-voltage grid with the lowest climate change
+  per kWh in ecoinvent 3.12, from rank_electricity_grids.py), 2 = European average (`market group for electricity,
+  low voltage`, RER). Prototype 2 (was 3 = NL of a dummy five-grid shortlist). Check at import that the RER market
+  group exists in the premise 2050 databases. Previous files: `archive/raw_<case>_before_grid_2026-12-04.xlsx`.
+- raw_timber: 3D scanning step removed (Tanya); cutting now takes the CT scanning output.
+
+## Changes on 4 Dec 2026 (raw_timber, Tallinn workshop)
+
+Source: Johannes's submission "Wood, Professional assessment" (Tallinn workshop, 23 Oct 2026,
+`02_docs/partner_data/all_TallinnWorkshop_LCIinputs.xlsx`); decisions by Tanya. Previous file:
+`archive/raw_timber_before_workshop_2026-12-04.xlsx`.
+
+- CT scanning (prototype): machine weight 500 kg (200–1000), throughput 8,000 kg/h (4,000–16,000), life 50,000 h
+  (16,000–70,000), yield 100 %: Johannes. Power 50 kW (30–100): Johannes's own guess, within the rated power of CT
+  scanners (50–100 kVA, NREL 2024).
+- New step `raw_timber, cutting` between 3D scanning and planing: 100 kg, 3 kW, 170 kg/h, 30,000 h (Johannes);
+  yield 80 % (70–90 %) from Amin, who does the timber allocation (Johannes's 66 % not used).
+- Dowels: virgin hardwood (`market for sawnwood, hardwood, raw, dried (u=10%)`, RER, 675.84 kg/m3 as in
+  baseline_sawn_hardwood_oak) instead of virgin softwood; parameter `soft_wood_virgin_share_pct` renamed
+  `hard_wood_virgin_share_pct`.
+- Scaled-up ends (sensitivity_ranges.csv): CT as an industrial log CT scanner (MiCROTEC CT Log: 60–160 m/min, 24/7),
+  throughput 16,200 kg/h, life 87,600 h; weight 10,000 kg and power 50 kW stay v19 assumptions (no public source).
+  End of life (landfill / incineration / recycling / reuse) 5 / 10 / 35 / 50 % from Johannes. Technical life 50 yr
+  (40–60) in materials.csv, same in both scenarios.
+
 ## Changes on 24 Nov 2026 (move to this repository)
 
 - Each RAW workbook (`raw_<product>.xlsx`, with a prototype and a scaled-up sheet) was split into two files, one per

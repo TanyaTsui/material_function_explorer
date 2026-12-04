@@ -14,3 +14,13 @@ Both have `source`, `flag` and `note` columns:
   steel row for reinforced concrete (added by hand).
 - **RAW cases**: written by hand on 24 Nov 2026 from the RAW LCI sheets (same rows for prototype and scaled-up).
   To check, especially the rows flagged "closest archetype" or "conservative".
+
+## Recipe options (3 Dec 2026)
+
+`bioc_recipe_options.csv`: for a RAW case whose LCI has a recipe (so far only `raw_biopol`), one row per ingredient
+the recipe can choose: `role` (binder, filler or additive), `option` (the value of `binder_id` or of
+`filler_a_id` / `filler_b_id` in the LCI sheet), `key` (the suffix of the binder's `*_per_kg_binder_<key>` parameters),
+`carbon_archetype` and `carbon_origin` (virgin: Guest GWP_bio by rotation; secondary: delay factor). Read by
+`03_model/stored_carbon.py`, which works out the product's composition from the recipe parameters draw by draw
+(components 3 and 4). The prototype rows of `bioc_inputs.csv` (steps 1d and 2b) are the same recipe at its
+prototype values; `stored_carbon.py` checks that they agree.

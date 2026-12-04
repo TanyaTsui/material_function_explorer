@@ -1,0 +1,13 @@
+case_id,role,option,key,constituent,carbon_archetype,carbon_origin,note
+raw_biopol,binder,1,pea,pea protein isolate,Cellulose fibres and stalks,virgin,"as bioc_inputs.csv: annual crop; protein has about 0.5 kg C/kg, so 0.44 is on the low side (conservative for RAW)"
+raw_biopol,binder,2,soy,soy protein isolate,Cellulose fibres and stalks,virgin,"annual crop, as pea"
+raw_biopol,binder,3,agar,agar,Cellulose fibres and stalks,virgin,"cultivated seaweed, harvested within a year (Zhang et al. 2024): closest archetype (annual regrowth); agar is a polysaccharide, about 0.4–0.44 kg C/kg"
+raw_biopol,binder,4,glue,bone glue,Cellulose fibres and stalks,secondary,"slaughterhouse by-product (burden-free in the LCI, like the waste fillers), so the delay factor; collagen has about 0.5 kg C/kg, so 0.44 is on the low side (closest archetype, conservative)"
+raw_biopol,filler,1,,bark,"Wood, softwood",secondary,sawmill co-product (as sawdust)
+raw_biopol,filler,2,,sawdust (dry mass),"Wood, softwood",secondary,"as bioc_inputs.csv: sawmill co-product (wood flour is milled sawdust)"
+raw_biopol,filler,3,,cellulose fibres,Cellulose fibres and stalks,secondary,paper-mill reject fibres (a waste)
+raw_biopol,filler,4,,hemp dust,Cellulose fibres and stalks,secondary,co-product of hemp decortication (the LCI uses the hemp residues co-product)
+raw_biopol,filler,5,,seagrass (dry mass),Cellulose fibres and stalks,secondary,"as bioc_inputs.csv: beach-cast seagrass, a waste"
+raw_biopol,filler,6,,cotton,Cellulose fibres and stalks,virgin,virgin seed-cotton (as the LCI)
+raw_biopol,additive,,glycerol,glycerol,Non-biogenic,,"as bioc_inputs.csv: partly biogenic in reality, left out (conservative)"
+raw_biopol,additive,,xanthan,xanthan gum,Non-biogenic,,"as bioc_inputs.csv: small, left out"
