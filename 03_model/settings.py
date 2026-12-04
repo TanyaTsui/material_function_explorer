@@ -36,17 +36,20 @@ SCENARIOS = {
 
 
 # ── Cases ───────────────────────────────────────────────────────────────────────────────────────────────────────────
-# Every LCI sheet is a case. Every RAW sheet is also a second case, '<sheet>_scaled_up' (since 1 Dec 2026): the same
-# sheet with its manufacturing parameters at their scaled-up end (column 'improved' of sensitivity_ranges.csv, rows of
-# group 'manufacturing'). Design, circularity, location and material performance stay at the prototype values, so the
-# difference between the two variants is the effect of scale alone.
+# Every LCI sheet is a case. Every RAW sheet is also a second case, '<sheet>_scaled_up' (since 1 Dec 2026): the
+# best-case future of the product. Since 4 Dec 2026 (Tanya) EVERY lever moves to its scaled-up end (column 'improved' of
+# sensitivity_ranges.csv), in all groups: design, manufacturing, circularity, location and material performance. The
+# LCI parameters change the sheet (scaled_up_parameters); material use, service life and the material properties
+# change the kg per function and the replacements in steps 2b and 3c (scaled_up_product). Exception: any lever listed
+# in SCALED_UP_KEEP_PROTOTYPE (empty since 4 Dec 2026: the biopol recipe levers now end at the best recipe).
 SCALED_UP = "_scaled_up"
+SCALED_UP_KEEP_PROTOTYPE = set()
 
 
 # ── Material-property levers (step 4) ──────────────────────────────────────────────────────────────────────────────
 # One lever per RAW property that the product uses (status without "(not used)" in materials.csv), group 'material
-# performance'. Parameter name in sensitivity_ranges.csv: property_factor_<property>, a factor on the property before
-# sizing; prototype 1, improved = the favourable end of the property's band in materials.csv (low_factor for density,
+# performance'. Parameter name in sensitivity_ranges.csv: property_<property>, the property's real value used in sizing
+# (since 4 Dec 2026; was a factor); prototype = the value in materials.csv, improved = that value × the favourable end of its band in materials.csv (low_factor for density,
 # solid fraction and the mass of one fabric layer; high_factor for the rest). Step 4 reports these levers one by one as well as the group.
 PROPERTY_LEVERS = {"rho": "density ρ", "E": "stiffness E", "sigma_f": "bending strength σf",
                    "sigma_c": "compression strength σc", "sigma_t": "tensile strength σt",
@@ -56,6 +59,15 @@ PROPERTY_LEVERS = {"rho": "density ρ", "E": "stiffness E", "sigma_f": "bending 
                    "m_layer": "areal mass of one layer"}
 LOWER_IS_BETTER = {"rho", "solid_fraction", "m_layer"}
 PROPERTY_GROUP = "material performance"
+# Property levers that are a design choice instead: (case, property) -> lever, group 'design', scaled-up end taken from
+# a design option rather than the band of materials.csv. raw_knit: one lever, the knit pattern, moves density and
+# strength together (rows with the same lever move together), from the median of all swatches to piqué (Yuliya's
+# swatches; Tanya, 4 Dec 2026). raw_biopol keeps its recipe decoupled from its properties (no tested properties per
+# recipe yet): a limitation, accepted for simplicity.
+PROPERTY_DESIGN_LEVERS = {("raw_knit", "rho"): "knit pattern", ("raw_knit", "sigma_t"): "knit pattern"}
+# Properties calculated from another one instead of having their own lever: case -> {property: (source, factor)}.
+# raw_knit: the mass of one layer is the density × the 3 mm thickness (Tanya, 4 Dec 2026), so one lever moves both.
+LINKED_PROPERTIES = {"raw_knit": {"m_layer": ("rho", 0.003)}}
 
 
 def sheet_cases():
@@ -74,14 +86,43 @@ def sheet_of(case_id):
     return case_id[:-len(SCALED_UP)] if case_id.endswith(SCALED_UP) else case_id
 
 
-def scaled_up_parameters(case_id):
-    """{parameter: value} that turn the prototype sheet into the scaled-up variant ({} for other cases)."""
-    if not case_id.endswith(SCALED_UP):
-        return {}
+def _scaled_up_rows(case_id, lives_in):
+    """The rows of sensitivity_ranges.csv that move to their scaled-up end for one case."""
     import pandas as pd
     r = pd.read_csv(SENSITIVITY_RANGES)
-    r = r[(r.case == sheet_of(case_id)) & (r.group == "manufacturing") & (r.lives_in == "LCI") & (r.scale != "fixed")]
+    return r[(r.case == sheet_of(case_id)) & (r.lives_in == lives_in) & (r.scale != "fixed")
+             & ~r.parameter.isin(SCALED_UP_KEEP_PROTOTYPE)]
+
+
+def scaled_up_parameters(case_id):
+    """{parameter: value} that turn the prototype sheet into the scaled-up variant ({} for other cases): every LCI
+    lever at its scaled-up end, all groups (see SCALED_UP)."""
+    if not case_id.endswith(SCALED_UP):
+        return {}
+    r = _scaled_up_rows(case_id, "LCI")
     return {p: float(v) for p, v in zip(r.parameter, r.improved)}
+
+
+_PRODUCT = {}
+
+
+def scaled_up_product(case_id):
+    """The product-level levers of a case: {'material_use_factor', 'service_life_factor', 'properties': {property:
+    value}}. Neutral (1, 1, {}) for every case but a scaled-up RAW variant, which gets their scaled-up ends."""
+    if case_id not in _PRODUCT:
+        out = {"material_use_factor": 1.0, "service_life_factor": 1.0, "properties": {}}
+        if case_id.endswith(SCALED_UP):
+            r = _scaled_up_rows(case_id, "function-material map")
+            for p, v in zip(r.parameter, r.improved):
+                if p.startswith("property_"):
+                    out["properties"][p[len("property_"):]] = float(v)
+                elif p in out:
+                    out[p] = float(v)
+            for target, (source, factor) in LINKED_PROPERTIES.get(sheet_of(case_id), {}).items():
+                if source in out["properties"]:
+                    out["properties"][target] = out["properties"][source] * factor
+        _PRODUCT[case_id] = out
+    return _PRODUCT[case_id]
 
 
 def foreground_database(case_id, scenario):
@@ -136,6 +177,12 @@ def analysed_pairs():
 
 
 HEADLINE_CATEGORY = "climate change"     # the impact category shown in the figures
+# The result the model stands by (decided 3 Dec 2026): the NET impact per functional unit, for every material, RAW and
+# baseline alike: modules A–C (incl. B3 repairs / B4 replacements within the required service life) + module D (the
+# credits of the circular footprint formula) + the time-dependent credit for stored biogenic carbon (climate change
+# only; EF 3.1 counts biogenic CO2 as 0). Uncertainty, sensitivity and rankings use the net; A–C alone (as EPDs and
+# EN 15804 report it) is kept as a second column. A journal-paper choice, not an EN 15804 declaration.
+RESULT_LABEL = "net (modules A–C + D + stored biogenic carbon)"
 # Scenarios analysed in components 3 and 4 (each script also takes them as arguments, e.g. "python 3c_... today")
 ANALYSIS_SCENARIOS = ["today", "2050"]
 

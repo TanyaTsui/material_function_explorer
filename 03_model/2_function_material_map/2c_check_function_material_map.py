@@ -3,7 +3,7 @@ Step 2c: checks on the function–material map (steps 2a and 2b).
 
 Reads   01_data/01_raw/function_material_map/{functions,materials}.csv
         01_data/02_processed/function_material_map/2a_kg_per_function.csv
-        01_data/02_processed/function_material_map/2b_function_impacts_{total_incl_D,total_excl_D,by_module}_today.csv
+        01_data/02_processed/function_material_map/2b_function_impacts_{total_net,total_A_to_C,by_module}_today.csv
 Writes  04_results/tables/check_kg_per_function.csv   one row per check: what is checked, expected, found, pass
 
 Hand calculations are written out here, separately from function_sizing.py, so they check the code rather than repeat it.
@@ -115,12 +115,12 @@ check("draws (arrays) give the same kg as single values", round(kg_of("F01-A", "
       round(float(np.asarray(kg_draws)[0]), 4), np.allclose(kg_draws, kg_of("F01-A", "glulam")))
 
 # %% 4. Step 2b: impacts per function (today)
-total = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_total_incl_D_today.csv")
-total_excl_D = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_total_excl_D_today.csv")
+total = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_total_net_today.csv")          # the headline
+total_ac = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_total_A_to_C_today.csv")
 by_module = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_by_module_today.csv")
 unit = pd.read_csv(s.PROCESSED_DATA / "unit_impacts_by_module_today.csv")
 CC = "climate change [kg CO2-Eq]"
-CCS = "climate change incl. stored biogenic carbon [kg CO2-Eq]"
+STORAGE = "stored biogenic carbon (time-dependent)"                    # a module of climate change in step 2b
 
 
 def per_kg(case, modules):
@@ -128,8 +128,15 @@ def per_kg(case, modules):
     return u[u.module.isin(modules)].value.sum()
 
 
+def storage_of(fid, case):
+    """The stored-carbon credit of one function and case (climate change), from the by-module table."""
+    r = by_module[(by_module.function_id == fid) & (by_module.case_id == case) & (by_module.module == STORAGE)]
+    return r.value.sum()
+
+
 def result(fid, case, column=CC):
-    return total[(total.function_id == fid) & (total.case_id == case)][column].iloc[0]
+    """The net of step 2b without the stored carbon, i.e. modules A–C + D (what the hand calculations below add up)."""
+    return total[(total.function_id == fid) & (total.case_id == case)][column].iloc[0] - storage_of(fid, case)
 
 
 ALL = ["A1–A3", "A1–A3 recycled content (CFF)", "A4", "A5", "C1", "C2", "C3–C4", "D"]
@@ -141,8 +148,10 @@ hand = k * per_kg("raw_biopol", ALL) + 1 * k * (per_kg("raw_biopol", MADE) + per
 check("prototype biopol F06-25, 1 replacement, by hand", round(hand, 3), round(result("F06-25", "raw_biopol"), 3),
       np.isclose(hand, result("F06-25", "raw_biopol")))
 
-# scaled-up biopol, same function → 1 repair renewing 10 % of the mass
+# scaled-up biopol, same function → 1 repair renewing 10 % of the mass (its own kg: the scaled-up variant has its
+# scaled-up material use and properties, settings.SCALED_UP)
 case = "raw_biopol" + s.SCALED_UP
+k = total[(total.function_id == "F06-25") & (total.case_id == case)].kg_per_fu.iloc[0]
 hand = k * per_kg(case, ALL) + 1 * s.REPAIR_SHARE * k * (per_kg(case, MADE) + per_kg(case, ["D"]))
 check("scaled-up biopol F06-25, 1 repair of 10 %, by hand", round(hand, 3), round(result("F06-25", case), 3),
       np.isclose(hand, result("F06-25", case)))
@@ -154,7 +163,7 @@ check("cotton canvas F10-5: ceil(5/10) − 1 = 0 replacements", 0, int(n), n == 
 # stored carbon, virgin softwood lining for 25 years: Guest et al. at 80-yr rotation, between 20 yr (0.18) and 30 yr (0.10)
 co2 = unit[(unit.case_id == "baseline_sawn_softwood") & (unit.module == "in product")].value.iloc[0]
 hand = kg_of("F06-25", "sawn_softwood") * co2 * (0.18 + 0.10) / 2
-found = result("F06-25", "baseline_sawn_softwood", CCS) - result("F06-25", "baseline_sawn_softwood", CC)
+found = storage_of("F06-25", "baseline_sawn_softwood")
 check("stored carbon, virgin softwood F06-25 (Guest, rotation 80, 25 yr), by hand", round(hand, 3), round(found, 3),
       abs(hand - found) <= 0.01 * kg_of("F06-25", "sawn_softwood") * co2)    # table interpolated vs calculated
 
@@ -174,19 +183,19 @@ agwp = lambda T: bern.loc["a0", "coefficient_a"] * T + sum(
     for t in ["a1", "a2", "a3"])
 co2 = unit[(unit.case_id == "raw_timber") & (unit.module == "in product")].value.iloc[0]
 hand = kg_of("F06-25", "timber") * co2 * -(1 - agwp(75) / agwp(100))
-found = result("F06-25", "raw_timber", CCS) - result("F06-25", "raw_timber", CC)
+found = storage_of("F06-25", "raw_timber")
 check("stored carbon, reclaimed timber F06-25 (delay of 25 yr), by hand", round(hand, 3), round(found, 3),
       np.isclose(hand, found))
 
 summed = by_module.groupby(["function_id", "case_id", "impact_category"]).value.sum()
 cc_total = total.set_index(["function_id", "case_id"])[CC]
-check("total = sum of the modules (climate change)", "equal",
+check("net = sum of the modules, stored carbon included (climate change)", "equal",
       f"max difference {np.abs(summed.xs('climate change', level=2) - cc_total).max():.2g}",
       np.allclose(summed.xs("climate change", level=2).reindex(cc_total.index), cc_total))
-d_rows = by_module[(by_module.module == "D") & (by_module.impact_category == "climate change")]
+d_rows = by_module[by_module.module.isin(["D", STORAGE]) & (by_module.impact_category == "climate change")]
 d_sum = d_rows.groupby(["function_id", "case_id"]).value.sum()
-excl = total_excl_D.set_index(["function_id", "case_id"])[CC]
-check("total incl. D − total excl. D = module D (climate change)", "equal",
+excl = total_ac.set_index(["function_id", "case_id"])[CC]
+check("net − A–C = module D + stored carbon (climate change)", "equal",
       f"max difference {np.abs(cc_total - excl - d_sum.reindex(cc_total.index)).max():.2g}",
       np.allclose(cc_total - excl, d_sum.reindex(cc_total.index)))
 proto = total[total.variant == "prototype"]

@@ -119,7 +119,7 @@ for scenario in SCENARIOS:
         ax.set_xlabel("scaled rank among the baselines (0 = best baseline, 1 = worst)")
         fig.suptitle(f"{fid} {name_of[fid]}: {case_label(case)}", x=0.01, ha="left", fontsize=10, fontweight="bold",
                      color=s.COLOUR_TEXT)
-        fig.text(0.01, 0.955, f"{s.HEADLINE_CATEGORY}, {scenario}; intrinsic levers only, background fixed",
+        fig.text(0.01, 0.955, f"{s.HEADLINE_CATEGORY}, {s.RESULT_LABEL}, {scenario}; intrinsic levers only, background fixed",
                  fontsize=8, color=s.COLOUR_TEXT_SECONDARY, va="top")
         n = len(by["all paths open"])
         note = (f"Grey lines: the baselines (grey band: their range); the axis is zoomed to the draws, and the nearest "

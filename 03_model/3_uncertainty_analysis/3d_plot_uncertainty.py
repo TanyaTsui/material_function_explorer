@@ -1,6 +1,7 @@
 """
-Step 3d: one figure per analysed function (in 04_results/figures/uncertainty/): every candidate's impact per functional unit (headline category, modules
-A–C) with its 95 % interval, sorted from best to worst; the two RAW variants in colour (prototype dark, scaled-up
+Step 3d: one figure per analysed function (in 04_results/figures/uncertainty/): every candidate's NET impact per
+functional unit (headline category; modules A–C + D + stored biogenic carbon) with its 95 % interval, and modules A–C
+alone as an open circle, sorted from best to worst; the two RAW variants in colour (prototype dark, scaled-up
 light), with the share of paired draws in which each beats the best baseline.
 
 Usage: python 3d_plot_uncertainty.py [scenario ...]     (default: settings.ANALYSIS_SCENARIOS)
@@ -47,6 +48,7 @@ for scenario in SCENARIOS:
             colour = COLOURS.get(r.variant, s.COLOUR_BASELINE) if r.group == "RAW" else s.COLOUR_BASELINE
             ax.plot([r.value_lower_95, r.value_upper_95], [y, y], color=colour, lw=2, solid_capstyle="round")
             ax.plot(r.value, y, "o", ms=6, color=colour, mec="white", mew=1.5, zorder=3)
+            ax.plot(r.value_A_to_C, y, "o", ms=5, mfc="none", mec=colour, mew=1, zorder=2)      # A–C alone
         ax.set_yticks(range(len(t)), [label(c) for c in t.case_id])
         for tick, g in zip(ax.get_yticklabels(), t.group):
             tick.set_fontweight("bold" if g == "RAW" else "normal")
@@ -56,11 +58,12 @@ for scenario in SCENARIOS:
         for side in ("top", "right", "left"):
             ax.spines[side].set_visible(False)
         ax.tick_params(axis="y", length=0)
-        ax.set_xlabel(f"{s.HEADLINE_CATEGORY} [{unit[s.HEADLINE_CATEGORY]}] per functional unit, modules A–C")
+        ax.set_xlabel(f"{s.HEADLINE_CATEGORY} [{unit[s.HEADLINE_CATEGORY]}] per functional unit\n{s.RESULT_LABEL}")
         raws = t[t.group == "RAW"].sort_values("variant")
         ax.set_title(f"{fid} {name_of[fid]}\n", loc="left", fontsize=10, color=s.COLOUR_TEXT, fontweight="bold")
         ax.text(0, 1.02, fu_of[fid], transform=ax.transAxes, fontsize=8, color=s.COLOUR_TEXT_SECONDARY, va="bottom")
-        note = f"Dot: deterministic value. Line: 95 % interval of {n_draws} paired draws ({scenario}), incl. material properties and service life."
+        note = (f"Dot: deterministic net. Open circle: modules A–C alone. Line: 95 % interval of the net over {n_draws} "
+                f"paired draws ({scenario}), incl. material properties, service life and recipe.")
         if raws.best_baseline.notna().any():
             beats = "; ".join(f"{label(r.case_id)} in {r.share_beats_best_baseline:.0%}" for r in raws.itertuples())
             note += f" Share of draws that beat the best baseline ({label(raws.best_baseline.dropna().iloc[0])}): {beats}."

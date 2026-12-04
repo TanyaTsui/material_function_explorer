@@ -1,6 +1,10 @@
 """
 Step 2b: the environmental impact of each material in each function.
 
+The result the model stands by is the NET impact per functional unit (settings.RESULT_LABEL, decided 3 Dec 2026):
+modules A–C + module D + stored biogenic carbon (climate change only), for RAW products and baselines alike.
+Modules A–C alone (as EPDs report it) are written too.
+
 For every function variant, every material that passes it (status 'ok' in step 2a) and both scenarios (today, 2050).
 RAW materials appear twice: as prototype (case 'raw_<product>') and scaled-up (case 'raw_<product>_scaled_up').
 
@@ -13,8 +17,8 @@ RAW materials appear twice: as prototype (case 'raw_<product>') and scaled-up (c
    Each replaced or repaired piece also goes through end of life, so its module D credit is added to D.
    A material without a technical life (blank in materials.csv) is never replaced or repaired.
 
-3. Stored biogenic carbon, as an extra indicator 'climate change incl. stored biogenic carbon' = EF climate change
-   (which counts biogenic CO2 as 0) + a time-dependent credit for the carbon stored in the product:
+3. Stored biogenic carbon: a time-dependent credit for the carbon stored in the product, a module of climate change
+   of its own ('stored biogenic carbon (time-dependent)'; EF 3.1 counts biogenic CO2 uptake and release as 0):
        credit = kg × Σ over biogenic constituents: CO2 stored per kg × f(storage time)
    - virgin biomass:     f = GWP_bio of Guest et al. (2012), by rotation period and storage time, calculated with
                          their method (gwp_bio.py), so that rotations beyond their 100-year table can be used; can be
@@ -34,8 +38,9 @@ Reads   01_data/02_processed/function_material_map/2a_kg_per_function.csv
         01_data/01_raw/cff_and_carbon_inputs/bioc_inputs.csv, method_constants/{carbon_archetypes,dcf_bern}.csv
 Writes  01_data/02_processed/function_material_map/2b_function_impacts_by_module_<scenario>.csv
             one row per function × case × module × impact category
-        01_data/02_processed/function_material_map/2b_function_impacts_total_excl_D_<scenario>.csv  (A–C)
-        01_data/02_processed/function_material_map/2b_function_impacts_total_incl_D_<scenario>.csv  (A–C + D)
+        01_data/02_processed/function_material_map/2b_function_impacts_total_net_<scenario>.csv     (the headline:
+            A–C + D + stored biogenic carbon)
+        01_data/02_processed/function_material_map/2b_function_impacts_total_A_to_C_<scenario>.csv  (A–C only)
             one row per function × case: kg, service lives, replacements or repairs, one column per impact category
 """
 import sys
@@ -46,9 +51,9 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import settings as s
 import gwp_bio as gwp
+import function_sizing as fs
 
 CLIMATE = "climate change"
-CLIMATE_WITH_STORAGE = "climate change incl. stored biogenic carbon"
 STORAGE_MODULE = "stored biogenic carbon (time-dependent)"
 MADE_AND_DISPOSED = ["A1–A3", s.CFF_RECYCLED_CONTENT, "A4", "A5", "C1", "C2", "C3–C4"]   # renewed by B3 and B4
 HORIZON_YR = 100
@@ -66,6 +71,17 @@ cases = pd.concat([kg[kg.group == "baseline"].assign(variant=""),
                    raw.assign(variant="prototype"),
                    raw.assign(variant="scaled-up", case_id=raw.case_id + s.SCALED_UP)], ignore_index=True)
 cases["technical_life_yr"] = cases.material_id.map(technical_life)
+
+# the scaled-up variant is the best-case future (settings.SCALED_UP): its material properties, material use and service
+# life are at their scaled-up ends, so its kg per function and technical life differ from the prototype's
+function_rows = fs.load_tables()[0]
+mid_props = fs.material_properties(materials)
+for i in cases.index[cases.variant == "scaled-up"]:
+    up = s.scaled_up_product(cases.at[i, "case_id"])
+    props = {**mid_props[cases.at[i, "material_id"]], **up["properties"]}
+    kg_up, _ = fs.kg_per_function(function_rows[function_rows.function_id == cases.at[i, "function_id"]], props)
+    cases.at[i, "kg_per_fu"] = float(kg_up) * up["material_use_factor"]
+    cases.at[i, "technical_life_yr"] = cases.at[i, "technical_life_yr"] * up["service_life_factor"]
 
 
 # %% Replacements and repairs
@@ -89,7 +105,9 @@ constituents = pd.read_csv(s.STEPS_FOLDER / "1d_biogenic_carbon_by_constituent.c
 constituents = constituents[constituents["kg CO2 stored"] > 0].rename(columns={"kg CO2 stored": "co2_stored_per_kg"})
 origin = pd.read_csv(s.CFF_AND_CARBON_FOLDER / "bioc_inputs.csv").set_index(["case_id", "constituent"]).carbon_origin
 rotation = pd.read_csv(s.METHOD_CONSTANTS_FOLDER / "carbon_archetypes.csv").set_index("archetype").rotation_period_yr
-constituents["origin"] = [origin[(s.sheet_of(c), k)] for c, k in zip(constituents.case_id, constituents.constituent)]
+# a case's own rows first (a scaled-up variant with its own composition, e.g. raw_biopol_scaled_up), else its sheet's
+constituents["origin"] = [origin[(c, k)] if (c, k) in origin.index else origin[(s.sheet_of(c), k)]
+                          for c, k in zip(constituents.case_id, constituents.constituent)]
 constituents["rotation_yr"] = constituents.carbon_archetype.map(rotation)
 
 
@@ -137,11 +155,9 @@ for scenario in s.SCENARIOS:
         modules[s.MODULE_D] = modules[s.MODULE_D] + u[s.MODULE_D] * renewed
         modules = modules[["A1–A3", s.CFF_RECYCLED_CONTENT, "A4", "A5", "B3", "B4", "C1", "C2", "C3–C4", s.MODULE_D]]
         long = modules.reset_index().melt(id_vars="impact_category", var_name="module", value_name="value")
-        # the extra indicator: climate change plus the time-dependent stored-carbon credit
-        cc = long[long.impact_category == CLIMATE].assign(impact_category=CLIMATE_WITH_STORAGE)
-        cc = pd.concat([cc, pd.DataFrame([{"impact_category": CLIMATE_WITH_STORAGE, "module": STORAGE_MODULE,
-                                           "value": c.stored_carbon_credit}])])
-        long = pd.concat([long, cc], ignore_index=True)
+        # stored biogenic carbon: a module of climate change (the time-dependent credit), part of the net
+        long = pd.concat([long, pd.DataFrame([{"impact_category": CLIMATE, "module": STORAGE_MODULE,
+                                               "value": c.stored_carbon_credit}])], ignore_index=True)
         for col in ID_COLS:
             long[col] = getattr(c, col)
         rows.append(long)
@@ -151,12 +167,13 @@ for scenario in s.SCENARIOS:
     by_module = by_module[ID_COLS + ["module", "impact_category", "unit", "value"]]
     by_module.to_csv(s.FUNCTION_MAP_FOLDER / f"2b_function_impacts_by_module_{scenario}.csv", index=False)
 
-    # two totals tables: the life cycle A–C (the headline, as EN 15804 reports it) and A–C plus module D
+    # two totals tables: the net (the headline: A–C + D + stored carbon) and A–C alone (as EPDs report it)
     info = cases.set_index(ID_COLS)[["kg_per_fu", "required_service_life_yr", "technical_life_yr", "n", "intervention"]]
     info = info.rename(columns={"n": "replacements_or_repairs"})
     # an empty technical life means the material outlasts every function: write "n/a" so it doesn't look missing
     info["technical_life_yr"] = info.technical_life_yr.astype(object).where(info.technical_life_yr.notna(), "n/a")
-    for suffix, rows_in in [("excl_D", by_module.module != s.MODULE_D), ("incl_D", by_module.module == by_module.module)]:
+    for suffix, rows_in in [("net", by_module.module == by_module.module),
+                            ("A_to_C", ~by_module.module.isin([s.MODULE_D, STORAGE_MODULE]))]:
         totals = (by_module[rows_in].groupby(ID_COLS + ["impact_category"], sort=False).value.sum()
                   .unstack("impact_category"))
         totals.columns = [f"{c} [{units.get(c, units[CLIMATE])}]" for c in totals.columns]
@@ -167,7 +184,7 @@ for scenario in s.SCENARIOS:
 
 # %% Look at one function: climate change per functional unit, lowest first
 f = "F06-25"
-show = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_total_incl_D_today.csv")
-cols = [c for c in show.columns if c.startswith(CLIMATE + " [") or c.startswith(CLIMATE_WITH_STORAGE)]
+show = pd.read_csv(s.FUNCTION_MAP_FOLDER / "2b_function_impacts_total_net_today.csv")
+cols = [c for c in show.columns if c.startswith(CLIMATE + " [")]
 print(show[show.function_id == f].sort_values(cols[0])[["case_id", "kg_per_fu", "intervention", *cols]]
       .round(3).to_string(index=False))

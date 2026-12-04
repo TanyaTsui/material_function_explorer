@@ -14,6 +14,9 @@ Every case of component 1 is sampled, so also the scaled-up RAW variants (their 
 
 Writes 01_data/02_processed/uncertainty_analysis/3b_unit_impact_draws_<scenario>.csv
        long table: draw, case_id, impact_category, value (modules A–C per kg), value_D (module D per kg)
+       01_data/02_processed/uncertainty_analysis/3b_recipe_draws_<scenario>.csv
+       the recipe parameters of each draw for the RAW cases with a recipe (raw_biopol): draw, case_id, parameter,
+       value. Step 3c works out the stored biogenic carbon of the same draws from them (stored_carbon.py).
 
 Usage: python 3b_sample_unit_impacts.py [draws] [scenario ...]      e.g.  python 3b_sample_unit_impacts.py 1000 today
        (default: 200 draws, the scenarios of settings.ANALYSIS_SCENARIOS)
@@ -28,6 +31,7 @@ import bw2data as bd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import settings as s
 import monte_carlo as mc
+import stored_carbon as sc
 
 N_DRAWS = int(sys.argv[1]) if len(sys.argv) > 1 else 200   # test run: 200; more for the paper
 SEED = 42
@@ -60,6 +64,12 @@ for scenario in SCENARIOS:
     values = {db: mc.evaluate_parameters(params[db], mc.blanket_parameter_draws(params[db], N_DRAWS, rng), N_DRAWS)
               for db in dbs}
     dp = mc.foreground_datapackage(dbs, values, N_DRAWS, rng=rng)
+    # the recipe of each draw (raw_biopol: binder, fillers, glycerol ...), so step 3c can give the same draw its stored carbon
+    recipe_rows = [pd.DataFrame({"draw": range(N_DRAWS), "case_id": case, "parameter": p,
+                                 "value": np.broadcast_to(values[db][0][p], (N_DRAWS,))})
+                   for case, db in zip(cases, dbs) if sc.has_recipe(case) for p in sc.recipe_parameters(case)]
+    if recipe_rows:
+        pd.concat(recipe_rows).to_csv(s.UNCERTAINTY_FOLDER / f"3b_recipe_draws_{scenario}.csv", index=False)
     start = time.time()
     print(f"{scenario}: {N_DRAWS} paired draws of {len(cases)} cases ...", flush=True)
     draws, draws_d, names = mc.run(cases, scenario, dp, N_DRAWS, use_distributions=True, seed=SEED, split_D=True)

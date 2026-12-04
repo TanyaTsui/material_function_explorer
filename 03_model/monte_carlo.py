@@ -32,6 +32,9 @@ BASIC_VARIANCE = 0.0006           # basic uncertainty, the same for every exchan
 DEFAULT_SCORES = {"TeR": 2, "GeR": 2, "TiR": 2}   # dummy: exchanges without scores (the RAW sheets so far)
 PARAMETER_RANGE = 0.20            # blanket ±20 % triangular on every LCI parameter (a stated limitation)
 NOT_SAMPLED = {"grid"}            # categorical: the electricity grid is a scenario choice, not a data-quality range
+SHEET_DISTRIBUTIONS = {4, 7}      # parameters drawn from their own range in the LCI sheet instead of the blanket ±20 %:
+                                  # 7 = discrete uniform (recipe choices of raw_biopol: binder_id, filler_a_id, filler_b_id),
+                                  # 4 = uniform (filler_a_share). Values from minimum to maximum (7: maximum excluded).
 
 
 def pedigree_sigma(exchange):
@@ -75,11 +78,19 @@ def evaluate_parameters(params, draws, n):
 
 def blanket_parameter_draws(params, n, rng):
     """±20 % triangular draws for the independent parameters (no formula), except the CFF constants and the grid.
+    Parameters whose sheet gives uncertainty type 7 or 4 (the recipe choices) are drawn from that range instead,
+    so every draw is a valid recipe: one binder, one or two fillers.
     Shares that must add up (end-of-life shares, recipe shares with the same unit) are rescaled to their original sum;
     percentages that are yields stay ≤ 100."""
     draws = {}
     for p in params:
         if p.formula or p.name in NOT_SAMPLED or p.name.startswith("cff_"):
+            continue
+        kind = p.data.get("uncertainty type", p.data.get("uncertainty_type"))
+        if kind is not None and not pd.isna(kind) and int(kind) in SHEET_DISTRIBUTIONS:
+            lo, hi = float(p.data["minimum"]), float(p.data["maximum"])
+            draws[p.name] = (rng.integers(int(lo), int(hi), n).astype(float) if int(kind) == 7
+                             else rng.uniform(lo, hi, n))
             continue
         a = float(p.amount)
         draws[p.name] = rng.triangular((1 - PARAMETER_RANGE) * a, a, (1 + PARAMETER_RANGE) * a, n) if a else np.zeros(n)
