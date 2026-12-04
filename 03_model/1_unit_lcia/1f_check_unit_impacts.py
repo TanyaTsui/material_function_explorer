@@ -78,7 +78,9 @@ for scenario in s.SCENARIOS:
     both["difference"] = both.value - both.value_old
     both["relative to the case"] = both.difference.abs() / scale.where(scale > 0, 1)
     found = both[both["relative to the case"] > 1e-4].assign(scenario=scenario)
-    found["expected"] = [(c, m) in EXPECTED or c.endswith(s.SCALED_UP) for c, m in zip(found.case_id, found.module)]
+    # the RAW sheets have been edited since the reference (grid, recipe, workshop, knit pattern; 4 Dec 2026): their
+    # differences are reported in the table, marked expected, but do not stop the check. The baselines must still agree.
+    found["expected"] = [(c, m) in EXPECTED or c.startswith("raw_") for c, m in zip(found.case_id, found.module)]
     differences.append(found)
 differences = pd.concat(differences)
 differences.to_csv(s.RESULTS_FOLDER / "tables" / "check_vs_old_pipeline.csv", index=False)

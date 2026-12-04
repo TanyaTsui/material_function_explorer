@@ -12,3 +12,6 @@ Expected differences (everything else agrees to Brightway's float32 rounding, ab
 
 Since 27 Nov 2026 there is one LCI per RAW case. Step 1f compares `raw_<product>` with the reference's
 `raw_<product>_prototype` rows and leaves out the reference's `_scaled_up` rows.
+
+Since 4 Dec 2026 the RAW sheets differ from the reference (grid choice, biopol recipe, timber workshop, knit
+pattern, CFW scale-up): step 1f reports their differences as expected. Only the baselines must still agree.
