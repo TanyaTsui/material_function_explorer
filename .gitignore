@@ -22,3 +22,9 @@ __pycache__/
 # Step 2b results by module: large, rebuilt in seconds by 2b (the totals tables are kept)
 01_data/02_processed/function_material_map/2b_function_impacts_by_module_*.csv
 04_results/logs/
+
+# partner data (emails, partner spreadsheets, third-party reports): kept locally, not published
+02_docs/partner_data/
+
+# scratch files made by Claude
+Claude outputs/
